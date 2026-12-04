@@ -449,6 +449,7 @@ function wrapText(g, text, x, y, maxW, lh) {
       d.classList.toggle('active', i === cur);
     });
     shell.classList.toggle('light-slide', !!s.light);
+    shell.classList.toggle('gate-slide', !!s.gate);
     stage.style.setProperty('--amb', s.amb || 'rgba(255,43,38,0.22)');
 
     slideNumTag.textContent = `${cur + 1}/${TOTAL}`;
@@ -514,14 +515,24 @@ function wrapText(g, text, x, y, maxW, lh) {
 
   // Delegate interactive clicks inside slides
   slidesEl.addEventListener('click', async (e) => {
+    const gateBtn = e.target.closest('#btnGateStart');
+    if (gateBtn) {
+      e.stopPropagation();
+      triggerNameDropBloom(e);
+      AudioDirector.enable(SLIDES[1].track);
+      updateSoundUI();
+      goTo(1);
+      return;
+    }
+
     const startBtn = e.target.closest('#btnStart');
-    if (startBtn) { e.stopPropagation(); AudioDirector.enable(SLIDES[1].track); updateSoundUI(); next(); return; }
+    if (startBtn) { e.stopPropagation(); AudioDirector.enable(SLIDES[2].track); updateSoundUI(); next(); return; }
 
     const restartBtn = e.target.closest('#btnRestart');
-    if (restartBtn) { e.stopPropagation(); goTo(0); return; }
+    if (restartBtn) { e.stopPropagation(); goTo(1); return; }
 
     const toHeroes = e.target.closest('#btnToHeroes');
-    if (toHeroes) { e.stopPropagation(); goTo(21); return; }
+    if (toHeroes) { e.stopPropagation(); goTo(22); return; }
 
     const shareAll = e.target.closest('#btnShareAll');
     if (shareAll) {

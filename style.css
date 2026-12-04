@@ -909,6 +909,87 @@ html, body {
   100% { transform: scale(2.2); opacity: 0; }
 }
 
+/* ===== SLIDE 1: ULTRA-MINIMALIST SOUND GATE (ZERO SLOP) ===== */
+.shell.gate-slide .now-playing,
+.shell.gate-slide .chrome-row .brand-mark,
+.shell.gate-slide #btnClean,
+.shell.gate-slide #btnSound { opacity: 0; pointer-events: none; }
+
+.w-gate {
+  background: #07080a;
+  color: #f5f3ed;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 48px 28px;
+}
+.gate-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 300px;
+}
+.gate-icon {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 28px;
+}
+.gate-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 240, 0, 0.28);
+  animation: gateWave 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.gate-ring.r2 { animation-delay: 1.4s; }
+@keyframes gateWave {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+.gate-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #f5f3ed;
+  margin-bottom: 10px;
+}
+.gate-sub {
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: rgba(245, 243, 237, 0.56);
+  margin-bottom: 34px;
+}
+.gate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: none;
+  background: #f5f3ed;
+  color: #07080a;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease;
+}
+.gate-btn:hover { background: #fff000; }
+.gate-btn:active { transform: scale(0.96); }
+.gate-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: rgba(245, 243, 237, 0.34);
+  margin-top: 22px;
+}
+
 .toast {
   position: fixed;
   bottom: 56px;

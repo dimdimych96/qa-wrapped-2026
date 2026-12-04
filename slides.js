@@ -23,7 +23,7 @@ const TRACKS = {
 
 const HERO_CARDS = {
   maks: {
-    id: 'maks', slideIdx: 24, arcIdx: 22, art: 'assets/hero_maks.jpg',
+    id: 'maks', slideIdx: 25, arcIdx: 23, art: 'assets/hero_maks.jpg',
     name: 'Максим Казанцев', role: 'Штурман релизов', color: '#ffcc00',
     badge: '01 / 06 • #1 ПО ЗАДАЧАМ',
     metrics: [['476', 'задач закрыто'], ['615', 'создано + 21 крит'], ['74 / 71', 'утра и дьюты']],
@@ -31,7 +31,7 @@ const HERO_CARDS = {
     footer: '#1 ЗАДАЧИ • #1 ЭСКАЛАЦИИ • #1 AI'
   },
   oleg: {
-    id: 'oleg', slideIdx: 27, arcIdx: 25, art: 'assets/hero_oleg.jpg',
+    id: 'oleg', slideIdx: 28, arcIdx: 26, art: 'assets/hero_oleg.jpg',
     name: 'Олег Бабич', role: 'Реактивный снайпер QA', color: '#38bdf8',
     badge: '02 / 06 • #1 СКОРОСТЬ',
     metrics: [['18 сек', 'медиана ответа'], ['146', 'задач + 11 смоуков'], ['36 / 90%', 'вечеров и «пупупу»']],
@@ -39,7 +39,7 @@ const HERO_CARDS = {
     footer: '#1 СКОРОСТЬ • #1 ВЕЧЕРНИЙ СТРАЖ'
   },
   dimab: {
-    id: 'dimab', slideIdx: 30, arcIdx: 28, art: 'assets/hero_dimab.jpg',
+    id: 'dimab', slideIdx: 31, arcIdx: 29, art: 'assets/hero_dimab.jpg',
     name: 'Дмитрий Борона', role: 'Страж прода и дебага', color: '#00e599',
     badge: '03 / 06 • #1 ДЕЖУРСТВА',
     metrics: [['7 нед.', 'дежурств (#1)'], ['77', 'Charles & ADB'], ['145 дн.', 'в строю + 40 дьютов']],
@@ -47,7 +47,7 @@ const HERO_CARDS = {
     footer: '#1 ДЕЖУРСТВА • #1 ДЕБАГ • 100% ПЖСТА'
   },
   dimap: {
-    id: 'dimap', slideIdx: 33, arcIdx: 31, art: 'assets/hero_dimap.jpg',
+    id: 'dimap', slideIdx: 34, arcIdx: 32, art: 'assets/hero_dimap.jpg',
     name: 'Дмитрий Прокудин', role: 'Щит прода и чата', color: '#ff5a36',
     badge: '04 / 06 • #1 БАГХАНТЕР',
     metrics: [['60', 'дьютов поймано'], ['266', 'быстрых ответов'], ['37', '«спасибо» (#1)']],
@@ -55,7 +55,7 @@ const HERO_CARDS = {
     footer: '#1 БАГХАНТЕР • #1 СКОРАЯ QA-ПОМОЩЬ'
   },
   denis: {
-    id: 'denis', slideIdx: 36, arcIdx: 34, art: 'assets/hero_denis.jpg',
+    id: 'denis', slideIdx: 37, arcIdx: 35, art: 'assets/hero_denis.jpg',
     name: 'Денис Соловьёв', role: 'Титан заказов и WMS', color: '#fb923c',
     badge: '05 / 06 • #1 ORDER-FLOW',
     metrics: [['316', 'WMS & заказы'], ['461', 'тикет на радаре'], ['56 / 6', 'дьютов и недель']],
@@ -63,7 +63,7 @@ const HERO_CARDS = {
     footer: '#1 ЗАКАЗЫ И WMS • #2 БАГХАНТЕР'
   },
   roma: {
-    id: 'roma', slideIdx: 39, arcIdx: 37, art: 'assets/hero_roma.jpg',
+    id: 'roma', slideIdx: 40, arcIdx: 38, art: 'assets/hero_roma.jpg',
     name: 'Роман Василык', role: 'Тихий снайпер QA', color: '#d8ff2a',
     badge: '06 / 06 • #1 КПД ГОДА',
     metrics: [['18 / 100', 'КПД задач (#1!)'], ['105', 'QA-задач за год'], ['2', 'крита и блокера']],
@@ -95,6 +95,27 @@ function renderHeroCard(h) {
 }
 
 const SLIDES = [
+  /* ===================== 0. ULTRA-MINIMALIST SOUND GATE ===================== */
+  {
+    world: 'w-gate', gate: true, track: 'parallel', amb: 'rgba(255,240,0,0.08)',
+    html: `
+      <div class="gate-wrap">
+        <div class="gate-icon">
+          <div class="gate-ring"></div>
+          <div class="gate-ring r2"></div>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFF000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </div>
+        <div class="gate-title">Включи звук</div>
+        <p class="gate-sub">У каждого раздела свой трек — в наушниках или со звуком эта история заходит совсем иначе.</p>
+        <button class="gate-btn nd-target interactive" id="btnGateStart">Смотреть со звуком</button>
+        <div class="gate-meta">QA ЛАВКА × ЯНДЕКС.ПРО • 2026</div>
+      </div>
+    `
+  },
   /* ===================== АКТ I: СТАРТ И МАСШТАБ (1–8) ===================== */
   {
     world: 'w-art', art: 'assets/cover_2026.jpg', track: 'parallel', amb: 'rgba(0,229,153,0.28)',
@@ -105,9 +126,9 @@ const SLIDES = [
       </div>
       <div style="margin-top:auto">
         <p class="lead" style="font-size:13.5px;opacity:0.86;margin-bottom:14px">
-          42 слайда реальной статистики Трекера, весь наш чат в Телемосте и 6 коллекционных карточек с саундтреком года.
+          Реальная статистика Трекера, весь наш чат в Телемосте и 6 коллекционных карточек с саундтреком года.
         </p>
-        <button class="pill-cta interactive" id="btnStart">Включить звук и погнали →</button>
+        <button class="pill-cta nd-target interactive" id="btnStart">Погнали →</button>
         <div class="cover-chips interactive">
           <button class="c-chip" data-jump-hero="maks">Максим</button>
           <button class="c-chip" data-jump-hero="oleg">Олег</button>
