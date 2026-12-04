@@ -813,6 +813,102 @@ html, body {
 }
 .scrub-range { width: 180px; accent-color: #fff000; cursor: pointer; }
 
+/* ===== APPLE NAMEDROP / AIRDROP CONTACT HIGHLIGHT FOR INTERACTIVE ELEMENTS ===== */
+.shell.clean-mode .nd-badge { opacity: 0 !important; }
+
+.nd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  width: fit-content;
+  margin: 4px 0 10px;
+  transition: opacity 0.2s ease;
+}
+.nd-badge.dark {
+  background: rgba(11,12,14,0.12);
+  color: #0b0c0e;
+}
+.nd-badge span {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff000;
+  flex-shrink: 0;
+}
+.nd-badge.dark span { background: #ff2b26; }
+.nd-badge span::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  animation: ndPing 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes ndPing {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* Liquid luminous sweep across interactive targets (Apple NameDrop fluid sheen) */
+.nd-target {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.16s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease, background 0.18s ease !important;
+}
+.nd-target:active { transform: scale(0.97) !important; }
+
+.slide.active .nd-target::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(112deg, transparent 22%, rgba(255,255,255,0.42) 48%, rgba(160,240,255,0.28) 54%, transparent 72%);
+  transform: translateX(-130%);
+  pointer-events: none;
+  z-index: 5;
+  animation: ndSweep 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.slide.active .nd-target:nth-child(2)::before { animation-delay: 0.22s; }
+.slide.active .nd-target:nth-child(3)::before { animation-delay: 0.44s; }
+.slide.active .nd-target:nth-child(4)::before { animation-delay: 0.66s; }
+.slide.active .nd-target:nth-child(5)::before { animation-delay: 0.88s; }
+.slide.active .nd-target:nth-child(6)::before { animation-delay: 1.10s; }
+
+@keyframes ndSweep {
+  0%, 58% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+
+/* Full-screen Apple NameDrop radial light bloom when tapping an interactive element */
+.namedrop-bloom {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  margin: -170px 0 0 -170px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(120,235,255,0.48) 28%, rgba(255,240,0,0.22) 52%, transparent 72%);
+  filter: blur(8px);
+}
+.namedrop-bloom.fire {
+  animation: ndBloom 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes ndBloom {
+  0% { transform: scale(0.12); opacity: 0.95; }
+  45% { transform: scale(1.15); opacity: 0.65; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
 .toast {
   position: fixed;
   bottom: 56px;

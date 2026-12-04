@@ -91,6 +91,18 @@ const AudioDirector = (() => {
     return false;
   }
 
+  // Auto-recover if mobile 4G stalls or interrupts an MP3 stream
+  player.addEventListener('error', () => {
+    if (!enabled || !currentKey) return;
+    const token = playToken;
+    setTimeout(() => {
+      if (token === playToken && enabled) {
+        player.load();
+        player.play().catch(() => {});
+      }
+    }, 450);
+  });
+
   function enable(trackKey) {
     userMuted = false;
     enabled = true;
@@ -309,10 +321,22 @@ function wrapText(g, text, x, y, maxW, lh) {
   const npText = document.getElementById('npText');
   const cueLeft = document.getElementById('cueLeft');
   const cueRight = document.getElementById('cueRight');
-  const tapHint = document.getElementById('tapHint');
+  const ndBloom = document.getElementById('ndBloom');
   const scrubber = document.getElementById('scrubber');
   const scrubLbl = document.getElementById('scrubLbl');
   const toast = document.getElementById('toast');
+
+  function triggerNameDropBloom(e) {
+    if (!ndBloom || !e) return;
+    const rect = shell.getBoundingClientRect();
+    const x = (e.clientX || (rect.left + rect.width / 2)) - rect.left;
+    const y = (e.clientY || (rect.top + rect.height / 2)) - rect.top;
+    ndBloom.style.left = x + 'px';
+    ndBloom.style.top = y + 'px';
+    ndBloom.classList.remove('fire');
+    void ndBloom.offsetWidth;
+    ndBloom.classList.add('fire');
+  }
 
   const TOTAL = SLIDES.length;
   scrubber.max = TOTAL;
@@ -416,7 +440,7 @@ function wrapText(g, text, x, y, maxW, lh) {
   function goTo(idx) {
     idx = Math.max(0, Math.min(TOTAL - 1, idx));
     cur = idx;
-    if (cur > 0 && !interacted) { interacted = true; tapHint.style.opacity = '0'; }
+    if (cur > 0) interacted = true;
 
     const s = SLIDES[cur];
     slideNodes.forEach((n, i) => n.classList.toggle('active', i === cur));
@@ -465,8 +489,16 @@ function wrapText(g, text, x, y, maxW, lh) {
 
   btnPrev.addEventListener('click', () => prev());
   btnNext.addEventListener('click', () => next());
-  document.getElementById('tapLeft').addEventListener('click', (e) => prev(e));
-  document.getElementById('tapRight').addEventListener('click', (e) => next(e));
+
+  // Smart Instagram-style tap on #shell (NEVER steals clicks from interactive buttons/quizzes/cards!)
+  shell.addEventListener('click', (e) => {
+    if (cleanMode) { setClean(false); return; }
+    if (e.target.closest('button, a, input, [data-quiz], .quiz-reveal, .chrome-top, .now-playing')) return;
+    const rect = shell.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / rect.width;
+    if (relX < 0.30) prev(e);
+    else next(e);
+  });
 
   btnSound.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -504,8 +536,9 @@ function wrapText(g, text, x, y, maxW, lh) {
     const jumpHero = e.target.closest('[data-jump-hero]');
     if (jumpHero) {
       e.stopPropagation();
+      triggerNameDropBloom(e);
       const id = jumpHero.getAttribute('data-jump-hero');
-      if (!AudioDirector.isEnabled()) { AudioDirector.enable(SLIDES[HERO_CARDS[id].slideIdx].track); updateSoundUI(); }
+      if (AudioDirector.autoEnableIfAllowed(SLIDES[HERO_CARDS[id].slideIdx].track)) updateSoundUI();
       goTo(HERO_CARDS[id].slideIdx);
       return;
     }
@@ -513,8 +546,9 @@ function wrapText(g, text, x, y, maxW, lh) {
     const jumpArc = e.target.closest('[data-jump-arc]');
     if (jumpArc) {
       e.stopPropagation();
+      triggerNameDropBloom(e);
       const id = jumpArc.getAttribute('data-jump-arc');
-      if (!AudioDirector.isEnabled()) { AudioDirector.enable(SLIDES[HERO_CARDS[id].arcIdx].track); updateSoundUI(); }
+      if (AudioDirector.autoEnableIfAllowed(SLIDES[HERO_CARDS[id].arcIdx].track)) updateSoundUI();
       goTo(HERO_CARDS[id].arcIdx);
       return;
     }
@@ -522,6 +556,7 @@ function wrapText(g, text, x, y, maxW, lh) {
     const pngBtn = e.target.closest('[data-png]');
     if (pngBtn) {
       e.stopPropagation();
+      triggerNameDropBloom(e);
       exportHeroPNG(pngBtn.getAttribute('data-png'));
       showToast('PNG 1080×1920 сохранён!');
       return;
@@ -539,6 +574,8 @@ function wrapText(g, text, x, y, maxW, lh) {
     const qBtn = e.target.closest('.quiz-btn');
     if (qBtn) {
       e.stopPropagation();
+      triggerNameDropBloom(e);
+      if (AudioDirector.autoEnableIfAllowed(SLIDES[cur].track)) updateSoundUI();
       const box = qBtn.closest('[data-quiz]');
       const qid = box.getAttribute('data-quiz');
       box.querySelectorAll('.quiz-btn').forEach(b => {

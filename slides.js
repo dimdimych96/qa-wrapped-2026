@@ -17,6 +17,7 @@ const TRACKS = {
   actor:       { file: 'audio/11_dimap.mp3',        label: 'HUSSVRX, $werve — HALLUCINATION',         mood: 'slowed',  bpm: 92  },
   propionate:  { file: 'audio/12_denis.mp3',        label: 'HELLBLADE — PROPIONATE',                  mood: 'phonk',   bpm: 132 },
   invisible:   { file: 'audio/13_roma.mp3',         label: 'Duran Duran — INVISIBLE',                 mood: 'synth',   bpm: 118 },
+  letithappen: { file: 'audio/15_let_it_happen.mp3', label: 'Tame Impala — Let It Happen ★',          mood: 'synth',   bpm: 125 },
   young:       { file: 'audio/14_outro.mp3',        label: 'Vacations — Young',                       mood: 'indie',   bpm: 108 }
 };
 
@@ -162,11 +163,11 @@ const SLIDES = [
       <div style="margin:auto 0">
         <div class="eyebrow">ИНТЕРАКТИВ • УГАДАЙКА #1</div>
         <div class="big-title">В какой день недели наш чат буквально горит?</div>
-        <p class="lead" style="font-size:13.5px;opacity:0.75">Тапни по варианту — проверим интуицию</p>
-        <div class="quiz-opts interactive" data-quiz="q1">
-          <button class="quiz-btn" data-ok="0"><span>Понедельник — все проснулись</span><span>→</span></button>
-          <button class="quiz-btn" data-ok="0"><span>Среда — маленькая пятница</span><span>→</span></button>
-          <button class="quiz-btn" data-ok="1"><span>Пятница — регресс и релиз!</span><span>→</span></button>
+        <div class="nd-badge dark"><span></span>ТАПНИ ПО ВАРИАНТУ ОТВЕТА</div>
+        <div class="quiz-opts interactive nd-zone" data-quiz="q1">
+          <button class="quiz-btn nd-target" data-ok="0"><span>Понедельник — все проснулись</span><span>→</span></button>
+          <button class="quiz-btn nd-target" data-ok="0"><span>Среда — маленькая пятница</span><span>→</span></button>
+          <button class="quiz-btn nd-target" data-ok="1"><span>Пятница — регресс и релиз!</span><span>→</span></button>
         </div>
         <div class="quiz-reveal" id="rev-q1">
           <b>В точку — ПЯТНИЦА (2 676 сообщений)!</b> На втором месте четверг (2 498), а самый тихий день недели — среда (1 517). Кто бы сомневался, что главный движ всегда перед выходными!
@@ -328,13 +329,14 @@ const SLIDES = [
       <div style="margin:auto 0">
         <div class="eyebrow">ИНТЕРАКТИВ • УГАДАЙКА #2</div>
         <div class="big-title" style="font-size:23px">29 мая, 04:11 утра МСК. Кто написал:</div>
-        <div style="background:#0b0c0e;color:#fff;padding:14px 16px;border-radius:14px;font-size:15px;font-weight:700;margin:12px 0">
+        <div style="background:#0b0c0e;color:#fff;padding:14px 16px;border-radius:14px;font-size:15px;font-weight:700;margin:10px 0">
           «Токен в 3 ночи — это как игра на опережение?)»
         </div>
-        <div class="quiz-opts interactive" data-quiz="q2">
-          <button class="quiz-btn" data-ok="0"><span>Олег Бабич</span><span>→</span></button>
-          <button class="quiz-btn" data-ok="1"><span>Роман Василык</span><span>→</span></button>
-          <button class="quiz-btn" data-ok="0"><span>Дмитрий Прокудин</span><span>→</span></button>
+        <div class="nd-badge dark"><span></span>НАЖМИ, ЧТОБЫ УГАДАТЬ АВТОРА</div>
+        <div class="quiz-opts interactive nd-zone" data-quiz="q2">
+          <button class="quiz-btn nd-target" data-ok="0"><span>Олег Бабич</span><span>→</span></button>
+          <button class="quiz-btn nd-target" data-ok="1"><span>Роман Василык</span><span>→</span></button>
+          <button class="quiz-btn nd-target" data-ok="0"><span>Дмитрий Прокудин</span><span>→</span></button>
         </div>
         <div class="quiz-reveal" id="rev-q2">
           <b>Это Роман Василык!</b> Поймал Максима с поличным в 4 утра — листай дальше, там легендарное продолжение диалога!
@@ -473,10 +475,10 @@ const SLIDES = [
     html: `
       <div class="eyebrow" style="color:#fff000">АКТ III • ИМЕННЫЕ МИНИ-ФИЛЬМЫ</div>
       <div class="big-title">Теперь про каждого из шести</div>
-      <p class="lead" style="font-size:12.5px;opacity:0.75;margin-bottom:6px">Листай по порядку — или тапни сразу на своего героя:</p>
-      <div class="art-grid interactive">
+      <div class="nd-badge"><span></span>ТАПНИ НА ГЕРОЯ ИЛИ ЛИСТАЙ ДАЛЬШЕ</div>
+      <div class="art-grid interactive nd-zone">
         ${Object.values(HERO_CARDS).map(h => `
-          <button class="art-tile" style="background-image:url('${h.art}')" data-jump-arc="${h.id}">
+          <button class="art-tile nd-target" style="background-image:url('${h.art}')" data-jump-arc="${h.id}">
             <div class="at-name">${h.name.split(' ')[0]}</div>
             <div class="at-role">${h.role}</div>
           </button>`).join('')}
@@ -687,24 +689,22 @@ const SLIDES = [
 
   /* ===================== АКТ IV: ГРАНД-ФИНАЛ (41–42) ===================== */
   {
-    world: 'w-paper', light: true, track: 'young', amb: 'rgba(0,229,153,0.24)',
+    world: 'w-paper', light: true, track: 'letithappen', amb: 'rgba(0,229,153,0.24)',
     html: `
       <div class="eyebrow" style="color:#ff2b26">КОМАНДА 2026 • ВСЁ В СБОРЕ</div>
       <div class="big-title">6 человек, которые держали прод</div>
-      <div class="art-grid interactive" style="margin-top:6px">
+      <div class="nd-badge dark"><span></span>ТАПНИ НА ЛЮБУЮ КАРТОЧКУ ДЛЯ PNG</div>
+      <div class="art-grid interactive nd-zone" style="margin-top:6px">
         ${Object.values(HERO_CARDS).map(h => `
-          <button class="art-tile" style="background-image:url('${h.art}');height:122px" data-jump-hero="${h.id}">
+          <button class="art-tile nd-target" style="background-image:url('${h.art}');height:120px" data-jump-hero="${h.id}">
             <div class="at-name">${h.name.split(' ')[0]}</div>
             <div class="at-role">${h.role}</div>
           </button>`).join('')}
       </div>
-      <p style="font-family:var(--font-mono);font-size:10.5px;opacity:0.65;margin-top:10px;text-align:center">
-        Тапни на любую карточку, чтобы скачать PNG 9:16
-      </p>
     `
   },
   {
-    world: 'w-rasp-red', track: 'young', amb: 'rgba(255,43,38,0.38)',
+    world: 'w-rasp-red', track: 'letithappen', amb: 'rgba(255,43,38,0.38)',
     html: `
       <div style="margin:auto 0;text-align:center">
         <div class="eyebrow" style="color:#fff">2026 → 2027 • РАСПАКОВКА ЗАВЕРШЕНА</div>
