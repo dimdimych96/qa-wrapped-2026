@@ -592,11 +592,11 @@ function wrapText(g, text, x, y, maxW, lh) {
   btnPrev.addEventListener('click', () => prev());
   btnNext.addEventListener('click', () => next());
 
-  // Smart Instagram-style tap on #shell (NEVER steals clicks from interactive buttons/quizzes/cards/sheets!)
+  // Smart Instagram-style tap on #shell (NEVER steals clicks from interactive buttons/cards/sheets!)
   shell.addEventListener('click', (e) => {
     if (sheetOpen) return;
     if (cleanMode) { setClean(false); return; }
-    if (e.target.closest('button, a, input, [data-quiz], .quiz-reveal, .chrome-top, .now-playing, .detail-sheet, .sheet-backdrop, .drill-btn, .top-tabs, .word-wall')) return;
+    if (e.target.closest('button, a, input, .chrome-top, .now-playing, .detail-sheet, .sheet-backdrop')) return;
     const rect = shell.getBoundingClientRect();
     const relX = (e.clientX - rect.left) / rect.width;
     if (relX < 0.30) prev(e);
@@ -726,9 +726,17 @@ function wrapText(g, text, x, y, maxW, lh) {
     const qBtn = e.target.closest('.quiz-btn');
     if (qBtn) {
       e.stopPropagation();
+      const box = qBtn.closest('[data-quiz]');
+      if (box.dataset.answered === '1') {
+        const rect = shell.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width;
+        if (relX < 0.30) prev(e);
+        else next(e);
+        return;
+      }
+      box.dataset.answered = '1';
       triggerNameDropBloom(e);
       if (AudioDirector.autoEnableIfAllowed(SLIDES[cur].track)) updateSoundUI();
-      const box = qBtn.closest('[data-quiz]');
       const qid = box.getAttribute('data-quiz');
       box.querySelectorAll('.quiz-btn').forEach(b => {
         b.classList.add(b.getAttribute('data-ok') === '1' ? 'correct' : 'wrong');

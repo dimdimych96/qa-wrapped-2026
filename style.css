@@ -608,7 +608,15 @@ html, body {
   line-height: 1.45;
   display: none;
 }
-.quiz-reveal.show { display: block; animation: popIn 0.28s ease; }
+.quiz-reveal.show { display: block; animation: popIn 0.28s ease; cursor: pointer; }
+.quiz-next-hint {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #d8ff2a;
+  letter-spacing: 0.04em;
+}
 @keyframes popIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ===== REAL MESSENGER CHAT REPLAY ===== */
