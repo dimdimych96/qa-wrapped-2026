@@ -304,7 +304,7 @@ function wrapText(g, text, x, y, maxW, lh) {
 }
 
 /* ==========================================================================
-   MAIN STORIES CONTROLLER (42 SLIDES)
+   MAIN STORIES CONTROLLER (45 SLIDES + IOS BOTTOM SHEET TOP-6 EXPLORER)
    ========================================================================== */
 (function initApp() {
   const slidesEl = document.getElementById('slides');
@@ -325,6 +325,106 @@ function wrapText(g, text, x, y, maxW, lh) {
   const scrubber = document.getElementById('scrubber');
   const scrubLbl = document.getElementById('scrubLbl');
   const toast = document.getElementById('toast');
+
+  // Bottom Sheet elements
+  const sheetBackdrop = document.getElementById('sheetBackdrop');
+  const detailSheet = document.getElementById('detailSheet');
+  const sheetKicker = document.getElementById('sheetKicker');
+  const sheetTitle = document.getElementById('sheetTitle');
+  const sheetClose = document.getElementById('sheetClose');
+  const sheetBody = document.getElementById('sheetBody');
+  let sheetOpen = false;
+
+  function renderSheetBars(rows) {
+    const max = Math.max(...rows.map(r => r[1]), 1);
+    return rows.map(([name, val, sub], idx) => `
+      <div class="sh-bar-row">
+        <div class="sh-bar-head">
+          <span>0${idx + 1} ${name}${sub ? ` <small style="opacity:0.58;font-weight:500">• ${sub}</small>` : ''}</span>
+          <span class="sh-bar-val">${val.toLocaleString('ru-RU')}</span>
+        </div>
+        <div class="sh-bar-track">
+          <div class="sh-bar-fill" style="width:${Math.max(8, Math.round(val / max * 100))}%"></div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function showSheet(kicker, title, bodyHtml) {
+    sheetKicker.textContent = kicker;
+    sheetTitle.textContent = title;
+    sheetBody.innerHTML = bodyHtml;
+    sheetBody.scrollTop = 0;
+    sheetOpen = true;
+    sheetBackdrop.classList.add('open');
+    detailSheet.classList.add('open');
+    detailSheet.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeSheet() {
+    if (!sheetOpen) return;
+    sheetOpen = false;
+    sheetBackdrop.classList.remove('open');
+    detailSheet.classList.remove('open');
+    detailSheet.setAttribute('aria-hidden', 'true');
+  }
+
+  function openSheet(key) {
+    const data = SHEETS[key];
+    if (!data) return;
+    const tabsHtml = data.tabs.length > 1
+      ? `<div class="sh-tabs">${data.tabs.map((t, idx) => `<button class="sh-tab ${idx === 0 ? 'active' : ''}" data-sh-tab="${t.id}">${t.label}</button>`).join('')}</div>`
+      : '';
+    const panelsHtml = data.tabs.map((t, idx) =>
+      `<div class="sh-panel" data-sh-panel="${t.id}" style="display:${idx === 0 ? 'block' : 'none'}">${renderSheetBars(t.rows)}</div>`
+    ).join('');
+    const noteHtml = data.note ? `<div class="sh-note">${data.note}</div>` : '';
+    showSheet(data.kicker, data.title, tabsHtml + panelsHtml + noteHtml);
+  }
+
+  function openWordSheet(word) {
+    const rows = BUZZ_TOPS[word];
+    if (!rows) return;
+    const total = rows.reduce((acc, r) => acc + r[1], 0);
+    const leader = rows[0];
+    const pct = Math.round((leader[1] / Math.max(total, 1)) * 100);
+    const bodyHtml = renderSheetBars(rows.map(([n, v], i) => [n, v, i === 0 ? `${pct}% всех упоминаний` : ''])) +
+      `<div class="sh-note">Главный амбассадор слова «${word}» в 2026 году — <b>${leader[0]}</b> (${leader[1]} из ${total} упоминаний).</div>`;
+    showSheet(`СЛОВАРЬ ГОДА • ${total} УПОМИНАНИЙ`, `Кто чаще всех писал «${word}»`, bodyHtml);
+  }
+
+  function openDossierSheet(heroId) {
+    const h = HERO_CARDS[heroId];
+    if (!h || !h.dossier) return;
+    const d = h.dossier;
+    const kvsHtml = `<div class="sh-kv-grid">${d.kvs.map(([v, l]) =>
+      `<div class="sh-kv"><div class="sh-kv-v">${v}</div><div class="sh-kv-l">${l}</div></div>`
+    ).join('')}</div>`;
+    const metaHtml = `
+      <div class="sh-bar-row" style="margin-bottom:8px">
+        <div class="sh-bar-head" style="font-size:12px"><span style="opacity:0.65">Главный напарник</span><span>${d.partner}</span></div>
+      </div>
+      <div class="sh-bar-row" style="margin-bottom:10px">
+        <div class="sh-bar-head" style="font-size:12px"><span style="opacity:0.65">Слова-маркеры</span><span style="text-align:right">${d.words}</span></div>
+      </div>
+    `;
+    const noteHtml = `<div class="sh-note">${d.note}</div>`;
+    showSheet(`ЛИЧНОЕ ДОСЬЕ 2026 • ${h.badge}`, h.name, kvsHtml + metaHtml + noteHtml);
+  }
+
+  sheetClose.addEventListener('click', (e) => { e.stopPropagation(); closeSheet(); });
+  sheetBackdrop.addEventListener('click', (e) => { e.stopPropagation(); closeSheet(); });
+  detailSheet.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const tabBtn = e.target.closest('[data-sh-tab]');
+    if (tabBtn) {
+      const id = tabBtn.getAttribute('data-sh-tab');
+      detailSheet.querySelectorAll('[data-sh-tab]').forEach(b => b.classList.toggle('active', b === tabBtn));
+      detailSheet.querySelectorAll('[data-sh-panel]').forEach(p => {
+        p.style.display = p.getAttribute('data-sh-panel') === id ? 'block' : 'none';
+      });
+    }
+  });
 
   function triggerNameDropBloom(e) {
     if (!ndBloom || !e) return;
@@ -438,6 +538,7 @@ function wrapText(g, text, x, y, maxW, lh) {
 
   let lastTrack = null;
   function goTo(idx) {
+    closeSheet();
     idx = Math.max(0, Math.min(TOTAL - 1, idx));
     cur = idx;
     if (cur > 0) interacted = true;
@@ -491,10 +592,11 @@ function wrapText(g, text, x, y, maxW, lh) {
   btnPrev.addEventListener('click', () => prev());
   btnNext.addEventListener('click', () => next());
 
-  // Smart Instagram-style tap on #shell (NEVER steals clicks from interactive buttons/quizzes/cards!)
+  // Smart Instagram-style tap on #shell (NEVER steals clicks from interactive buttons/quizzes/cards/sheets!)
   shell.addEventListener('click', (e) => {
+    if (sheetOpen) return;
     if (cleanMode) { setClean(false); return; }
-    if (e.target.closest('button, a, input, [data-quiz], .quiz-reveal, .chrome-top, .now-playing')) return;
+    if (e.target.closest('button, a, input, [data-quiz], .quiz-reveal, .chrome-top, .now-playing, .detail-sheet, .sheet-backdrop, .drill-btn, .top-tabs, .word-wall')) return;
     const rect = shell.getBoundingClientRect();
     const relX = (e.clientX - rect.left) / rect.width;
     if (relX < 0.30) prev(e);
@@ -532,15 +634,54 @@ function wrapText(g, text, x, y, maxW, lh) {
     if (restartBtn) { e.stopPropagation(); goTo(1); return; }
 
     const toHeroes = e.target.closest('#btnToHeroes');
-    if (toHeroes) { e.stopPropagation(); goTo(22); return; }
+    if (toHeroes) { e.stopPropagation(); goTo(24); return; }
 
     const shareAll = e.target.closest('#btnShareAll');
     if (shareAll) {
       e.stopPropagation();
       const base = location.href.split('?')[0];
       const urlLine = base.startsWith('http') ? `\n\nОткрыть (включай звук 🔊): ${base}` : '';
-      const txt = `✸ РАСПАКОВКА QA 2026 — Лавка × Яндекс.Про!\n\n42 слайда итогов года по Трекеру + всему чату + коллекционные карточки с выгрузкой в PNG 9:16:\n• 989 закрытых задач | 993 созданных тикета | 3 466 на радаре\n• 29 критов и блокеров | 76 эскалаций | 10 711 сообщений\n• Угадайки, чек Лавки, ночной чат 04:11 и саундтрек из 14 треков!${urlLine}`;
+      const txt = `✸ РАСПАКОВКА QA 2026 — Лавка × Яндекс.Про!\n\n45 слайдов итогов года по Трекеру + всему чату + интерактивные Топ-6, досье и коллекционные карточки с выгрузкой в PNG 9:16:\n• 989 закрытых задач | 993 созданных тикета | 3 466 на радаре\n• 29 критов и блокеров | 76 эскалаций | 10 711 сообщений\n• Угадайки, чек Лавки, интерактивный словарь слов, ночной чат 04:11 и саундтрек из 15 треков!${urlLine}`;
       try { await navigator.clipboard.writeText(txt); showToast('Тизер со ссылкой скопирован!'); } catch { alert(txt); }
+      return;
+    }
+
+    const drillBtn = e.target.closest('[data-sheet]');
+    if (drillBtn) {
+      e.stopPropagation();
+      triggerNameDropBloom(e);
+      if (AudioDirector.autoEnableIfAllowed(SLIDES[cur].track)) updateSoundUI();
+      openSheet(drillBtn.getAttribute('data-sheet'));
+      return;
+    }
+
+    const wordBtn = e.target.closest('[data-word]');
+    if (wordBtn) {
+      e.stopPropagation();
+      triggerNameDropBloom(e);
+      if (AudioDirector.autoEnableIfAllowed(SLIDES[cur].track)) updateSoundUI();
+      openWordSheet(wordBtn.getAttribute('data-word'));
+      return;
+    }
+
+    const dossierBtn = e.target.closest('[data-dossier]');
+    if (dossierBtn) {
+      e.stopPropagation();
+      triggerNameDropBloom(e);
+      if (AudioDirector.autoEnableIfAllowed(SLIDES[cur].track)) updateSoundUI();
+      openDossierSheet(dossierBtn.getAttribute('data-dossier'));
+      return;
+    }
+
+    const topTab = e.target.closest('.top-tab');
+    if (topTab) {
+      e.stopPropagation();
+      triggerNameDropBloom(e);
+      if (AudioDirector.autoEnableIfAllowed(SLIDES[cur].track)) updateSoundUI();
+      const slideEl = topTab.closest('.slide');
+      const targetId = topTab.getAttribute('data-tab');
+      slideEl.querySelectorAll('.top-tab').forEach(b => b.classList.toggle('active', b === topTab));
+      slideEl.querySelectorAll('.top-panel').forEach(p => p.classList.toggle('active', p.id === targetId));
       return;
     }
 
@@ -600,15 +741,20 @@ function wrapText(g, text, x, y, maxW, lh) {
 
   // Keyboard & Touch swipe
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (sheetOpen) { closeSheet(); return; }
+      if (cleanMode) { setClean(false); return; }
+    }
+    if (sheetOpen) return;
     if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
     if (e.key === 'm' || e.key === 'M') { AudioDirector.toggle(SLIDES[cur].track); updateSoundUI(); }
-    if (e.key === 'Escape' && cleanMode) setClean(false);
   });
 
   let tx = 0, ty = 0;
   shell.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
   shell.addEventListener('touchend', (e) => {
+    if (sheetOpen) return;
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev();
   }, { passive: true });

@@ -726,7 +726,7 @@ html, body {
 }
 .art-tile {
   position: relative;
-  height: 136px;
+  height: 118px;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid rgba(255,255,255,0.18);
@@ -989,6 +989,197 @@ html, body {
   color: rgba(245, 243, 237, 0.34);
   margin-top: 22px;
 }
+
+/* ===== INTERACTIVE DRILL-DOWN PILL & IOS BOTTOM SHEET (TOP-6 EXPLORER) ===== */
+.shell.clean-mode .drill-btn { opacity: 0 !important; pointer-events: none !important; }
+
+.drill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 12px;
+  width: fit-content;
+  transition: transform 0.14s ease, background 0.18s ease;
+}
+.drill-btn:hover { background: rgba(255,255,255,0.2); }
+.drill-btn.dark {
+  background: rgba(11,12,14,0.08);
+  border-color: rgba(11,12,14,0.75);
+  color: #0b0c0e;
+}
+.drill-btn.dark:hover { background: #0b0c0e; color: #f3efe6; }
+.drill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff000;
+  position: relative;
+  flex-shrink: 0;
+}
+.drill-btn.dark .drill-dot { background: #ff2b26; }
+.drill-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  animation: ndPing 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Clickable buzzword tags */
+.ww-tag.btn {
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  transition: transform 0.14s ease, background 0.16s ease, color 0.16s ease;
+}
+.ww-tag.btn:hover { background: #0b0c0e; color: #d8ff2a; border-color: #0b0c0e; }
+.ww-tag.btn.solid { background: #0b0c0e; color: #d8ff2a; border-color: #0b0c0e; }
+
+/* Inline Top Switcher Tabs on Top-6 Slide */
+.top-tabs {
+  display: flex;
+  gap: 5px;
+  margin: 8px 0 12px;
+  flex-wrap: wrap;
+}
+.top-tab {
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: all 0.16s ease;
+}
+.top-tab.active {
+  background: #fff000;
+  color: #0b0c0e;
+  border-color: #fff000;
+  opacity: 1;
+}
+.w-paper .top-tab.active, .w-acid .top-tab.active, .w-mint .top-tab.active {
+  background: #0b0c0e;
+  color: #f3efe6;
+  border-color: #0b0c0e;
+}
+.top-panel { display: none; }
+.top-panel.active { display: block; animation: popIn 0.22s ease; }
+.top-panel .swiss-bar-wrap { padding: 6px 0 7px; }
+.top-panel .swiss-bar-head { margin-bottom: 4px; font-size: 13px; }
+.top-panel .swiss-bar-track { height: 8px; }
+
+/* Frosted iOS Bottom Sheet Drawer */
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 55;
+  background: rgba(5, 7, 10, 0.62);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+.sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.detail-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 78%;
+  z-index: 58;
+  background: #111319;
+  color: #f5f3ed;
+  border-top: 1px solid rgba(255,255,255,0.16);
+  border-radius: 26px 26px 0 0;
+  padding: 10px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(105%);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 -20px 60px rgba(0,0,0,0.65);
+}
+.detail-sheet.open { transform: translateY(0); }
+
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.24);
+  margin: 0 auto 12px;
+  flex-shrink: 0;
+}
+.sheet-hdr {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+.sheet-kicker { font-family: var(--font-mono); font-size: 10px; color: #fff000; letter-spacing: 0.08em; margin-bottom: 3px; }
+.sheet-title { font-family: var(--font-display); font-size: 18px; font-weight: 800; line-height: 1.15; }
+.sheet-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.sheet-close:hover { background: rgba(255,255,255,0.22); }
+
+.sheet-body {
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+.sheet-body::-webkit-scrollbar { display: none; }
+
+.sh-tabs { display: flex; gap: 5px; margin-bottom: 12px; flex-wrap: wrap; }
+.sh-tab {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: rgba(255,255,255,0.72);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sh-tab.active { background: #fff000; color: #0b0c0e; border-color: #fff000; }
+
+.sh-bar-row { margin-bottom: 10px; }
+.sh-bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.sh-bar-val { font-family: var(--font-mono); font-weight: 700; color: #fff000; }
+.sh-bar-track { height: 7px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.sh-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #00e599, #fff000); }
+
+.sh-kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.sh-kv { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 13px; padding: 10px 11px; }
+.sh-kv-v { font-family: var(--font-display); font-size: 17px; font-weight: 900; color: #fff; }
+.sh-kv-l { font-size: 10.5px; color: rgba(255,255,255,0.65); margin-top: 2px; line-height: 1.25; }
+.sh-note { font-size: 12px; line-height: 1.45; color: rgba(255,255,255,0.76); border-left: 2px solid #fff000; padding-left: 10px; margin-top: 10px; }
 
 .toast {
   position: fixed;

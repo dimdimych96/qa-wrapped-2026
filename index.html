@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=44" />
+<link rel="stylesheet" href="style.css?v=45" />
 </head>
 <body>
 <div class="stage" id="stage">
@@ -53,6 +53,20 @@
         <span id="npText">OVERWERK, Pilotpriest — Parallel</span>
       </div>
     </div>
+
+    <!-- iOS-style Interactive Detail Bottom Sheet -->
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+    <div class="detail-sheet" id="detailSheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-hdr">
+        <div>
+          <div class="sheet-kicker" id="sheetKicker">ПОДРОБНАЯ СТАТИСТИКА</div>
+          <div class="sheet-title" id="sheetTitle">Топ-6 команды</div>
+        </div>
+        <button class="sheet-close" id="sheetClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
   </div>
 
   <!-- Desktop review scrubber -->
@@ -65,7 +79,7 @@
   <audio id="storyPlayer" playsinline webkit-playsinline loop preload="auto"></audio>
 </div>
 
-<script src="slides.js?v=44"></script>
-<script src="app.js?v=44"></script>
+<script src="slides.js?v=45"></script>
+<script src="app.js?v=45"></script>
 </body>
 </html>

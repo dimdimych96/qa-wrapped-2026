@@ -1,6 +1,6 @@
 /* ==========================================================================
-   QA WRAPPED 2026 (v4 — РАСПАКОВКА DIRECTOR'S CUT)
-   42 slides • 8 visual worlds • 14 tracks from Dmitry's "Мой 2026"
+   QA WRAPPED 2026 (v4.5 — РАСПАКОВКА DIRECTOR'S CUT + TOP-6 EXPLORER)
+   45 slides • 8 visual worlds • 15 tracks • Deep interactive Top-6 & Dossiers
    ========================================================================== */
 
 const TRACKS = {
@@ -23,54 +23,175 @@ const TRACKS = {
 
 const HERO_CARDS = {
   maks: {
-    id: 'maks', slideIdx: 25, arcIdx: 23, art: 'assets/hero_maks.jpg',
+    id: 'maks', slideIdx: 27, arcIdx: 25, art: 'assets/hero_maks.jpg',
     name: 'Максим Казанцев', role: 'Штурман релизов', color: '#ffcc00',
     badge: '01 / 06 • #1 ПО ЗАДАЧАМ',
     metrics: [['476', 'задач закрыто'], ['615', 'создано + 21 крит'], ['74 / 71', 'утра и дьюты']],
     quote: '«Я буквально не могу курсором двигать)) мешаю агенту»',
-    footer: '#1 ЗАДАЧИ • #1 ЭСКАЛАЦИИ • #1 AI'
+    footer: '#1 ЗАДАЧИ • #1 ЭСКАЛАЦИИ • #1 AI',
+    dossier: {
+      partner: 'Олег Бабич (868 быстрых диалогов)',
+      words: '«release / beta» (95%), «агент / MCP» (#1 — 28)',
+      kvs: [['2 535', 'сообщений (#1)'], ['17 570', 'слов (#1)'], ['1 612', 'на радаре (#1)'], ['38', 'эскалаций (#1)'], ['1 024', 'реплая (#1)'], ['173', 'ссылки (#1)']],
+      note: 'Абсолютный #1 в команде по закрытым задачам (476), созданным тикетам (615), критам (21), личным закрытиям дьютов (71), утренним стартам (74) и длине монолога (10 сообщений за 6 минут).'
+    }
   },
   oleg: {
-    id: 'oleg', slideIdx: 28, arcIdx: 26, art: 'assets/hero_oleg.jpg',
+    id: 'oleg', slideIdx: 30, arcIdx: 28, art: 'assets/hero_oleg.jpg',
     name: 'Олег Бабич', role: 'Реактивный снайпер QA', color: '#38bdf8',
     badge: '02 / 06 • #1 СКОРОСТЬ',
     metrics: [['18 сек', 'медиана ответа'], ['146', 'задач + 11 смоуков'], ['36 / 90%', 'вечеров и «пупупу»']],
     quote: '«Конфиги я еще до багрепорта нашел все и проверил (тестинг/прод)»',
-    footer: '#1 СКОРОСТЬ • #1 ВЕЧЕРНИЙ СТРАЖ'
+    footer: '#1 СКОРОСТЬ • #1 ВЕЧЕРНИЙ СТРАЖ',
+    dossier: {
+      partner: 'Максим Казанцев (868 диалогов) & Дима Б. (542)',
+      words: '«пупупу» (90%!), «ваще» (100%!), «500/упал» (#1 — 31)',
+      kvs: [['18 сек', 'медиана ответа (#1)'], ['1 157', 'ответов < 1 мин'], ['2 236', 'сообщений (#2)'], ['114', '«хаха/ору» (#1)'], ['451', 'на радаре (#3)'], ['11', 'смоуков прода (#1)']],
+      note: 'Самый быстрый отклик в команде, #1 Вечерний страж (36 раз закрывал день), #1 по смеху и #2 по закрытым задачам (146) + 6 недель дежурств.'
+    }
   },
   dimab: {
-    id: 'dimab', slideIdx: 31, arcIdx: 29, art: 'assets/hero_dimab.jpg',
+    id: 'dimab', slideIdx: 33, arcIdx: 31, art: 'assets/hero_dimab.jpg',
     name: 'Дмитрий Борона', role: 'Страж прода и дебага', color: '#00e599',
     badge: '03 / 06 • #1 ДЕЖУРСТВА',
     metrics: [['7 нед.', 'дежурств (#1)'], ['77', 'Charles & ADB'], ['145 дн.', 'в строю + 40 дьютов']],
     quote: '«Смотрю, круто инструкция есть. А это оказывается моя»',
-    footer: '#1 ДЕЖУРСТВА • #1 ДЕБАГ • 100% ПЖСТА'
+    footer: '#1 ДЕЖУРСТВА • #1 ДЕБАГ • 100% ПЖСТА',
+    dossier: {
+      partner: 'Олег Бабич (542 диалога) & Максим (421)',
+      words: '«пжста» (100%!), «благодарю» (83%), «лавка/склад» (#1 — 46)',
+      kvs: [['7 нед.', 'дежурств (#1)'], ['40', 'дьютов закрыл (#2)'], ['110', 'тикетов создал (#2)'], ['17', 'эскалаций (#2)'], ['145 дн.', 'в чате (#1)'], ['54', '«спасибо» команде (#1)']],
+      note: 'Главный дежурный года, #1 по Charles/ADB/логам (77 разборов), 35 сжатых видео-пруфов, пойманный блокер маршрута и автор самой залайканной инструкции года.'
+    }
   },
   dimap: {
-    id: 'dimap', slideIdx: 34, arcIdx: 32, art: 'assets/hero_dimap.jpg',
+    id: 'dimap', slideIdx: 36, arcIdx: 34, art: 'assets/hero_dimap.jpg',
     name: 'Дмитрий Прокудин', role: 'Щит прода и чата', color: '#ff5a36',
     badge: '04 / 06 • #1 БАГХАНТЕР',
     metrics: [['60', 'дьютов поймано'], ['266', 'быстрых ответов'], ['37', '«спасибо» (#1)']],
     quote: '«на тикет посмотрел вроде ок — протестировано»',
-    footer: '#1 БАГХАНТЕР • #1 СКОРАЯ QA-ПОМОЩЬ'
+    footer: '#1 БАГХАНТЕР • #1 СКОРАЯ QA-ПОМОЩЬ',
+    dossier: {
+      partner: 'Максим Казанцев (582 диалога) & Олег (421)',
+      words: '«походу» (52%), «прикол» (50%), «спасиб» (61%)',
+      kvs: [['60', 'дьютов поймал (#1)'], ['266', 'быстрых ответов (#1)'], ['37', '«спасибо» получено (#1)'], ['109', 'задач закрыто'], ['10', 'смоуков прода'], ['26.7', 'симв/смс (лаконизм #1)']],
+      note: 'Главный багхантер и скорая QA-помощь всей команды: отвечает первым, выручает без воды и держит 406 тикетов на радаре + 5 недель дежурств.'
+    }
   },
   denis: {
-    id: 'denis', slideIdx: 37, arcIdx: 35, art: 'assets/hero_denis.jpg',
+    id: 'denis', slideIdx: 39, arcIdx: 37, art: 'assets/hero_denis.jpg',
     name: 'Денис Соловьёв', role: 'Титан заказов и WMS', color: '#fb923c',
     badge: '05 / 06 • #1 ORDER-FLOW',
     metrics: [['316', 'WMS & заказы'], ['461', 'тикет на радаре'], ['56 / 6', 'дьютов и недель']],
     quote: '«я себе всех курьеров заказами заблочил)»',
-    footer: '#1 ЗАКАЗЫ И WMS • #2 БАГХАНТЕР'
+    footer: '#1 ЗАКАЗЫ И WMS • #2 БАГХАНТЕР',
+    dossier: {
+      partner: 'Максим Казанцев (564 диалога) & Олег (433)',
+      words: '«заказ» (#1 — 104!), «слот/смена» (#1 — 37!), «отображается» (77%)',
+      kvs: [['316', 'тредов WMS+заказы (#1)'], ['461', 'на радаре (#2)'], ['116', 'задач закрыто (#3)'], ['56', 'дьютов поймано (#2)'], ['6 нед.', 'дежурств (#2)'], ['144 дн.', 'активных дней (#2)']],
+      note: 'Энциклопедия полного цикла заказа — от полки даркстора до рук курьера. Поймал крит автопринятия заказа, 127 ссылок в чате (#3) и железная выдержка.'
+    }
   },
   roma: {
-    id: 'roma', slideIdx: 40, arcIdx: 38, art: 'assets/hero_roma.jpg',
+    id: 'roma', slideIdx: 42, arcIdx: 40, art: 'assets/hero_roma.jpg',
     name: 'Роман Василык', role: 'Тихий снайпер QA', color: '#d8ff2a',
     badge: '06 / 06 • #1 КПД ГОДА',
     metrics: [['18 / 100', 'КПД задач (#1!)'], ['105', 'QA-задач за год'], ['2', 'крита и блокера']],
     quote: '«Симулятор скачивания сборок (в моем случае еще и прода)»',
-    footer: '#1 КПД ×3 • INVISIBLE EDITION'
+    footer: '#1 КПД ×3 • INVISIBLE EDITION',
+    dossier: {
+      partner: 'Командный снайпер (68 точечных ответов)',
+      words: '«прост», «токен», лучшая плотность текста (8.9 слов/смс)',
+      kvs: [['18 / 100', 'задач на 100 смс (#1)'], ['105', 'QA-задач за год'], ['21', 'дьют поймано'], ['2', 'крита и блокера'], ['173', 'тикета на радаре'], ['56.9', 'симв/смс (#2 глубина)']],
+      note: 'КПД почти в 3 раза выше среднего по команде, пойманный блокер зависания логина, автор легендарного ночного вопроса в 04:11 и реплики про пиво и будильник (♥4).'
+    }
   }
 };
+
+const BUZZ_TOPS = {
+  'заказ': [['Денис', 104], ['Дима Б.', 94], ['Олег', 69], ['Дима П.', 57], ['Максим', 51], ['Роман', 43]],
+  'прод': [['Максим', 65], ['Олег', 49], ['Дима Б.', 27], ['Денис', 22], ['Дима П.', 21], ['Роман', 12]],
+  'курьер / кура': [['Максим', 44], ['Олег', 33], ['Дима Б.', 31], ['Денис', 27], ['Дима П.', 27], ['Роман', 18]],
+  'лавка / склад': [['Дима Б.', 46], ['Олег', 39], ['Денис', 28], ['Максим', 21], ['Дима П.', 20], ['Роман', 9]],
+  'дьют': [['Максим', 38], ['Дима Б.', 35], ['Олег', 28], ['Денис', 26], ['Дима П.', 7], ['Роман', 5]],
+  'слот / смена': [['Денис', 37], ['Олег', 28], ['Дима П.', 22], ['Дима Б.', 22], ['Максим', 18], ['Роман', 9]],
+  '500 / упал': [['Олег', 31], ['Дима Б.', 24], ['Максим', 22], ['Денис', 21], ['Дима П.', 16], ['Роман', 11]],
+  'тестинг': [['Олег', 26], ['Максим', 24], ['Дима Б.', 24], ['Дима П.', 16], ['Роман', 9], ['Денис', 7]],
+  'ИИ / MCP / агент': [['Максим', 28], ['Олег', 21], ['Дима Б.', 20], ['Дима П.', 20], ['Роман', 6], ['Денис', 1]],
+  'аллюр / автотест': [['Максим', 21], ['Дима Б.', 19], ['Олег', 18], ['Денис', 8], ['Дима П.', 2], ['Роман', 2]]
+};
+
+const SHEETS = {
+  chat_tops: {
+    kicker: 'ТОП-6 ЧАТА • 10 711 СООБЩЕНИЙ',
+    title: 'Кто держал пульс Телемоста',
+    tabs: [
+      { id: 'msgs', label: 'Сообщения', rows: [['Максим Казанцев', 2535, '23.7%'], ['Олег Бабич', 2236, '20.9%'], ['Дмитрий Борона', 1872, '17.5%'], ['Дмитрий Прокудин', 1764, '16.5%'], ['Денис Соловьёв', 1678, '15.7%'], ['Роман Василык', 582, '5.4%']] },
+      { id: 'words', label: 'Слова', rows: [['Максим Казанцев', 17570, '58.2 симв/смс'], ['Олег Бабич', 13338, '33.5 симв/смс'], ['Дмитрий Борона', 12399, '47.1 симв/смс'], ['Дмитрий Прокудин', 7902, '26.7 симв/смс'], ['Денис Соловьёв', 7894, '35.6 симв/смс'], ['Роман Василык', 5211, '56.9 симв/смс']] },
+      { id: 'laugh', label: 'Смех', rows: [['Олег Бабич', 120, 'король юмора'], ['Дмитрий Борона', 26, ''], ['Денис Соловьёв', 21, ''], ['Максим Казанцев', 15, ''], ['Роман Василык', 15, ''], ['Дмитрий Прокудин', 13, '']] },
+      { id: 'links', label: 'Ссылки', rows: [['Максим Казанцев', 173, '1 024 реплая'], ['Дмитрий Борона', 151, '458 реплаев'], ['Денис Соловьёв', 127, '245 реплаев'], ['Дмитрий Прокудин', 51, '240 реплаев'], ['Олег Бабич', 27, '634 реплая'], ['Роман Василык', 18, '109 реплаев']] }
+    ],
+    note: 'Рекорд стабильности в чате: Дима Борона писал 145 дней из ~150 рабочих, Максим и Денис — по 144 дня.'
+  },
+  receipt_tops: {
+    kicker: 'РАСШИФРОВКА ЧЕКА №2026',
+    title: 'Смоуки прода и дни в строю',
+    tabs: [
+      { id: 'smokes', label: 'Смоуки и регрессы (48)', rows: [['Максим Казанцев', 11, ''], ['Олег Бабич', 11, ''], ['Дмитрий Прокудин', 10, ''], ['Денис Соловьёв', 8, ''], ['Дмитрий Борона', 5, ''], ['Роман Василык', 3, '']] },
+      { id: 'days', label: 'Активные дни в чате', rows: [['Дмитрий Борона', 145, '#1'], ['Максим Казанцев', 144, '#2'], ['Денис Соловьёв', 144, '#2'], ['Олег Бабич', 137, ''], ['Дмитрий Прокудин', 137, ''], ['Роман Василык', 102, '']] }
+    ],
+    note: 'Все цифры сверены по Трекеру за 2026 год и полной выгрузке Телемоста с 26 марта по 4 декабря.'
+  },
+  tracker_qa: {
+    kicker: 'ТРЕКЕР • ОЧЕРЕДЬ QA (725 ЗАДАЧ)',
+    title: 'Детализация по QA-задачам',
+    tabs: [
+      { id: 'qa725', label: 'QA-задачи (725)', rows: [['Максим Казанцев', 166, '22.9%'], ['Олег Бабич', 138, '19.0%'], ['Денис Соловьёв', 132, '18.2%'], ['Роман Василык', 105, '14.5%'], ['Дмитрий Прокудин', 102, '14.1%'], ['Дмитрий Борона', 82, '11.3%']] },
+      { id: 'all989', label: 'Все закрытые (989)', rows: [['Максим Казанцев', 476, 'вкл. автохилл'], ['Олег Бабич', 146, ''], ['Денис Соловьёв', 116, ''], ['Дмитрий Прокудин', 109, ''], ['Дмитрий Борона', 86, ''], ['Роман Василык', 56, '']] }
+    ],
+    note: 'Почти по 2 проверенные задачи каждый календарный день года — на команду из 6 человек.'
+  },
+  duty_closed: {
+    kicker: 'ДЕЖУРСТВА • ФИНАЛЬНЫЕ ЗАКРЫТИЯ',
+    title: 'Кто лично закрыл 139 дьютов',
+    tabs: [
+      { id: 'closed139', label: 'Закрыто лично (139)', rows: [['Максим Казанцев', 71, '51%'], ['Дмитрий Борона', 40, '29%'], ['Олег Бабич', 10, ''], ['Дмитрий Прокудин', 10, ''], ['Денис Соловьёв', 5, ''], ['Роман Василык', 3, '']] },
+      { id: 'weeks29', label: 'Недели дежурств (29)', rows: [['Дмитрий Борона', 7, '#1'], ['Олег Бабич', 6, '#2'], ['Денис Соловьёв', 6, '#2'], ['Максим Казанцев', 5, '#3'], ['Дмитрий Прокудин', 5, '#3']] }
+    ],
+    note: 'Всего за 2026 год по стриму «Курьеры и order-flow» прилетело 604 дьюта — 529 уже закрыто (87.6%).'
+  },
+  morning_night: {
+    kicker: 'БИОРИТМЫ • КТО ПЕРВЫЙ И ПОСЛЕДНИЙ',
+    title: 'Жаворонки vs Вечерние стражи',
+    tabs: [
+      { id: 'morn', label: 'Утренние стартеры', rows: [['Максим Казанцев', 74, 'почти каждый 2-й день'], ['Дмитрий Борона', 45, ''], ['Олег Бабич', 16, ''], ['Денис Соловьёв', 13, ''], ['Дмитрий Прокудин', 11, ''], ['Роман Василык', 3, '']] },
+      { id: 'eve', label: 'Вечерние стражи', rows: [['Олег Бабич', 36, '#1'], ['Дмитрий Борона', 35, '#2'], ['Дмитрий Прокудин', 31, '#3'], ['Денис Соловьёв', 27, ''], ['Максим Казанцев', 24, ''], ['Роман Василык', 9, '']] }
+    ],
+    note: 'Максим открывает смену, Олег и Дима Б. закрывают свет в чате вечером.'
+  },
+  helpers_thanks: {
+    kicker: 'ВЗАИМОВЫРУЧКА • СКОРАЯ QA-ПОМОЩЬ',
+    title: 'Главные решалы чата',
+    tabs: [
+      { id: 'fast', label: 'Ответы на «?»', rows: [['Дмитрий Прокудин', 266, '#1'], ['Максим Казанцев', 247, '#2'], ['Олег Бабич', 238, '#3'], ['Денис Соловьёв', 205, ''], ['Дмитрий Борона', 202, ''], ['Роман Василык', 68, '']] },
+      { id: 'rcvd', label: '«Спасибо» получено', rows: [['Дмитрий Прокудин', 37, '#1 Решала'], ['Дмитрий Борона', 25, '#2'], ['Олег Бабич', 25, '#2'], ['Денис Соловьёв', 21, ''], ['Максим Казанцев', 19, ''], ['Роман Василык', 11, '']] },
+      { id: 'given', label: '«Спасибо» сказано', rows: [['Дмитрий Борона', 54, '#1 благодарный'], ['Максим Казанцев', 33, '#2'], ['Денис Соловьёв', 16, ''], ['Дмитрий Прокудин', 16, ''], ['Олег Бабич', 15, ''], ['Роман Василык', 11, '']] }
+    ],
+    note: 'Посчитано по реальным быстрым ответам на вопросы в пределах 10 минут и благодарностям коллег сразу после ответа.'
+  }
+};
+
+function renderInlineTop(rows, accentClass) {
+  const max = Math.max(...rows.map(r => r[1]), 1);
+  return `<div class="swiss-list">${rows.map(([name, val, sub], idx) => `
+    <div class="swiss-bar-wrap">
+      <div class="swiss-bar-head">
+        <span>0${idx + 1} ${name}${sub ? ` <small style="opacity:0.6;font-weight:500">• ${sub}</small>` : ''}</span>
+        <span class="swiss-bar-num">${val.toLocaleString('ru-RU')}</span>
+      </div>
+      <div class="swiss-bar-track"><div class="swiss-bar-fill ${idx === 0 ? accentClass : ''}" style="width:${Math.max(10, Math.round(val / max * 100))}%"></div></div>
+    </div>`).join('')}</div>`;
+}
 
 function renderHeroCard(h) {
   return `
@@ -87,7 +208,8 @@ function renderHeroCard(h) {
       </div>
       <div class="hero-quote-line">${h.quote}</div>
       <div class="card-actions interactive">
-        <button class="card-btn" data-png="${h.id}">Скачать PNG 9:16</button>
+        <button class="card-btn nd-target" data-png="${h.id}">PNG 9:16</button>
+        <button class="card-btn sec nd-target" data-dossier="${h.id}">Досье</button>
         <button class="card-btn sec" data-link="${h.id}">Ссылка</button>
       </div>
     </div>
@@ -151,30 +273,34 @@ const SLIDES = [
         <p class="lead" style="margin-top:14px">
           Это объём полноценного романа — только вместо глав про любовь тут «легли сборки», «чей курьер?» и «прод 500тит».
         </p>
+        <button class="drill-btn dark nd-target interactive" data-sheet="chat_tops"><span class="drill-dot"></span>Топ-6 чата: сообщения, слова, смех →</button>
       </div>
     `
   },
   {
     world: 'w-cinema', track: 'parallel', amb: 'rgba(0,229,153,0.18)',
     html: `
-      <div class="receipt">
-        <div class="rcp-head">
-          <div class="rcp-logo">ЯНДЕКС ЛАВКА • QA</div>
-          <div class="rcp-meta">ЧЕК ЗА 2026 ГОД • КАССА #06-PRO</div>
-          <div class="rcp-meta">01.01.2026 — 04.12.2026</div>
+      <div style="margin:auto 0;display:flex;flex-direction:column">
+        <div class="receipt" style="margin:0">
+          <div class="rcp-head">
+            <div class="rcp-logo">ЯНДЕКС ЛАВКА • QA</div>
+            <div class="rcp-meta">ЧЕК ЗА 2026 ГОД • КАССА #06-PRO</div>
+            <div class="rcp-meta">01.01.2026 — 04.12.2026</div>
+          </div>
+          <div class="rcp-row"><span>ЗАКРЫТО ЗАДАЧ В ТРЕКЕРЕ</span><strong>989 шт</strong></div>
+          <div class="rcp-row"><span>СОЗДАНО ТИКЕТОВ И БАГОВ</span><strong>993 шт</strong></div>
+          <div class="rcp-row"><span>ТИКЕТОВ НА РАДАРЕ</span><strong>3 466 шт</strong></div>
+          <div class="rcp-row"><span>ЗАКРЫТО ДЬЮТОВ СТРИМА</span><strong>529 / 604</strong></div>
+          <div class="rcp-row"><span>СМОУКОВ И РЕГРЕССОВ ПРОДА</span><strong>48 шт</strong></div>
+          <div class="rcp-row"><span>НЕДЕЛЬ ДЕЖУРСТВ PRO</span><strong>29 нед</strong></div>
+          <div class="rcp-row"><span>КРИТОВ И БЛОКЕРОВ ПОЙМАНО</span><strong>29 шт</strong></div>
+          <div class="rcp-row"><span>ЭСКАЛАЦИЙ СМЕЖНИКАМ</span><strong>76 шт</strong></div>
+          <div class="rcp-row"><span>СООБЩЕНИЙ В ВЫХОДНЫЕ</span><strong>1 шт</strong></div>
+          <div class="rcp-total"><span>ИТОГО ЗА ГОД</span><span>0% ХАЛТУРЫ</span></div>
+          <div class="barcode"></div>
+          <div class="rcp-foot">СПАСИБО ЗА СМЕНУ • УВИДИМСЯ В 2027</div>
         </div>
-        <div class="rcp-row"><span>ЗАКРЫТО ЗАДАЧ В ТРЕКЕРЕ</span><strong>989 шт</strong></div>
-        <div class="rcp-row"><span>СОЗДАНО ТИКЕТОВ И БАГОВ</span><strong>993 шт</strong></div>
-        <div class="rcp-row"><span>ТИКЕТОВ НА РАДАРЕ</span><strong>3 466 шт</strong></div>
-        <div class="rcp-row"><span>ЗАКРЫТО ДЬЮТОВ СТРИМА</span><strong>529 / 604</strong></div>
-        <div class="rcp-row"><span>СМОУКОВ И РЕГРЕССОВ ПРОДА</span><strong>48 шт</strong></div>
-        <div class="rcp-row"><span>НЕДЕЛЬ ДЕЖУРСТВ PRO</span><strong>29 нед</strong></div>
-        <div class="rcp-row"><span>КРИТОВ И БЛОКЕРОВ ПОЙМАНО</span><strong>29 шт</strong></div>
-        <div class="rcp-row"><span>ЭСКАЛАЦИЙ СМЕЖНИКАМ</span><strong>76 шт</strong></div>
-        <div class="rcp-row"><span>СООБЩЕНИЙ В ВЫХОДНЫЕ</span><strong>1 шт</strong></div>
-        <div class="rcp-total"><span>ИТОГО ЗА ГОД</span><span>0% ХАЛТУРЫ</span></div>
-        <div class="barcode"></div>
-        <div class="rcp-foot">СПАСИБО ЗА СМЕНУ • УВИДИМСЯ В 2027</div>
+        <button class="drill-btn nd-target interactive" style="align-self:center;margin-top:10px" data-sheet="receipt_tops"><span class="drill-dot"></span>Расшифровка чека: смоуки и дни →</button>
       </div>
     `
   },
@@ -210,6 +336,7 @@ const SLIDES = [
         <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>05 Дмитрий Борона</span><span class="swiss-bar-num">86</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:29%"></div></div></div>
         <div class="swiss-bar-wrap"><div class="swiss-bar-head"><span>06 Роман Василык (105 в QA)</span><span class="swiss-bar-num">56</span></div><div class="swiss-bar-track"><div class="swiss-bar-fill" style="width:22%"></div></div></div>
       </div>
+      <button class="drill-btn dark nd-target interactive" data-sheet="tracker_qa"><span class="drill-dot"></span>Подробнее: зачёт по 725 QA-задачам →</button>
     `
   },
   {
@@ -240,6 +367,7 @@ const SLIDES = [
         <div class="swiss-row"><span class="swiss-rank">03</span><div class="swiss-name">Максим Казанцев<span class="swiss-sub">71 личное закрытие (#1!)</span></div><span class="swiss-val">5 нед</span></div>
         <div class="swiss-row"><span class="swiss-rank">03</span><div class="swiss-name">Дмитрий Прокудин<span class="swiss-sub">60 найденных дьютов (#1!)</span></div><span class="swiss-val">5 нед</span></div>
       </div>
+      <button class="drill-btn nd-target interactive" data-sheet="duty_closed"><span class="drill-dot"></span>Кто лично закрыл 139 дьютов →</button>
     `
   },
   {
@@ -408,6 +536,7 @@ const SLIDES = [
       <p class="lead" style="font-size:13px;opacity:0.8">
         В 13:00–14:00 вся команда синхронно уходит обедать, в августе — в отпуск (764), а в октябре (2 208) и ноябре (2 183) чат просто взрывается.
       </p>
+      <button class="drill-btn dark nd-target interactive" data-sheet="morning_night"><span class="drill-dot"></span>Топ-6: Жаворонки vs Вечерние стражи →</button>
     `
   },
   {
@@ -453,27 +582,76 @@ const SLIDES = [
         <div class="swiss-row"><span class="swiss-rank">04</span><div class="swiss-name">Дима Борона ↔ Олег<span class="swiss-sub">Дежурства и дебаг</span></div><span class="swiss-val">542</span></div>
         <div class="swiss-row"><span class="swiss-rank">05</span><div class="swiss-name">Денис ↔ Олег<span class="swiss-sub">Смены и смоуки</span></div><span class="swiss-val">433</span></div>
       </div>
+      <button class="drill-btn nd-target interactive" data-sheet="helpers_thanks"><span class="drill-dot"></span>Топ-6: Решалы на «?» и «Спасибо» →</button>
+    `
+  },
+  {
+    world: 'w-cinema', track: 'batidao', amb: 'rgba(255,240,0,0.22)',
+    html: `
+      <div class="eyebrow" style="color:#fff000">ИНТЕРАКТИВНЫЕ ТОПЫ • ЧАТ 2026</div>
+      <div class="big-title">Топ-6: рейтинги чата</div>
+      <div class="nd-badge"><span></span>ПЕРЕКЛЮЧАЙ ВКЛАДКИ РЕЙТИНГА</div>
+      <div class="top-tabs interactive" data-top-group="chat-top">
+        <button class="top-tab nd-target active" data-tab="t-msgs">Сообщения</button>
+        <button class="top-tab nd-target" data-tab="t-laugh">Смех</button>
+        <button class="top-tab nd-target" data-tab="t-help">Решалы «?»</button>
+        <button class="top-tab nd-target" data-tab="t-links">Ссылки</button>
+      </div>
+      <div class="top-panel active" id="t-msgs">
+        ${renderInlineTop([['Максим', 2535, '23.7%'], ['Олег', 2236, '20.9%'], ['Дима Б.', 1872, '17.5%'], ['Дима П.', 1764, '16.5%'], ['Денис', 1678, '15.7%'], ['Роман', 582, '5.4%']], 'accent-yellow')}
+      </div>
+      <div class="top-panel" id="t-laugh">
+        ${renderInlineTop([['Олег', 120, 'король юмора'], ['Дима Б.', 26, ''], ['Денис', 21, ''], ['Максим', 15, ''], ['Роман', 15, ''], ['Дима П.', 13, '']], 'accent-yellow')}
+      </div>
+      <div class="top-panel" id="t-help">
+        ${renderInlineTop([['Дима П.', 266, '37 «спасибо»'], ['Максим', 247, '19 «спасибо»'], ['Олег', 238, '25 «спасибо»'], ['Денис', 205, '21 «спасибо»'], ['Дима Б.', 202, '25 «спасибо»'], ['Роман', 68, '11 «спасибо»']], 'accent-yellow')}
+      </div>
+      <div class="top-panel" id="t-links">
+        ${renderInlineTop([['Максим', 173, '1 024 реплая'], ['Дима Б.', 151, '458 реплаев'], ['Денис', 127, '245 реплаев'], ['Дима П.', 51, '240 реплаев'], ['Олег', 27, '634 реплая'], ['Роман', 18, '109 реплаев']], 'accent-yellow')}
+      </div>
+    `
+  },
+  {
+    world: 'w-paper', light: true, track: 'batidao', amb: 'rgba(255,43,38,0.18)',
+    html: `
+      <div class="eyebrow" style="color:#ff2b26">ИНТЕРАКТИВНЫЕ ТОПЫ • РЕЖИМ ДНЯ</div>
+      <div class="big-title">Жаворонки vs Вечерние стражи</div>
+      <div class="nd-badge dark"><span></span>ПЕРЕКЛЮЧИ УТРО И ВЕЧЕР</div>
+      <div class="top-tabs interactive" data-top-group="day-top">
+        <button class="top-tab nd-target active" data-tab="t-morn">Утро (первый в чате)</button>
+        <button class="top-tab nd-target" data-tab="t-eve">Вечер (последний)</button>
+      </div>
+      <div class="top-panel active" id="t-morn">
+        ${renderInlineTop([['Максим', 74, 'почти каждый 2-й день'], ['Дима Б.', 45, ''], ['Олег', 16, ''], ['Денис', 13, ''], ['Дима П.', 11, ''], ['Роман', 3, '']], 'accent-red')}
+      </div>
+      <div class="top-panel" id="t-eve">
+        ${renderInlineTop([['Олег', 36, '#1 страж вечера'], ['Дима Б.', 35, 'в шаге от #1'], ['Дима П.', 31, ''], ['Денис', 27, ''], ['Максим', 24, ''], ['Роман', 9, '']], 'accent-red')}
+      </div>
+      <p class="lead" style="font-size:12.5px;opacity:0.75;margin-top:auto">
+        Максим открывает смену, Олег и Дима Б. закрывают свет в чате.
+      </p>
     `
   },
   {
     world: 'w-acid', light: true, track: 'batidao', amb: 'rgba(216,255,42,0.28)',
     html: `
-      <div class="eyebrow">СЛОВАРЬ ГОДА • ТОЧНЫЕ СЧЁТЧИКИ</div>
+      <div class="eyebrow">СЛОВАРЬ ГОДА • ИНТЕРАКТИВНЫЙ ТОП-6</div>
       <div class="big-title">О чём мы говорили в 2026</div>
-      <div class="word-wall">
-        <span class="ww-tag solid">заказ <small>419</small></span>
-        <span class="ww-tag">прод <small>197</small></span>
-        <span class="ww-tag">курьер / кура <small>180</small></span>
-        <span class="ww-tag">лавка / склад <small>163</small></span>
-        <span class="ww-tag solid">дьют <small>139</small></span>
-        <span class="ww-tag">слот / смена <small>136</small></span>
-        <span class="ww-tag">500 / упал <small>126</small></span>
-        <span class="ww-tag">тестинг <small>106</small></span>
-        <span class="ww-tag solid">ИИ / MCP / агент <small>96</small></span>
-        <span class="ww-tag">аллюр / автотест <small>70</small></span>
+      <div class="nd-badge dark"><span></span>ТАПНИ НА ЛЮБОЕ СЛОВО — УВИДИШЬ ТОП-6</div>
+      <div class="word-wall interactive">
+        <button class="ww-tag btn nd-target solid" data-word="заказ">заказ <small>419</small></button>
+        <button class="ww-tag btn nd-target" data-word="прод">прод <small>197</small></button>
+        <button class="ww-tag btn nd-target" data-word="курьер / кура">курьер / кура <small>180</small></button>
+        <button class="ww-tag btn nd-target" data-word="лавка / склад">лавка / склад <small>163</small></button>
+        <button class="ww-tag btn nd-target solid" data-word="дьют">дьют <small>139</small></button>
+        <button class="ww-tag btn nd-target" data-word="слот / смена">слот / смена <small>136</small></button>
+        <button class="ww-tag btn nd-target" data-word="500 / упал">500 / упал <small>126</small></button>
+        <button class="ww-tag btn nd-target" data-word="тестинг">тестинг <small>106</small></button>
+        <button class="ww-tag btn nd-target solid" data-word="ИИ / MCP / агент">ИИ / MCP / агент <small>96</small></button>
+        <button class="ww-tag btn nd-target" data-word="аллюр / автотест">аллюр / автотест <small>70</small></button>
       </div>
       <p class="lead" style="font-size:13px;margin-top:auto">
-        Главный тренд осени — <b>ИИ, MCP и агенты (96 упоминаний)</b>. А главный амбассадор слова «заказ» — Денис (104 раза!).
+        Главный тренд осени — <b>ИИ, MCP и агенты (96 упоминаний)</b>. Тапни на любое слово выше, чтобы увидеть кто говорил его чаще всех!
       </p>
     `
   },
