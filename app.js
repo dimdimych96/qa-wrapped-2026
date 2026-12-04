@@ -1,197 +1,120 @@
 /* ==========================================================================
    QA WRAPPED 2026 (v4 — РАСПАКОВКА DIRECTOR'S CUT)
-   Hybrid Real-MP3 + Audio-Reactive Canvas + Nano Banana PNG Exporter
+   100% Real Studio MP3 Crossfade Engine + Audio-Reactive Canvas + PNG Exporter
    ========================================================================== */
 
 const AudioDirector = (() => {
-  let ctx = null, master = null, analyser = null, freqData = null;
+  let ctx = null, analyser = null, freqData = null;
   let enabled = false;
-  let currentTrackKey = null;
-  let activeAudioEl = null;
-  let synthTimer = null, synthStep = 0, noiseBuf = null;
-  const mp3Cache = new Map(); // key -> 'ok' | 'missing'
+  let currentKey = null;
+  let activeSlot = null; // { key, audio, gainNode, fadeId }
+  let audioConnected = false;
+  const pool = new Map(); // trackKey -> { audio, connected }
 
   function ensureCtx() {
     if (ctx) return;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    ctx = new AC();
-    analyser = ctx.createAnalyser();
-    analyser.fftSize = 128;
-    analyser.smoothingTimeConstant = 0.82;
-    freqData = new Uint8Array(analyser.frequencyBinCount);
-
-    master = ctx.createGain();
-    master.gain.value = 0.65;
-    master.connect(analyser);
-    analyser.connect(ctx.destination);
-
-    const sr = ctx.sampleRate;
-    noiseBuf = ctx.createBuffer(1, sr * 0.2, sr);
-    const d = noiseBuf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 128;
+      analyser.smoothingTimeConstant = 0.8;
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+    } catch {}
   }
 
-  function stopSynth() {
-    if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+  function getAudio(trackKey) {
+    if (pool.has(trackKey)) return pool.get(trackKey);
+    const tr = TRACKS[trackKey] || TRACKS.parallel;
+    const audio = new Audio(tr.file);
+    audio.loop = true;
+    audio.preload = 'auto';
+    if (location.protocol.startsWith('http')) audio.crossOrigin = 'anonymous';
+    audio.volume = 0;
+    const entry = { audio, connected: false };
+    pool.set(trackKey, entry);
+    return entry;
   }
 
-  function stopMp3() {
-    if (activeAudioEl) {
-      try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch {}
-      activeAudioEl = null;
+  function preload(trackKey) {
+    if (!trackKey || !TRACKS[trackKey]) return;
+    getAudio(trackKey);
+  }
+
+  function connectAnalyser(entry) {
+    if (entry.connected || !ctx || !analyser || !location.protocol.startsWith('http')) return;
+    try {
+      const src = ctx.createMediaElementSource(entry.audio);
+      src.connect(analyser);
+      analyser.connect(ctx.destination);
+      entry.connected = true;
+      audioConnected = true;
+    } catch {}
+  }
+
+  function fadeVolume(audio, fromVol, toVol, ms, onDone) {
+    const start = performance.now();
+    let raf = null;
+    function step(now) {
+      const p = Math.min(1, (now - start) / ms);
+      const v = fromVol + (toVol - fromVol) * p;
+      try { audio.volume = Math.max(0, Math.min(1, v)); } catch {}
+      if (p < 1) raf = requestAnimationFrame(step);
+      else if (onDone) onDone();
     }
-  }
-
-  // Distinct chapter fallback synths when .mp3 is not yet placed in audio/
-  const MOODS = {
-    electro: { bpm: 124, chords: [[146.83,220,293.66],[130.81,196,261.63],[116.54,174.61,233.08],[130.81,196,261.63]], bass: [73.42,65.41,58.27,65.41], lead: [587.33,523.25,440,523.25], style: 'house' },
-    f1:      { bpm: 122, chords: [[164.81,196,246.94],[146.83,174.61,220],[130.81,164.81,196],[146.83,174.61,220]], bass: [82.41,73.42,65.41,73.42], lead: [659.25,587.33,523.25,493.88], style: 'house' },
-    rock:    { bpm: 134, chords: [[110,164.81,220],[130.81,196,261.63],[146.83,220,293.66],[98,146.83,196]], bass: [55,65.41,73.42,49], lead: [440,523.25,587.33,392], style: 'rock' },
-    strings: { bpm: 64,  chords: [[116.54,174.61,233.08,277.18],[103.83,155.56,207.65,261.63],[92.5,138.59,185,233.08],[87.31,130.81,174.61,220]], bass: [58.27,51.91,46.25,43.65], lead: [466.16,415.3,369.99,349.23], style: 'strings' },
-    cloud:   { bpm: 96,  chords: [[138.59,164.81,207.65],[123.47,146.83,185],[110,138.59,164.81],[123.47,146.83,185]], bass: [69.3,61.74,55,61.74], lead: [415.3,369.99,329.63,369.99], style: 'slow' },
-    phonk:   { bpm: 132, chords: [[146.83,174.61,220],[146.83,174.61,220],[130.81,164.81,196],[116.54,146.83,174.61]], bass: [73.42,73.42,65.41,58.27], lead: [587.33,698.46,880,659.25], style: 'phonk' },
-    dnb:     { bpm: 168, chords: [[174.61,220,261.63],[164.81,196,246.94],[146.83,174.61,220],[130.81,164.81,196]], bass: [87.31,82.41,73.42,65.41], lead: [698.46,659.25,587.33,523.25], style: 'dnb' },
-    rush:    { bpm: 128, chords: [[196,233.08,293.66],[174.61,207.65,261.63],[155.56,196,233.08],[146.83,174.61,220]], bass: [98,87.31,77.78,73.42], lead: [783.99,698.46,622.25,587.33], style: 'phonk' },
-    slowed:  { bpm: 92,  chords: [[110,130.81,164.81],[98,123.47,146.83],[87.31,110,130.81],[82.41,98,123.47]], bass: [55,49,43.65,41.2], lead: [440,392,349.23,329.63], style: 'phonk' },
-    synth:   { bpm: 118, chords: [[174.61,220,261.63,329.63],[146.83,174.61,220,261.63],[130.81,164.81,196,246.94],[164.81,196,246.94,293.66]], bass: [87.31,73.42,65.41,82.41], lead: [523.25,659.25,587.33,493.88], style: 'house' },
-    indie:   { bpm: 108, chords: [[196,246.94,293.66,369.99],[164.81,196,246.94,293.66],[130.81,164.81,196,246.94],[146.83,185,220,261.63]], bass: [98,82.41,65.41,73.42], lead: [392,493.88,587.33,523.25], style: 'slow' }
-  };
-
-  function startSynth(moodName) {
-    stopSynth();
-    const m = MOODS[moodName] || MOODS.electro;
-    synthStep = 0;
-    const stepMs = (60 / m.bpm / 4) * 1000;
-
-    function tick() {
-      if (!enabled || !ctx) return;
-      const t = ctx.currentTime + 0.03;
-      const bar = Math.floor(synthStep / 16) % 4;
-      const s = synthStep % 16;
-      const dur = stepMs / 1000;
-
-      // Kick
-      const doKick = m.style === 'strings' ? false
-        : m.style === 'dnb' ? (s === 0 || s === 10)
-        : m.style === 'phonk' ? (s === 0 || s === 3 || s === 8 || s === 10)
-        : (s % 4 === 0);
-      if (doKick) {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sine'; o.frequency.setValueAtTime(145, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.11);
-        g.gain.setValueAtTime(0.55, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
-        o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.25);
-      }
-
-      // Snare / Clap
-      const doSnare = m.style === 'strings' ? false : (s === 4 || s === 12);
-      if (doSnare && noiseBuf) {
-        const src = ctx.createBufferSource(); src.buffer = noiseBuf;
-        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1450;
-        const g = ctx.createGain(); g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
-        src.connect(bp); bp.connect(g); g.connect(master); src.start(t); src.stop(t + 0.13);
-      }
-
-      // Hat
-      if (m.style !== 'strings' && s % 2 === 1 && noiseBuf) {
-        const src = ctx.createBufferSource(); src.buffer = noiseBuf;
-        const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 8200;
-        const g = ctx.createGain(); g.gain.setValueAtTime(0.045, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
-        src.connect(hp); hp.connect(g); g.connect(master); src.start(t); src.stop(t + 0.05);
-      }
-
-      // Pad / Strings chord
-      if (s === 0) {
-        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass';
-        lp.frequency.value = m.style === 'strings' ? 1100 : (m.style === 'rock' ? 1600 : 1200);
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.001, t);
-        g.gain.linearRampToValueAtTime(m.style === 'strings' ? 0.14 : 0.095, t + (m.style === 'strings' ? 0.5 : 0.1));
-        g.gain.exponentialRampToValueAtTime(0.001, t + dur * 16);
-        lp.connect(g); g.connect(master);
-        m.chords[bar].forEach((f, i) => {
-          const o = ctx.createOscillator();
-          o.type = m.style === 'rock' ? 'sawtooth' : (i % 2 === 0 ? 'triangle' : 'sawtooth');
-          o.frequency.value = f; o.detune.value = (i - 1) * 5;
-          o.connect(lp); o.start(t); o.stop(t + dur * 16 + 0.05);
-        });
-      }
-
-      // Bass
-      if (m.style !== 'strings' && (s === 0 || s === 6 || s === 10 || s === 14)) {
-        const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
-        o.type = (m.style === 'phonk' || m.style === 'rock') ? 'sawtooth' : 'triangle';
-        o.frequency.value = m.bass[bar]; lp.type = 'lowpass'; lp.frequency.value = 300;
-        g.gain.setValueAtTime(0.3, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur * 3.2);
-        o.connect(lp); lp.connect(g); g.connect(master); o.start(t); o.stop(t + dur * 3.4);
-      }
-
-      // Lead / Cowbell / Arpeggio
-      if (s === 2 || s === 6 || s === 10 || s === 14) {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = m.style === 'phonk' ? 'square' : 'sine';
-        o.frequency.value = m.lead[bar];
-        g.gain.setValueAtTime(m.style === 'strings' ? 0.05 : 0.065, t);
-        g.gain.exponentialRampToValueAtTime(0.0008, t + (m.style === 'strings' ? 0.6 : 0.2));
-        if (m.style === 'phonk') {
-          const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = m.lead[bar] * 1.3; bp.Q.value = 2.6;
-          o.connect(bp); bp.connect(g); g.connect(master);
-        } else {
-          o.connect(g); g.connect(master);
-        }
-        o.start(t); o.stop(t + 0.65);
-      }
-      synthStep = (synthStep + 1) % 64;
-    }
-
-    tick();
-    synthTimer = setInterval(tick, stepMs);
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
   }
 
   async function playTrack(trackKey) {
-    currentTrackKey = trackKey;
+    currentKey = trackKey;
     if (!enabled) return;
     ensureCtx();
-    if (ctx.state === 'suspended') await ctx.resume();
-    const tr = TRACKS[trackKey] || TRACKS.parallel;
-
-    // Check if real MP3 exists in audio/ (skip fetch on file:// where CORS can block fetch, try Audio directly)
-    let status = mp3Cache.get(trackKey);
-    if (!status && location.protocol.startsWith('http')) {
-      try {
-        const r = await fetch(tr.file, { method: 'HEAD' });
-        status = r.ok ? 'ok' : 'missing';
-      } catch { status = 'missing'; }
-      mp3Cache.set(trackKey, status);
+    if (ctx && ctx.state === 'suspended') {
+      try { await ctx.resume(); } catch {}
     }
 
-    stopMp3();
-    stopSynth();
+    if (activeSlot && activeSlot.key === trackKey) return;
 
-    if (status === 'ok') {
-      const a = new Audio(tr.file);
-      a.loop = true;
-      a.crossOrigin = 'anonymous';
-      try {
-        const src = ctx.createMediaElementSource(a);
-        src.connect(master);
-      } catch {}
-      a.volume = 0.85;
-      a.play().catch(() => startSynth(tr.mood));
-      activeAudioEl = a;
-    } else {
-      startSynth(tr.mood);
+    // Smooth fade out previous track (520ms)
+    if (activeSlot) {
+      const prev = activeSlot;
+      if (prev.cancelFade) prev.cancelFade();
+      const startVol = prev.audio.volume;
+      prev.cancelFade = fadeVolume(prev.audio, startVol, 0, 520, () => {
+        try { prev.audio.pause(); } catch {}
+      });
+      activeSlot = null;
     }
+
+    const entry = getAudio(trackKey);
+    connectAnalyser(entry);
+    try {
+      if (entry.audio.ended || entry.audio.currentTime > 26) entry.audio.currentTime = 0;
+      entry.audio.volume = 0;
+      await entry.audio.play();
+    } catch {}
+
+    const slot = { key: trackKey, audio: entry.audio, cancelFade: null };
+    slot.cancelFade = fadeVolume(entry.audio, 0, 0.88, 560);
+    activeSlot = slot;
   }
 
   function enable(trackKey) {
     enabled = true;
-    playTrack(trackKey || currentTrackKey || 'parallel');
+    playTrack(trackKey || currentKey || 'parallel');
   }
 
   function disable() {
     enabled = false;
-    stopMp3();
-    stopSynth();
+    if (activeSlot) {
+      const prev = activeSlot;
+      if (prev.cancelFade) prev.cancelFade();
+      fadeVolume(prev.audio, prev.audio.volume, 0, 260, () => {
+        try { prev.audio.pause(); } catch {}
+      });
+      activeSlot = null;
+    }
   }
 
   function toggle(trackKey) {
@@ -200,14 +123,21 @@ const AudioDirector = (() => {
   }
 
   function getBassEnergy() {
-    if (!enabled || !analyser || !freqData) return 0;
-    analyser.getByteFrequencyData(freqData);
-    let sum = 0;
-    for (let i = 0; i < 8; i++) sum += freqData[i];
-    return sum / (8 * 255);
+    if (!enabled) return 0;
+    if (audioConnected && analyser && freqData) {
+      analyser.getByteFrequencyData(freqData);
+      let sum = 0;
+      for (let i = 0; i < 8; i++) sum += freqData[i];
+      const e = sum / (8 * 255);
+      if (e > 0.01) return e;
+    }
+    // Gentle rhythmic pulse fallback on local file:// where WebAudio CORS blocks MediaElementSource
+    const tr = TRACKS[currentKey] || TRACKS.parallel;
+    const beat = (performance.now() / 1000) * (tr.bpm / 60) * Math.PI * 2;
+    return 0.16 + Math.pow(Math.max(0, Math.sin(beat)), 4) * 0.28;
   }
 
-  return { playTrack, enable, disable, toggle, isEnabled: () => enabled, getBassEnergy };
+  return { playTrack, preload, enable, disable, toggle, isEnabled: () => enabled, getBassEnergy };
 })();
 
 /* ==========================================================================
@@ -517,6 +447,10 @@ function wrapText(g, text, x, y, maxW, lh) {
     if (s.track !== lastTrack) {
       lastTrack = s.track;
       AudioDirector.playTrack(s.track);
+    }
+    // Preload next distinct chapter track so crossfade is instant
+    for (let k = cur + 1; k < TOTAL; k++) {
+      if (SLIDES[k].track !== s.track) { AudioDirector.preload(SLIDES[k].track); break; }
     }
     animateCounts(slideNodes[cur]);
   }
