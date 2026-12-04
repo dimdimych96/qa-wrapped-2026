@@ -1,143 +1,130 @@
 /* ==========================================================================
-   QA WRAPPED 2026 (v4 — РАСПАКОВКА DIRECTOR'S CUT)
-   100% Real Studio MP3 Crossfade Engine + Audio-Reactive Canvas + PNG Exporter
+   QA WRAPPED 2026 (v4.2 — BULLETPROOF SINGLE-ELEMENT REAL MP3 ENGINE)
+   Works reliably on iOS Safari, Android Chrome, Telemost/TG WebView & Desktop!
    ========================================================================== */
 
 const AudioDirector = (() => {
-  let ctx = null, analyser = null, freqData = null;
+  const player = document.getElementById('storyPlayer');
   let enabled = false;
+  let userMuted = false;
   let currentKey = null;
-  let activeSlot = null; // { key, audio, gainNode, fadeId }
-  let audioConnected = false;
-  const pool = new Map(); // trackKey -> { audio, connected }
+  let playToken = 0;
+  let fadeRaf = null;
+  const warmed = new Set();
 
-  function ensureCtx() {
-    if (ctx) return;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      ctx = new AC();
-      analyser = ctx.createAnalyser();
-      analyser.fftSize = 128;
-      analyser.smoothingTimeConstant = 0.8;
-      freqData = new Uint8Array(analyser.frequencyBinCount);
-    } catch {}
+  function cancelFade() {
+    if (fadeRaf) { cancelAnimationFrame(fadeRaf); fadeRaf = null; }
   }
 
-  function getAudio(trackKey) {
-    if (pool.has(trackKey)) return pool.get(trackKey);
-    const tr = TRACKS[trackKey] || TRACKS.parallel;
-    const audio = new Audio(tr.file);
-    audio.loop = true;
-    audio.preload = 'auto';
-    if (location.protocol.startsWith('http')) audio.crossOrigin = 'anonymous';
-    audio.volume = 0;
-    const entry = { audio, connected: false };
-    pool.set(trackKey, entry);
-    return entry;
+  function rampIn() {
+    cancelFade();
+    const start = performance.now();
+    try { player.volume = 0.2; } catch {}
+    function step(now) {
+      const p = Math.min(1, (now - start) / 360);
+      try { player.volume = 0.2 + 0.72 * p; } catch {}
+      if (p < 1 && enabled) fadeRaf = requestAnimationFrame(step);
+      else fadeRaf = null;
+    }
+    fadeRaf = requestAnimationFrame(step);
   }
 
   function preload(trackKey) {
-    if (!trackKey || !TRACKS[trackKey]) return;
-    getAudio(trackKey);
-  }
-
-  function connectAnalyser(entry) {
-    if (entry.connected || !ctx || !analyser || !location.protocol.startsWith('http')) return;
-    try {
-      const src = ctx.createMediaElementSource(entry.audio);
-      src.connect(analyser);
-      analyser.connect(ctx.destination);
-      entry.connected = true;
-      audioConnected = true;
-    } catch {}
-  }
-
-  function fadeVolume(audio, fromVol, toVol, ms, onDone) {
-    const start = performance.now();
-    let raf = null;
-    function step(now) {
-      const p = Math.min(1, (now - start) / ms);
-      const v = fromVol + (toVol - fromVol) * p;
-      try { audio.volume = Math.max(0, Math.min(1, v)); } catch {}
-      if (p < 1) raf = requestAnimationFrame(step);
-      else if (onDone) onDone();
+    if (!trackKey || !TRACKS[trackKey] || warmed.has(trackKey)) return;
+    warmed.add(trackKey);
+    if (location.protocol.startsWith('http')) {
+      fetch(TRACKS[trackKey].file).catch(() => {});
     }
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
   }
 
-  async function playTrack(trackKey) {
+  function playTrack(trackKey, forceRestart) {
+    if (!trackKey || !TRACKS[trackKey]) trackKey = 'parallel';
+    const sameTrack = (currentKey === trackKey);
     currentKey = trackKey;
     if (!enabled) return;
-    ensureCtx();
-    if (ctx && ctx.state === 'suspended') {
-      try { await ctx.resume(); } catch {}
+
+    const tr = TRACKS[trackKey];
+    const token = ++playToken;
+
+    if (sameTrack && !forceRestart && !player.paused && player.src && player.src.endsWith(tr.file)) {
+      return;
     }
 
-    if (activeSlot && activeSlot.key === trackKey) return;
+    cancelFade();
+    if (!player.src || !player.src.endsWith(tr.file)) {
+      player.src = tr.file;
+      player.load();
+    }
+    try { player.muted = false; player.volume = 0.85; } catch {}
 
-    // Smooth fade out previous track (520ms)
-    if (activeSlot) {
-      const prev = activeSlot;
-      if (prev.cancelFade) prev.cancelFade();
-      const startVol = prev.audio.volume;
-      prev.cancelFade = fadeVolume(prev.audio, startVol, 0, 520, () => {
-        try { prev.audio.pause(); } catch {}
+    const p = player.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        if (token !== playToken || !enabled) return;
+        rampIn();
+      }).catch(() => {
+        // Retry once when metadata is ready if browser interrupted during src swap
+        const onReady = () => {
+          player.removeEventListener('canplay', onReady);
+          if (token === playToken && enabled) {
+            player.play().then(() => { if (token === playToken && enabled) rampIn(); }).catch(() => {});
+          }
+        };
+        player.addEventListener('canplay', onReady, { once: true });
       });
-      activeSlot = null;
+    } else {
+      rampIn();
     }
+  }
 
-    const entry = getAudio(trackKey);
-    connectAnalyser(entry);
-    try {
-      if (entry.audio.ended || entry.audio.currentTime > 26) entry.audio.currentTime = 0;
-      entry.audio.volume = 0;
-      await entry.audio.play();
-    } catch {}
-
-    const slot = { key: trackKey, audio: entry.audio, cancelFade: null };
-    slot.cancelFade = fadeVolume(entry.audio, 0, 0.88, 560);
-    activeSlot = slot;
+  function autoEnableIfAllowed(trackKey) {
+    if (userMuted) return false;
+    if (!enabled) {
+      enabled = true;
+      playTrack(trackKey || currentKey || 'parallel', true);
+      return true;
+    }
+    // If enabled but player somehow paused (e.g. iOS lock/interrupt), resume on next tap!
+    if (player.paused && currentKey) {
+      player.play().catch(() => {});
+    }
+    return false;
   }
 
   function enable(trackKey) {
+    userMuted = false;
     enabled = true;
-    playTrack(trackKey || currentKey || 'parallel');
+    playTrack(trackKey || currentKey || 'parallel', true);
   }
 
   function disable() {
+    userMuted = true;
     enabled = false;
-    if (activeSlot) {
-      const prev = activeSlot;
-      if (prev.cancelFade) prev.cancelFade();
-      fadeVolume(prev.audio, prev.audio.volume, 0, 260, () => {
-        try { prev.audio.pause(); } catch {}
-      });
-      activeSlot = null;
-    }
+    playToken++;
+    cancelFade();
+    try { player.pause(); } catch {}
   }
 
   function toggle(trackKey) {
-    enabled ? disable() : enable(trackKey);
+    if (enabled) disable();
+    else enable(trackKey);
     return enabled;
   }
 
   function getBassEnergy() {
-    if (!enabled) return 0;
-    if (audioConnected && analyser && freqData) {
-      analyser.getByteFrequencyData(freqData);
-      let sum = 0;
-      for (let i = 0; i < 8; i++) sum += freqData[i];
-      const e = sum / (8 * 255);
-      if (e > 0.01) return e;
-    }
-    // Gentle rhythmic pulse fallback on local file:// where WebAudio CORS blocks MediaElementSource
+    if (!enabled || player.paused) return 0;
     const tr = TRACKS[currentKey] || TRACKS.parallel;
-    const beat = (performance.now() / 1000) * (tr.bpm / 60) * Math.PI * 2;
-    return 0.16 + Math.pow(Math.max(0, Math.sin(beat)), 4) * 0.28;
+    const t = player.currentTime || (performance.now() / 1000);
+    const beat = t * (tr.bpm / 60) * Math.PI * 2;
+    return 0.14 + Math.pow(Math.max(0, Math.sin(beat)), 4) * 0.34;
   }
 
-  return { playTrack, preload, enable, disable, toggle, isEnabled: () => enabled, getBassEnergy };
+  return {
+    playTrack, preload, enable, disable, toggle, autoEnableIfAllowed,
+    isEnabled: () => enabled,
+    getBassEnergy,
+    debugState: () => ({ enabled, userMuted, currentKey, src: player.src, paused: player.paused, time: Number(player.currentTime.toFixed(2)), vol: Number(player.volume.toFixed(2)), readyState: player.readyState })
+  };
 })();
 
 /* ==========================================================================
@@ -343,7 +330,11 @@ function wrapText(g, text, x, y, maxW, lh) {
 
     const d = document.createElement('div');
     d.className = 'dash';
-    d.addEventListener('click', (e) => { e.stopPropagation(); goTo(i); });
+    d.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (AudioDirector.autoEnableIfAllowed(SLIDES[i].track)) updateSoundUI();
+      goTo(i);
+    });
     dashBar.appendChild(d);
     dashes.push(d);
   });
@@ -444,11 +435,9 @@ function wrapText(g, text, x, y, maxW, lh) {
 
     const tr = TRACKS[s.track] || TRACKS.parallel;
     npText.textContent = tr.label;
-    if (s.track !== lastTrack) {
-      lastTrack = s.track;
-      AudioDirector.playTrack(s.track);
-    }
-    // Preload next distinct chapter track so crossfade is instant
+    lastTrack = s.track;
+    AudioDirector.playTrack(s.track);
+    // Preload next distinct chapter track so switching is instant
     for (let k = cur + 1; k < TOTAL; k++) {
       if (SLIDES[k].track !== s.track) { AudioDirector.preload(SLIDES[k].track); break; }
     }
@@ -457,20 +446,27 @@ function wrapText(g, text, x, y, maxW, lh) {
 
   function next(e) {
     if (cleanMode) { setClean(false); return; }
-    if (cur < TOTAL - 1) { flashCue('right', e?.clientX, e?.clientY); goTo(cur + 1); }
+    if (cur < TOTAL - 1) {
+      const nextTrack = SLIDES[cur + 1].track;
+      if (AudioDirector.autoEnableIfAllowed(nextTrack)) updateSoundUI();
+      flashCue('right', e?.clientX, e?.clientY);
+      goTo(cur + 1);
+    }
   }
   function prev(e) {
     if (cleanMode) { setClean(false); return; }
-    if (cur > 0) { flashCue('left', e?.clientX, e?.clientY); goTo(cur - 1); }
+    if (cur > 0) {
+      const prevTrack = SLIDES[cur - 1].track;
+      if (AudioDirector.autoEnableIfAllowed(prevTrack)) updateSoundUI();
+      flashCue('left', e?.clientX, e?.clientY);
+      goTo(cur - 1);
+    }
   }
 
   btnPrev.addEventListener('click', () => prev());
   btnNext.addEventListener('click', () => next());
   document.getElementById('tapLeft').addEventListener('click', (e) => prev(e));
-  document.getElementById('tapRight').addEventListener('click', (e) => {
-    if (!interacted && !AudioDirector.isEnabled()) { AudioDirector.enable(SLIDES[cur].track); updateSoundUI(); }
-    next(e);
-  });
+  document.getElementById('tapRight').addEventListener('click', (e) => next(e));
 
   btnSound.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -478,7 +474,11 @@ function wrapText(g, text, x, y, maxW, lh) {
     updateSoundUI();
   });
   btnClean.addEventListener('click', (e) => { e.stopPropagation(); setClean(!cleanMode); });
-  scrubber.addEventListener('input', () => goTo(parseInt(scrubber.value, 10) - 1));
+  scrubber.addEventListener('input', () => {
+    const targetIdx = parseInt(scrubber.value, 10) - 1;
+    if (AudioDirector.autoEnableIfAllowed(SLIDES[targetIdx].track)) updateSoundUI();
+    goTo(targetIdx);
+  });
 
   // Delegate interactive clicks inside slides
   slidesEl.addEventListener('click', async (e) => {
