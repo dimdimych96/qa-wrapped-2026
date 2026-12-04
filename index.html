@@ -4,18 +4,18 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>QA Wrapped 2026 — Лавка × Яндекс.Про</title>
-<meta name="description" content="Итоги 2026 года команды тестирования Лавки в Яндекс.Про: 10 711 сообщений, 725 QA-задач, рекорды и именные грамоты." />
+<meta name="description" content="Итоги 2026 года команды тестирования Лавки в Яндекс.Про: 989 закрытых задач, 10 711 сообщений, 29 критов и 6 именных RPG-грамот." />
 <meta property="og:title" content="QA Wrapped 2026 — Лавка × Яндекс.Про" />
-<meta property="og:description" content="10 711 сообщений, 725 QA-задач, скрытые рекорды и 6 именных грамот команды тестирования." />
+<meta property="og:description" content="989 закрытых задач, 993 созданных тикета, 10 711 сообщений, скрытые рекорды и именные грамоты для каждого QA." />
 <meta name="theme-color" content="#07090d" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-stage: #07090d;
-    --card-w: min(430px, 100vw);
-    --card-h: min(760px, calc(100dvh - 64px));
+    --bg-stage: #06080c;
+    --card-w: min(432px, 100vw);
+    --card-h: min(776px, calc(100dvh - 60px));
     --radius: 28px;
     --font-display: 'Unbounded', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -48,7 +48,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at 50% 45%, var(--ambient, rgba(0, 229, 153, 0.18)), #06080c 72%);
+    background: radial-gradient(circle at 50% 45%, var(--ambient, rgba(0, 229, 153, 0.2)), #05070b 72%);
     transition: background 0.6s ease;
   }
 
@@ -74,8 +74,8 @@
   }
   .nav-arrow:hover { background: rgba(255,255,255,0.16); transform: translateY(-50%) scale(1.06); }
   .nav-arrow:disabled { opacity: 0.18; pointer-events: none; }
-  .nav-prev { left: max(16px, calc(50% - 286px)); }
-  .nav-next { right: max(16px, calc(50% - 286px)); }
+  .nav-prev { left: max(14px, calc(50% - 288px)); }
+  .nav-next { right: max(14px, calc(50% - 288px)); }
 
   @media (max-width: 620px) {
     .nav-arrow { display: none; }
@@ -83,22 +83,22 @@
     .slide-pills { display: none !important; }
   }
 
-  /* Story phone frame */
   .story-shell {
     position: relative;
     width: var(--card-w);
     height: var(--card-h);
     border-radius: var(--radius);
     overflow: hidden;
-    background: #0e1118;
-    box-shadow: 0 32px 96px rgba(0,0,0,0.78), 0 0 0 1px rgba(255,255,255,0.09);
+    background: #0d1017;
+    box-shadow: 0 32px 96px rgba(0,0,0,0.82), 0 0 0 1px rgba(255,255,255,0.09);
     display: flex;
     flex-direction: column;
   }
 
-  /* Clean screenshot mode hides chrome cleanly */
+  /* Clean screenshot mode */
   .story-shell.clean-mode .story-top,
-  .story-shell.clean-mode .tap-hint {
+  .story-shell.clean-mode .tap-hint,
+  .story-shell.clean-mode .dip-actions {
     opacity: 0 !important;
     pointer-events: none !important;
   }
@@ -109,12 +109,12 @@
     transform: translateX(-50%);
     z-index: 40;
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 10px;
     padding: 5px 12px;
     border-radius: 99px;
-    background: rgba(0,0,0,0.55);
-    color: rgba(255,255,255,0.75);
-    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(0,0,0,0.62);
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.16);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s ease;
@@ -122,82 +122,68 @@
   }
   .story-shell.clean-mode .clean-exit-banner.flash { opacity: 1; }
 
-  /* Progress bar header */
+  /* Progress header */
   .story-top {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     z-index: 28;
-    padding: max(12px, env(safe-area-inset-top)) 14px 10px;
-    background: linear-gradient(180deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0) 100%);
+    padding: max(11px, env(safe-area-inset-top)) 14px 9px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0) 100%);
     pointer-events: none;
     transition: opacity 0.25s ease;
   }
 
-  .progress-bars {
-    display: flex;
-    gap: 3.5px;
-    margin-bottom: 10px;
-  }
+  .progress-bars { display: flex; gap: 3px; margin-bottom: 9px; }
   .p-seg {
     flex: 1;
     height: 3px;
     border-radius: 99px;
-    background: rgba(255,255,255,0.22);
-    overflow: hidden;
+    background: rgba(255,255,255,0.2);
     cursor: pointer;
     pointer-events: auto;
     transition: background 0.2s ease;
   }
-  .p-seg.done { background: rgba(255,255,255,0.88); }
-  .p-seg.current { background: var(--lavka-mint); box-shadow: 0 0 8px rgba(0,229,153,0.6); }
+  .p-seg.done { background: rgba(255,255,255,0.86); }
+  .p-seg.current { background: var(--lavka-mint); box-shadow: 0 0 8px rgba(0,229,153,0.65); }
 
   .story-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     color: rgba(255,255,255,0.92);
   }
-  .story-brand {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
+  .story-brand { display: flex; align-items: center; gap: 7px; }
   .brand-dot {
-    width: 24px;
-    height: 24px;
-    border-radius: 8px;
+    width: 23px;
+    height: 23px;
+    border-radius: 7px;
     background: var(--lavka-mint);
-    color: #06140e;
+    color: #05140e;
     font-family: var(--font-display);
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 900;
     display: grid;
     place-items: center;
   }
-  .story-controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    pointer-events: auto;
-  }
+  .story-controls { display: flex; align-items: center; gap: 5px; pointer-events: auto; }
   .ctrl-btn {
     background: rgba(255,255,255,0.12);
     border: 1px solid rgba(255,255,255,0.1);
     color: #fff;
     font-family: var(--font-mono);
-    font-size: 11px;
-    height: 26px;
-    padding: 0 9px;
+    font-size: 10.5px;
+    height: 25px;
+    padding: 0 8px;
     border-radius: 99px;
     cursor: pointer;
     backdrop-filter: blur(10px);
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     transition: background 0.15s ease;
   }
   .ctrl-btn:hover { background: rgba(255,255,255,0.22); }
@@ -207,44 +193,27 @@
     color: var(--lavka-mint);
   }
 
-  /* Equalizer bars */
-  .eq {
-    display: inline-flex;
-    align-items: flex-end;
-    gap: 2px;
-    height: 11px;
-  }
-  .eq span {
-    width: 2px;
-    height: 4px;
-    background: currentColor;
-    border-radius: 1px;
-  }
-  .music-on .eq span:nth-child(1) { animation: eq1 0.55s ease-in-out infinite alternate; }
-  .music-on .eq span:nth-child(2) { animation: eq2 0.42s ease-in-out infinite alternate; }
-  .music-on .eq span:nth-child(3) { animation: eq3 0.62s ease-in-out infinite alternate; }
-  @keyframes eq1 { from { height: 3px; } to { height: 11px; } }
-  @keyframes eq2 { from { height: 10px; } to { height: 4px; } }
-  @keyframes eq3 { from { height: 5px; } to { height: 11px; } }
+  .eq { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 10px; }
+  .eq span { width: 2px; height: 4px; background: currentColor; border-radius: 1px; }
+  .music-on .eq span:nth-child(1) { animation: eq1 0.5s ease-in-out infinite alternate; }
+  .music-on .eq span:nth-child(2) { animation: eq2 0.38s ease-in-out infinite alternate; }
+  .music-on .eq span:nth-child(3) { animation: eq3 0.58s ease-in-out infinite alternate; }
+  @keyframes eq1 { from { height: 3px; } to { height: 10px; } }
+  @keyframes eq2 { from { height: 9px; } to { height: 3px; } }
+  @keyframes eq3 { from { height: 4px; } to { height: 10px; } }
 
-  /* Tap zones (Instagram Stories feel) */
-  .tap-zone {
-    position: absolute;
-    top: 58px;
-    bottom: 0;
-    z-index: 12;
-    cursor: pointer;
-  }
-  .tap-left { left: 0; width: 32%; }
-  .tap-right { right: 0; width: 68%; }
+  /* Tap zones (Instagram Stories navigation) */
+  .tap-zone { position: absolute; top: 54px; bottom: 0; z-index: 12; cursor: pointer; }
+  .tap-left { left: 0; width: 30%; }
+  .tap-right { right: 0; width: 70%; }
 
-  /* Momentary visual tap feedback (fades out completely so screenshots stay spotless) */
+  /* Momentary visual tap feedback (disappears in 250ms so screenshots stay clean) */
   .tap-feedback {
     position: absolute;
     top: 50%;
     transform: translateY(-50%) scale(0.85);
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background: rgba(255,255,255,0.16);
     border: 1px solid rgba(255,255,255,0.28);
@@ -256,36 +225,31 @@
     opacity: 0;
     pointer-events: none;
     z-index: 30;
-    transition: opacity 0.24s ease, transform 0.24s cubic-bezier(.2,.8,.2,1);
+    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(.2,.8,.2,1);
   }
-  .tap-feedback.left { left: 14px; }
-  .tap-feedback.right { right: 14px; }
-  .tap-feedback.pop {
-    opacity: 1;
-    transform: translateY(-50%) scale(1);
-  }
+  .tap-feedback.left { left: 12px; }
+  .tap-feedback.right { right: 12px; }
+  .tap-feedback.pop { opacity: 1; transform: translateY(-50%) scale(1); }
 
-  /* Ripple dot at exact tap coordinate */
   .tap-ripple {
     position: absolute;
-    width: 64px;
-    height: 64px;
-    margin: -32px 0 0 -32px;
+    width: 60px;
+    height: 60px;
+    margin: -30px 0 0 -30px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 70%);
     pointer-events: none;
     z-index: 29;
-    animation: rippleOut 0.34s ease-out forwards;
+    animation: rippleOut 0.32s ease-out forwards;
   }
   @keyframes rippleOut {
     from { transform: scale(0.35); opacity: 0.9; }
     to { transform: scale(1.7); opacity: 0; }
   }
 
-  /* One-time subtle tap hint on Slide 1 */
   .tap-hint {
     position: absolute;
-    bottom: 18px;
+    bottom: 14px;
     left: 0;
     right: 0;
     display: flex;
@@ -296,11 +260,11 @@
   }
   .tap-hint span {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     color: rgba(255,255,255,0.62);
     background: rgba(255,255,255,0.06);
     border: 1px solid rgba(255,255,255,0.1);
-    padding: 5px 12px;
+    padding: 4.5px 11px;
     border-radius: 99px;
     animation: gentleNudge 2.2s ease-in-out infinite;
   }
@@ -310,34 +274,22 @@
   }
 
   /* Slides */
-  .slides {
-    position: relative;
-    flex: 1;
-    width: 100%;
-    height: 100%;
-  }
-
+  .slides { position: relative; flex: 1; width: 100%; height: 100%; }
   .slide {
     position: absolute;
     inset: 0;
-    padding: 64px 20px 24px;
+    padding: 58px 18px 20px;
     display: flex;
     flex-direction: column;
     opacity: 0;
-    transform: translateX(18px) scale(0.985);
+    transform: translateX(16px) scale(0.985);
     pointer-events: none;
-    transition: opacity 0.3s cubic-bezier(.2,.8,.2,1), transform 0.3s cubic-bezier(.2,.8,.2,1);
+    transition: opacity 0.28s cubic-bezier(.2,.8,.2,1), transform 0.28s cubic-bezier(.2,.8,.2,1);
     overflow-y: auto;
     scrollbar-width: none;
   }
   .slide::-webkit-scrollbar { display: none; }
-  .slide.active {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-    pointer-events: auto;
-    z-index: 6;
-  }
-
+  .slide.active { opacity: 1; transform: translateX(0) scale(1); pointer-events: auto; z-index: 6; }
   .interactive { position: relative; z-index: 22; }
 
   .slide::before {
@@ -351,89 +303,79 @@
   }
 
   /* Distinct editorial themes */
-  .t-cover   { background: linear-gradient(160deg, #05291f 0%, #0a1218 54%, #19180b 100%); }
-  .t-numbers { background: linear-gradient(165deg, #191408 0%, #0d1016 58%, #091d17 100%); }
-  .t-chat    { background: linear-gradient(165deg, #0b1b30 0%, #0b1018 60%, #0f1f2b 100%); }
-  .t-tracker { background: linear-gradient(165deg, #1f1409 0%, #111014 58%, #1e110a 100%); }
-  .t-duty    { background: linear-gradient(165deg, #260c14 0%, #110d12 58%, #1e130b 100%); }
-  .t-hidden  { background: linear-gradient(165deg, #0a1c26 0%, #0d1119 56%, #181a0c 100%); }
+  .t-cover   { background: linear-gradient(160deg, #052a20 0%, #0a1218 54%, #1a180a 100%); }
+  .t-numbers { background: linear-gradient(165deg, #1a1507 0%, #0d1016 58%, #091d17 100%); }
+  .t-tracker { background: linear-gradient(165deg, #1f1308 0%, #100f15 58%, #1e100a 100%); }
+  .t-duty    { background: linear-gradient(165deg, #270c14 0%, #110d12 58%, #1e130b 100%); }
+  .t-crits   { background: linear-gradient(165deg, #2b0f0a 0%, #120e14 55%, #0c1926 100%); }
+  .t-chat    { background: linear-gradient(165deg, #0b1c32 0%, #0b1018 60%, #0f1f2b 100%); }
+  .t-hidden  { background: linear-gradient(165deg, #091d28 0%, #0d1119 56%, #181a0c 100%); }
   .t-rhythm  { background: linear-gradient(165deg, #071e24 0%, #0c1218 55%, #0b2017 100%); }
   .t-nov12   { background: linear-gradient(165deg, #2c0e0e 0%, #140d0f 55%, #1c1409 100%); }
   .t-words   { background: linear-gradient(165deg, #111b09 0%, #0d1115 58%, #091e1a 100%); }
-  .t-hub     { background: linear-gradient(165deg, #18150c 0%, #0e1219 56%, #0a1f1b 100%); }
+  .t-hub     { background: linear-gradient(165deg, #19150b 0%, #0e1219 56%, #0a1f1b 100%); }
   .t-outro   { background: linear-gradient(160deg, #052a1f 0%, #0c1118 52%, #241d09 100%); }
 
-  /* 6 Unique Diploma Themes */
-  .d-max   { background: linear-gradient(160deg, #241b07 0%, #101218 50%, #0a1f1a 100%); --dip: #ffcc00; --dip-soft: rgba(255,204,0,0.16); }
-  .d-oleg  { background: linear-gradient(160deg, #092036 0%, #0d1119 50%, #0c2228 100%); --dip: #38bdf8; --dip-soft: rgba(56,189,248,0.16); }
-  .d-dimab { background: linear-gradient(160deg, #062a1e 0%, #0c1218 50%, #131c10 100%); --dip: #00e599; --dip-soft: rgba(0,229,153,0.16); }
-  .d-dimap { background: linear-gradient(160deg, #281014 0%, #110f15 50%, #23140a 100%); --dip: #ff6b4a; --dip-soft: rgba(255,107,74,0.16); }
-  .d-denis { background: linear-gradient(160deg, #241309 0%, #101117 50%, #1b1a0c 100%); --dip: #fb923c; --dip-soft: rgba(251,146,60,0.16); }
-  .d-roma  { background: linear-gradient(160deg, #121e0a 0%, #0d1216 50%, #0c2024 100%); --dip: #c4f82a; --dip-soft: rgba(196,248,42,0.16); }
+  /* 6 Signature Personal Diploma Themes */
+  .d-max   { background: linear-gradient(160deg, #261c06 0%, #101218 48%, #091f1a 100%); --dip: #ffcc00; --dip-soft: rgba(255,204,0,0.16); }
+  .d-oleg  { background: linear-gradient(160deg, #082038 0%, #0d1119 48%, #0b232a 100%); --dip: #38bdf8; --dip-soft: rgba(56,189,248,0.16); }
+  .d-dimab { background: linear-gradient(160deg, #052b1f 0%, #0c1218 48%, #131d10 100%); --dip: #00e599; --dip-soft: rgba(0,229,153,0.16); }
+  .d-dimap { background: linear-gradient(160deg, #2a1014 0%, #110f15 48%, #24140a 100%); --dip: #ff6b4a; --dip-soft: rgba(255,107,74,0.16); }
+  .d-denis { background: linear-gradient(160deg, #261308 0%, #101117 48%, #1c1a0b 100%); --dip: #fb923c; --dip-soft: rgba(251,146,60,0.16); }
+  .d-roma  { background: linear-gradient(160deg, #121f09 0%, #0d1216 48%, #0b2126 100%); --dip: #c4f82a; --dip-soft: rgba(196,248,42,0.16); }
 
   /* Typography */
   .kicker {
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--accent, var(--lavka-mint));
-    margin-bottom: 7px;
+    margin-bottom: 6px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
   .h-hero {
     font-family: var(--font-display);
-    font-size: 34px;
+    font-size: 32px;
     line-height: 1.06;
     font-weight: 900;
     letter-spacing: -0.03em;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .h-title {
     font-family: var(--font-display);
-    font-size: 21px;
+    font-size: 20px;
     line-height: 1.18;
     font-weight: 800;
     letter-spacing: -0.02em;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
   .subtitle {
-    font-size: 13px;
-    line-height: 1.44;
+    font-size: 12.5px;
+    line-height: 1.42;
     color: rgba(245, 247, 250, 0.72);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   /* Cover */
-  .cover-wrap {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-bottom: 24px;
-  }
+  .cover-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 24px; }
   .year-stamp {
     font-family: var(--font-display);
-    font-size: 84px;
+    font-size: 78px;
     font-weight: 900;
     line-height: 0.92;
     letter-spacing: -0.05em;
     color: var(--lavka-mint);
-    margin: 6px 0 16px;
+    margin: 4px 0 14px;
     text-shadow: 0 12px 44px rgba(0, 229, 153, 0.28);
   }
-  .pill-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 22px;
-  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
   .pill {
     font-family: var(--font-mono);
-    font-size: 11px;
-    padding: 5.5px 10px;
+    font-size: 10.5px;
+    padding: 5px 9.5px;
     border-radius: 99px;
     background: rgba(255,255,255,0.075);
     border: 1px solid rgba(255,255,255,0.12);
@@ -444,44 +386,73 @@
     border-color: rgba(0, 229, 153, 0.42);
     color: var(--lavka-mint);
   }
+
   .cta-btn {
     width: 100%;
-    padding: 15px 18px;
-    border-radius: 16px;
+    padding: 14px 16px;
+    border-radius: 15px;
     border: none;
     background: var(--lavka-mint);
     color: #04150f;
     font-family: var(--font-display);
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 800;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 7px;
     transition: transform 0.15s ease, filter 0.15s ease;
   }
   .cta-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
   .cta-btn.secondary {
-    background: rgba(255,255,255,0.09);
+    background: rgba(255,255,255,0.085);
     color: #fff;
     border: 1px solid rgba(255,255,255,0.15);
     font-family: var(--font-body);
     font-weight: 600;
+    padding: 11px 14px;
+    font-size: 12.5px;
   }
 
-  /* Stat grid */
-  .stat-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    margin-bottom: 12px;
+  /* Quick Personal Jump Strip on Cover */
+  .quick-me {
+    margin-top: 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 15px;
+    padding: 10px 11px;
   }
+  .quick-me-lbl {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.56);
+    margin-bottom: 7px;
+  }
+  .quick-me-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .me-chip {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 9.5px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .me-chip:hover { background: var(--lavka-mint); color: #051610; border-color: var(--lavka-mint); }
+
+  /* Stat Grid */
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
   .stat-card {
     background: rgba(255,255,255,0.055);
     border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 17px;
-    padding: 13px;
+    border-radius: 16px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -494,108 +465,69 @@
     background: linear-gradient(120deg, rgba(255,204,0,0.14), rgba(0,229,153,0.1));
     border-color: rgba(255,204,0,0.28);
   }
-  .stat-val {
-    font-family: var(--font-display);
-    font-size: 26px;
-    font-weight: 900;
-    line-height: 1.05;
-    color: #fff;
-    margin-bottom: 4px;
-  }
-  .stat-lbl { font-size: 11.5px; line-height: 1.3; color: rgba(255,255,255,0.72); }
-  .stat-note { font-family: var(--font-mono); font-size: 10.5px; color: var(--yandex-gold); margin-top: 6px; }
+  .stat-val { font-family: var(--font-display); font-size: 24px; font-weight: 900; line-height: 1.05; color: #fff; margin-bottom: 3px; }
+  .stat-lbl { font-size: 11px; line-height: 1.3; color: rgba(255,255,255,0.72); }
+  .stat-note { font-family: var(--font-mono); font-size: 10px; color: var(--yandex-gold); margin-top: 5px; }
 
   /* Podium Top-3 */
-  .podium {
-    display: grid;
-    grid-template-columns: 1fr 1.12fr 1fr;
-    align-items: end;
-    gap: 7px;
-    margin: 4px 0 14px;
-  }
+  .podium { display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: end; gap: 6px; margin: 2px 0 12px; }
   .pod-col {
     background: rgba(255,255,255,0.055);
     border: 1px solid rgba(255,255,255,0.11);
-    border-radius: 17px;
-    padding: 11px 7px;
+    border-radius: 16px;
+    padding: 10px 6px;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
   }
   .pod-col.p1 {
     background: linear-gradient(180deg, rgba(255,204,0,0.2) 0%, rgba(255,204,0,0.05) 100%);
     border-color: rgba(255,204,0,0.45);
-    padding: 15px 7px;
+    padding: 13px 6px;
   }
-  .pod-rank {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 99px;
-    background: rgba(255,255,255,0.12);
-  }
+  .pod-rank { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: rgba(255,255,255,0.12); }
   .pod-col.p1 .pod-rank { background: var(--yandex-gold); color: #151205; }
   .pod-col.p2 .pod-rank { background: #d6dde8; color: #121720; }
   .pod-col.p3 .pod-rank { background: #e0915a; color: #1b0e05; }
 
   .avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
     display: grid;
     place-items: center;
     font-family: var(--font-display);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
     color: #090c10;
     flex-shrink: 0;
   }
-  .pod-name { font-size: 11.5px; font-weight: 700; line-height: 1.2; }
-  .pod-score { font-family: var(--font-display); font-size: 17px; font-weight: 900; color: #fff; }
-  .pod-sub { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.64); }
+  .pod-name { font-size: 11px; font-weight: 700; line-height: 1.2; }
+  .pod-score { font-family: var(--font-display); font-size: 16px; font-weight: 900; color: #fff; }
+  .pod-sub { font-family: var(--font-mono); font-size: 9.5px; color: rgba(255,255,255,0.64); }
 
   /* Ranked bars */
-  .rank-list { display: flex; flex-direction: column; gap: 7px; }
-  .rank-row {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 13px;
-    padding: 8.5px 11px;
-  }
-  .rank-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: 12.5px;
-    font-weight: 600;
-    margin-bottom: 5px;
-  }
-  .rank-val { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent, var(--lavka-mint)); }
-  .bar-track { height: 5.5px; border-radius: 99px; background: rgba(255,255,255,0.09); overflow: hidden; }
+  .rank-list { display: flex; flex-direction: column; gap: 6.5px; }
+  .rank-row { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 8px 10px; }
+  .rank-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 600; margin-bottom: 4.5px; }
+  .rank-val { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent, var(--lavka-mint)); }
+  .bar-track { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.09); overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 99px; background: var(--accent, var(--lavka-mint)); width: var(--w, 50%); }
 
   /* Tabs */
-  .tabs {
-    display: flex;
-    gap: 5px;
-    background: rgba(255,255,255,0.07);
-    padding: 4px;
-    border-radius: 13px;
-    margin-bottom: 12px;
-  }
+  .tabs { display: flex; gap: 4px; background: rgba(255,255,255,0.07); padding: 3.5px; border-radius: 12px; margin-bottom: 11px; }
   .tab-btn {
     flex: 1;
     border: none;
     background: transparent;
     color: rgba(255,255,255,0.68);
     font-family: var(--font-body);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
-    padding: 8px 8px;
-    border-radius: 9px;
+    padding: 7px 5px;
+    border-radius: 8.5px;
     cursor: pointer;
     transition: all 0.2s ease;
   }
@@ -603,56 +535,75 @@
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
 
-  /* Hidden records 2x3 grid */
-  .records-grid {
+  /* Crit / Escalations cards */
+  .crit-hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
+    margin-bottom: 10px;
   }
+  .crit-box {
+    background: rgba(255, 77, 90, 0.12);
+    border: 1px solid rgba(255, 77, 90, 0.35);
+    border-radius: 15px;
+    padding: 11px;
+  }
+  .crit-box.esc {
+    background: rgba(56, 189, 248, 0.11);
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+  .crit-num { font-family: var(--font-display); font-size: 26px; font-weight: 900; color: #fff; }
+  .crit-lbl { font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 2px; line-height: 1.3; }
+
+  .save-list { display: flex; flex-direction: column; gap: 6.5px; margin-bottom: 10px; }
+  .save-item {
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 12px;
+    padding: 8.5px 10px;
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+  .save-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1.5px 6px;
+    border-radius: 6px;
+    margin-right: 5px;
+    background: rgba(255, 77, 90, 0.25);
+    color: #ff8a93;
+  }
+  .save-badge.esc { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+
+  /* Hidden records 2x3 */
+  .records-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .rec-card {
     background: rgba(255,255,255,0.055);
     border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 15px;
-    padding: 11px;
+    border-radius: 14px;
+    padding: 10px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
   }
-  .rec-tag {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--cyan);
-  }
-  .rec-val {
-    font-family: var(--font-display);
-    font-size: 19px;
-    font-weight: 900;
-    color: #fff;
-    line-height: 1.1;
-  }
-  .rec-who { font-size: 12px; font-weight: 700; color: var(--yandex-gold); }
-  .rec-desc { font-size: 11px; line-height: 1.3; color: rgba(255,255,255,0.66); }
+  .rec-tag { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); }
+  .rec-val { font-family: var(--font-display); font-size: 18px; font-weight: 900; color: #fff; line-height: 1.1; }
+  .rec-who { font-size: 11.5px; font-weight: 700; color: var(--yandex-gold); }
+  .rec-desc { font-size: 10.5px; line-height: 1.3; color: rgba(255,255,255,0.66); }
 
   /* Charts */
   .chart-box {
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.09);
-    border-radius: 17px;
-    padding: 12px;
-    margin-bottom: 10px;
-  }
-  .chart-title {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: rgba(255,255,255,0.82);
+    border-radius: 16px;
+    padding: 11px;
     margin-bottom: 9px;
   }
-  .bars-chart { display: flex; align-items: flex-end; gap: 4px; height: 78px; }
-  .bc-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
+  .chart-title { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.82); margin-bottom: 8px; }
+  .bars-chart { display: flex; align-items: flex-end; gap: 4px; height: 74px; }
+  .bc-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 3px; }
   .bc-bar { width: 100%; border-radius: 4px 4px 2px 2px; background: rgba(0, 229, 153, 0.42); min-height: 3px; }
   .bc-bar.peak { background: var(--yandex-gold); }
   .bc-lbl { font-family: var(--font-mono); font-size: 8.5px; color: rgba(255,255,255,0.55); }
@@ -660,78 +611,61 @@
   .callout {
     background: rgba(255,255,255,0.065);
     border-left: 3px solid var(--accent, var(--lavka-mint));
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 12px;
-    line-height: 1.42;
+    border-radius: 11px;
+    padding: 9px 11px;
+    font-size: 11.5px;
+    line-height: 1.4;
     color: rgba(255,255,255,0.88);
     margin-top: auto;
   }
 
-  /* Timeline Nov 12 */
-  .timeline { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-  .tl-item {
-    display: flex;
-    gap: 9px;
-    background: rgba(255,255,255,0.055);
-    border: 1px solid rgba(255,255,255,0.09);
-    border-radius: 13px;
-    padding: 9px 11px;
-  }
-  .tl-time { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--coral); white-space: nowrap; padding-top: 2px; }
-  .tl-body { font-size: 12px; line-height: 1.38; }
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 7px; margin-bottom: 9px; }
+  .tl-item { display: flex; gap: 8px; background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 8.5px 10px; }
+  .tl-time { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--coral); white-space: nowrap; padding-top: 2px; }
+  .tl-body { font-size: 11.5px; line-height: 1.36; }
   .tl-who { font-weight: 700; color: #fff; margin-right: 4px; }
 
   /* Buzzwords */
   .word-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-  .word-card {
-    background: rgba(255,255,255,0.055);
-    border: 1px solid rgba(255,255,255,0.09);
-    border-radius: 13px;
-    padding: 9.5px 10.5px;
-  }
+  .word-card { background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 9px 10px; }
   .word-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
-  .word-name { font-size: 12.5px; font-weight: 700; color: #fff; }
-  .word-cnt { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--lime); }
-  .word-champ { font-size: 10.5px; color: rgba(255,255,255,0.62); }
+  .word-name { font-size: 12px; font-weight: 700; color: #fff; }
+  .word-cnt { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--lime); }
+  .word-champ { font-size: 10px; color: rgba(255,255,255,0.62); }
 
-  /* Diploma Hub (Slide 10) */
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    margin-top: 4px;
-  }
+  /* Diploma Hub */
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
   .hero-tile {
     background: rgba(255,255,255,0.06);
     border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 17px;
-    padding: 12px 11px;
+    border-radius: 16px;
+    padding: 11px 10px;
     text-align: left;
     color: #fff;
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
     transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
   }
-  .hero-tile:hover { transform: translateY(-2px); background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.26); }
+  .hero-tile:hover { transform: translateY(-2px); background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.28); }
   .hero-top { display: flex; align-items: center; justify-content: space-between; }
-  .hero-name { font-size: 13px; font-weight: 700; line-height: 1.2; }
-  .hero-title { font-family: var(--font-mono); font-size: 10px; color: var(--yandex-gold); }
+  .hero-name { font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+  .hero-title { font-family: var(--font-mono); font-size: 9.5px; color: var(--yandex-gold); }
 
-  /* PERSONAL DIPLOMA POSTER (Slides 11-16) — Screenshot-worthy collector card! */
+  /* COLLECTIBLE RPG PERSONAL DIPLOMA POSTER */
   .diploma-frame {
     position: relative;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    border-radius: 22px;
-    padding: 18px 16px 15px;
-    background: linear-gradient(170deg, rgba(255,255,255,0.075) 0%, rgba(255,255,255,0.025) 100%);
-    border: 1.5px solid color-mix(in srgb, var(--dip) 48%, rgba(255,255,255,0.12));
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 16px 42px rgba(0,0,0,0.38);
+    border-radius: 21px;
+    padding: 15px 14px 12px;
+    background: linear-gradient(170deg, rgba(255,255,255,0.075) 0%, rgba(255,255,255,0.02) 100%);
+    border: 1.5px solid color-mix(in srgb, var(--dip) 50%, rgba(255,255,255,0.12));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 16px 42px rgba(0,0,0,0.42);
     overflow: hidden;
   }
   .diploma-frame::after {
@@ -746,203 +680,163 @@
     pointer-events: none;
   }
 
-  .dip-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
+  .dip-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
   .dip-seal {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: 4px 10px;
+    padding: 3.5px 9px;
     border-radius: 99px;
     background: var(--dip-soft);
     border: 1px solid color-mix(in srgb, var(--dip) 55%, transparent);
     color: var(--dip);
   }
-  .dip-num {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    color: rgba(255,255,255,0.48);
-  }
+  .dip-num { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.48); }
 
-  .dip-person {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
-  }
+  .dip-person { display: flex; align-items: center; gap: 11px; margin-bottom: 7px; }
   .dip-avatar {
-    width: 52px;
-    height: 52px;
-    border-radius: 16px;
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
     background: var(--dip);
-    color: #070a0e;
+    color: #06090d;
     font-family: var(--font-display);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 900;
     display: grid;
     place-items: center;
-    box-shadow: 0 8px 24px var(--dip-soft);
+    box-shadow: 0 8px 22px var(--dip-soft);
     flex-shrink: 0;
   }
-  .dip-fullname {
-    font-family: var(--font-display);
-    font-size: 17px;
-    font-weight: 800;
-    line-height: 1.15;
-    color: #fff;
-  }
-  .dip-spec {
-    font-size: 11.5px;
-    line-height: 1.32;
-    color: rgba(255,255,255,0.68);
-    margin-top: 3px;
-  }
+  .dip-fullname { font-family: var(--font-display); font-size: 16px; font-weight: 800; line-height: 1.15; color: #fff; }
+  .dip-spec { font-size: 11px; line-height: 1.3; color: rgba(255,255,255,0.68); margin-top: 2px; }
 
   .dip-award-title {
     font-family: var(--font-display);
-    font-size: 23px;
+    font-size: 21px;
     font-weight: 900;
     line-height: 1.12;
     letter-spacing: -0.025em;
     color: var(--dip);
-    margin: 6px 0 12px;
+    margin: 3px 0 10px;
   }
 
-  .dip-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
-    margin-bottom: 12px;
-  }
+  .dip-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
   .dip-stat {
-    background: rgba(0,0,0,0.28);
+    background: rgba(0,0,0,0.3);
     border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 13px;
-    padding: 9px 7px;
+    border-radius: 12px;
+    padding: 8px 5px;
     text-align: center;
   }
-  .dip-stat-v {
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 900;
-    color: #fff;
-    line-height: 1.1;
-  }
-  .dip-stat-l {
-    font-size: 10px;
-    line-height: 1.25;
-    color: rgba(255,255,255,0.66);
-    margin-top: 3px;
-  }
+  .dip-stat-v { font-family: var(--font-display); font-size: 15px; font-weight: 900; color: #fff; line-height: 1.1; }
+  .dip-stat-l { font-size: 9.5px; line-height: 1.24; color: rgba(255,255,255,0.66); margin-top: 2.5px; }
 
-  .dip-praise {
-    font-size: 12.5px;
-    line-height: 1.48;
-    color: rgba(245, 247, 250, 0.9);
-    margin-bottom: 12px;
-  }
-  .dip-tags {
+  .dip-praise { font-size: 11.8px; line-height: 1.44; color: rgba(245, 247, 250, 0.9); margin-bottom: 10px; }
+
+  /* RPG Power Bars */
+  .rpg-bars {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
+    flex-direction: column;
+    gap: 5.5px;
+    background: rgba(0,0,0,0.24);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 9px;
   }
-  .dip-tag {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    padding: 4px 8.5px;
-    border-radius: 99px;
-    background: var(--dip-soft);
-    border: 1px solid color-mix(in srgb, var(--dip) 38%, transparent);
-    color: #f4f7fa;
-  }
+  .rpg-row { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 9.5px; }
+  .rpg-lbl { width: 88px; color: rgba(255,255,255,0.75); white-space: nowrap; }
+  .rpg-track { flex: 1; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .rpg-fill { height: 100%; border-radius: 99px; background: var(--dip); }
+  .rpg-num { width: 22px; text-align: right; color: var(--dip); font-weight: 700; }
 
   .dip-quote {
-    background: rgba(0,0,0,0.32);
+    background: rgba(0,0,0,0.34);
     border-left: 3px solid var(--dip);
-    border-radius: 12px;
-    padding: 10px 12px;
-    margin-bottom: 12px;
+    border-radius: 11px;
+    padding: 8.5px 10px;
+    margin-bottom: 9px;
   }
-  .dip-q-lbl {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: rgba(255,255,255,0.5);
-    margin-bottom: 3px;
+  .dip-q-lbl { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.5); margin-bottom: 2px; }
+  .dip-q-txt { font-size: 12px; font-weight: 600; line-height: 1.35; color: #fff; }
+
+  .dip-actions {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+    transition: opacity 0.2s ease;
   }
-  .dip-q-txt {
-    font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.38;
+  .dip-act-btn {
+    flex: 1;
+    border: 1px solid color-mix(in srgb, var(--dip) 42%, rgba(255,255,255,0.15));
+    background: var(--dip-soft);
     color: #fff;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 7px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: filter 0.15s ease;
   }
+  .dip-act-btn:hover { filter: brightness(1.18); }
+  .dip-act-btn.ghost { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.14); }
 
   .dip-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 9px;
+    padding-top: 8px;
     border-top: 1px solid rgba(255,255,255,0.1);
     font-family: var(--font-mono);
-    font-size: 9.5px;
+    font-size: 9px;
     letter-spacing: 0.06em;
     color: rgba(255,255,255,0.52);
   }
-  .dip-badge-mark {
-    color: var(--dip);
-    font-weight: 700;
-  }
+  .dip-badge-mark { color: var(--dip); font-weight: 700; }
 
   /* Bottom jump pills (desktop) */
   .slide-pills {
     position: fixed;
-    bottom: 12px;
+    bottom: 10px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 5px;
+    gap: 4.5px;
     z-index: 35;
-    background: rgba(14, 17, 24, 0.8);
+    background: rgba(14, 17, 24, 0.82);
     backdrop-filter: blur(12px);
-    padding: 6px 10px;
+    padding: 5.5px 10px;
     border-radius: 99px;
     border: 1px solid rgba(255,255,255,0.1);
   }
-  .jump-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 99px;
-    background: rgba(255,255,255,0.26);
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .jump-dot.active { width: 20px; background: var(--lavka-mint); }
+  .jump-dot { width: 6.5px; height: 6.5px; border-radius: 99px; background: rgba(255,255,255,0.26); border: none; cursor: pointer; transition: all 0.2s ease; }
+  .jump-dot.active { width: 18px; background: var(--lavka-mint); }
 
   .toast {
     position: fixed;
-    bottom: 60px;
+    bottom: 58px;
     left: 50%;
     transform: translateX(-50%) translateY(14px);
     background: #121822;
     color: #fff;
-    border: 1px solid rgba(0,229,153,0.5);
-    padding: 10px 16px;
+    border: 1px solid rgba(0,229,153,0.55);
+    padding: 9px 15px;
     border-radius: 12px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     opacity: 0;
     pointer-events: none;
     transition: all 0.25s ease;
     z-index: 60;
+    white-space: nowrap;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
@@ -962,29 +856,23 @@
           <span>Лавка × Яндекс.Про</span>
         </div>
         <div class="story-controls">
-          <button class="ctrl-btn" id="btnMusic" title="Включить / выключить трек">
+          <button class="ctrl-btn" id="btnMusic" title="Включить / выключить музыку">
             <span class="eq"><span></span><span></span><span></span></span>
             <span id="musicLabel">Звук</span>
           </button>
+          <button class="ctrl-btn" id="btnTrack" title="Сменить трек (House / Phonk / Lo-Fi)">🎛️</button>
           <button class="ctrl-btn" id="btnClean" title="Чистый режим для скриншота">📷</button>
-          <span class="ctrl-btn" id="slideCounter" style="pointer-events:none">1/17</span>
+          <span class="ctrl-btn" id="slideCounter" style="pointer-events:none">1/18</span>
         </div>
       </div>
     </div>
 
-    <!-- Clean mode hint (fades out after 1.5s so screenshot is 100% pure) -->
     <div class="clean-exit-banner" id="cleanBanner">Чистый режим • тапни, чтобы вернуть меню</div>
-
-    <!-- Momentary tap arrows -->
     <div class="tap-feedback left" id="fbLeft">‹</div>
     <div class="tap-feedback right" id="fbRight">›</div>
-
-    <!-- Instagram-style tap zones -->
     <div class="tap-zone tap-left" id="tapLeft"></div>
     <div class="tap-zone tap-right" id="tapRight"></div>
-
-    <!-- One-time subtle onboarding hint on Slide 1 -->
-    <div class="tap-hint" id="tapHint"><span>Тапай справа, чтобы листать →</span></div>
+    <div class="tap-hint" id="tapHint"><span>Тапай справа, как в сторис →</span></div>
 
     <div class="slides" id="slides">
 
@@ -995,77 +883,287 @@
           <h1 class="h-hero">QA Wrapped</h1>
           <div class="year-stamp">2026</div>
           <p class="subtitle">
-            Весь наш год в Телемосте (26 марта — 4 декабря) и реальные цифры из Трекера: главные топы, скрытые рекорды и именная грамота для каждого из шести.
+            Полная аналитика Трекера за весь 2026 год + вся история нашего чата в Телемосте: криты, эскалации, рекорды скорости и именная RPG-грамота с выгрузкой в PNG.
           </p>
           <div class="pill-row">
-            <span class="pill accent">10 711 сообщений</span>
-            <span class="pill">725 QA-задач</span>
-            <span class="pill">6 именных грамот</span>
-            <span class="pill">♫ со звуком</span>
+            <span class="pill accent">989 закрытых задач</span>
+            <span class="pill">10 711 сообщений</span>
+            <span class="pill">29 критов и блокеров</span>
+            <span class="pill">♫ 3 трека</span>
           </div>
-          <button class="cta-btn interactive" id="btnStart">Открыть со звуком ♫ →</button>
+          <button class="cta-btn interactive" id="btnStart">Смотреть итоги со звуком ♫ →</button>
+
+          <div class="quick-me interactive">
+            <div class="quick-me-lbl">Или сразу к своей именной грамоте 👇</div>
+            <div class="quick-me-chips">
+              <button class="me-chip" data-me-jump="maks">Максим</button>
+              <button class="me-chip" data-me-jump="oleg">Олег</button>
+              <button class="me-chip" data-me-jump="dimab">Дима Б.</button>
+              <button class="me-chip" data-me-jump="dimap">Дима П.</button>
+              <button class="me-chip" data-me-jump="denis">Денис</button>
+              <button class="me-chip" data-me-jump="roma">Роман</button>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- 2. YEAR IN NUMBERS -->
-      <section class="slide t-numbers" data-ambient="rgba(255, 204, 0, 0.19)">
-        <div class="kicker" style="--accent: var(--yandex-gold)">● МАСШТАБ ГОДА</div>
-        <h2 class="h-title">Если сложить всё вместе</h2>
-        <p class="subtitle">Реальная статистика чата и задач нашей команды за 2026 год.</p>
+      <!-- 2. MEGA SCALE OF 2026 -->
+      <section class="slide t-numbers" data-ambient="rgba(255, 204, 0, 0.2)">
+        <div class="kicker" style="--accent: var(--yandex-gold)">● МАСШТАБ ГОДА • ТРЕКЕР + ЧАТ</div>
+        <h2 class="h-title">Цифры, которыми можно гордиться</h2>
+        <p class="subtitle">Весь наш 2026 год в шести реальных показателях.</p>
 
         <div class="stat-grid">
           <div class="stat-card">
             <div>
-              <div class="stat-val" data-count="10711">10 711</div>
-              <div class="stat-lbl">живых сообщений в командном чате</div>
+              <div class="stat-val" data-count="989">989</div>
+              <div class="stat-lbl">задач закрыто командой во всех очередях</div>
             </div>
-            <div class="stat-note">64 439 слов — как роман!</div>
+            <div class="stat-note">+ 993 тикета создано!</div>
           </div>
           <div class="stat-card">
             <div>
-              <div class="stat-val" data-count="725">725</div>
-              <div class="stat-lbl">задач тестирования разобрано</div>
+              <div class="stat-val" data-count="3466">3 466</div>
+              <div class="stat-lbl">тикетов держали на радаре в 2026</div>
             </div>
-            <div class="stat-note">~121 задача на инженера</div>
+            <div class="stat-note">48 смоуков и регрессов</div>
           </div>
           <div class="stat-card">
             <div>
               <div class="stat-val" data-count="529">529</div>
               <div class="stat-lbl">дьютов закрыто из 604 по стриму</div>
             </div>
-            <div class="stat-note">87.6% закрытия года</div>
+            <div class="stat-note">87.6% • 29 нед. дежурств</div>
           </div>
           <div class="stat-card">
             <div>
-              <div class="stat-val" data-count="29">29</div>
-              <div class="stat-lbl">недель боевых дежурств (май — дек)</div>
+              <div class="stat-val" data-count="10711">10 711</div>
+              <div class="stat-lbl">живых сообщений в командном чате</div>
             </div>
-            <div class="stat-note">243 инцидента нашли сами</div>
+            <div class="stat-note">64 439 слов — как роман</div>
           </div>
           <div class="stat-card wide">
             <div>
               <div class="stat-val" style="color:var(--lavka-mint)">1 сообщение</div>
-              <div class="stat-lbl">в субботу и воскресенье за 8 месяцев</div>
+              <div class="stat-lbl">в выходные за 8 месяцев (99.99% в будни)</div>
             </div>
-            <div style="font-size:28px">🏆</div>
+            <div style="font-size:26px">🏆</div>
           </div>
         </div>
 
         <div class="callout" style="--accent: var(--yandex-gold)">
-          <b>Work-life balance уровня бог:</b> 99.99% сообщений написаны строго в будни. Умеем и тащить релизы, и нормально отдыхать.
+          <b>Почти 1 000 закрытых задач и 1 000 созданных тикетов</b> силами команды из 6 QA — и при этом здоровый work-life balance без выгорания в выходные!
         </div>
       </section>
 
-      <!-- 3. TOP CHAT MOVERS -->
+      <!-- 3. TRACKER MACHINES (3 INTERACTIVE TABS!) -->
+      <section class="slide t-tracker" data-ambient="rgba(255, 122, 26, 0.24)">
+        <div class="kicker" style="--accent: var(--orange)">● ТРЕКЕР 2026 • ПОЛНЫЙ РАЗРЕЗ</div>
+        <h2 class="h-title">Машины Трекера</h2>
+        <p class="subtitle">Переключай вкладки — статистика по всем очередям Яндекса 👇</p>
+
+        <div class="tabs interactive" data-tab-group="tracker">
+          <button class="tab-btn active" data-target="tr-closed">✅ Закрыто (989)</button>
+          <button class="tab-btn" data-target="tr-created">✍️ Создано (993)</button>
+          <button class="tab-btn" data-target="tr-radar">📡 Радар (3 466)</button>
+        </div>
+
+        <div class="tab-panel active" id="tr-closed">
+          <div class="podium">
+            <div class="pod-col p2">
+              <span class="pod-rank">ТОП-2</span>
+              <div class="avatar" style="background:#38bdf8">ОБ</div>
+              <div class="pod-name">Олег<br>Бабич</div>
+              <div class="pod-score">146</div>
+              <div class="pod-sub">11 смоуков</div>
+            </div>
+            <div class="pod-col p1">
+              <span class="pod-rank">ТОП-1</span>
+              <div class="avatar" style="background:var(--yandex-gold)">МК</div>
+              <div class="pod-name">Максим<br>Казанцев</div>
+              <div class="pod-score">476</div>
+              <div class="pod-sub">QA + автохилл</div>
+            </div>
+            <div class="pod-col p3">
+              <span class="pod-rank">ТОП-3</span>
+              <div class="avatar" style="background:#fb923c">ДС</div>
+              <div class="pod-name">Денис<br>Соловьёв</div>
+              <div class="pod-score">116</div>
+              <div class="pod-sub">132 QA-задачи</div>
+            </div>
+          </div>
+          <div class="rank-list" style="--accent: var(--orange)">
+            <div class="rank-row"><div class="rank-head"><span>4. Дмитрий Прокудин</span><span class="rank-val">109 закрыто</span></div><div class="bar-track"><div class="bar-fill" style="--w: 65%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>5. Дмитрий Борона</span><span class="rank-val">86 закрыто</span></div><div class="bar-track"><div class="bar-fill" style="--w: 52%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>6. Роман Василык</span><span class="rank-val">56 (105 в QA)</span></div><div class="bar-track"><div class="bar-fill" style="--w: 38%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tr-created">
+          <div class="podium">
+            <div class="pod-col p2">
+              <span class="pod-rank">ТОП-2</span>
+              <div class="avatar" style="background:var(--lavka-mint)">ДБ</div>
+              <div class="pod-name">Дмитрий<br>Борона</div>
+              <div class="pod-score">110</div>
+              <div class="pod-sub">тикетов</div>
+            </div>
+            <div class="pod-col p1">
+              <span class="pod-rank">ТОП-1</span>
+              <div class="avatar" style="background:var(--yandex-gold)">МК</div>
+              <div class="pod-name">Максим<br>Казанцев</div>
+              <div class="pod-score">615</div>
+              <div class="pod-sub">тикетов</div>
+            </div>
+            <div class="pod-col p3">
+              <span class="pod-rank">ТОП-3</span>
+              <div class="avatar" style="background:#ff6b4a">ДП</div>
+              <div class="pod-name">Дмитрий<br>Прокудин</div>
+              <div class="pod-score">99</div>
+              <div class="pod-sub">тикетов</div>
+            </div>
+          </div>
+          <div class="rank-list" style="--accent: var(--yandex-gold)">
+            <div class="rank-row"><div class="rank-head"><span>4. Денис Соловьёв</span><span class="rank-val">78 создано</span></div><div class="bar-track"><div class="bar-fill" style="--w: 62%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>5. Олег Бабич</span><span class="rank-val">58 создано</span></div><div class="bar-track"><div class="bar-fill" style="--w: 48%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>6. Роман Василык</span><span class="rank-val">33 создано</span></div><div class="bar-track"><div class="bar-fill" style="--w: 28%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tr-radar">
+          <div class="rank-list" style="--accent: var(--cyan); margin-top: 2px;">
+            <div class="rank-row"><div class="rank-head"><span>🥇 Максим Казанцев</span><span class="rank-val">1 612 тикетов</span></div><div class="bar-track"><div class="bar-fill" style="--w: 100%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>🥈 Денис Соловьёв</span><span class="rank-val">461 тикет</span></div><div class="bar-track"><div class="bar-fill" style="--w: 58%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>🥉 Олег Бабич</span><span class="rank-val">451 тикет</span></div><div class="bar-track"><div class="bar-fill" style="--w: 56%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>4. Дмитрий Прокудин</span><span class="rank-val">406 тикетов</span></div><div class="bar-track"><div class="bar-fill" style="--w: 50%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>5. Дмитрий Борона</span><span class="rank-val">363 тикета</span></div><div class="bar-track"><div class="bar-fill" style="--w: 45%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>6. Роман Василык</span><span class="rank-val">173 тикета</span></div><div class="bar-track"><div class="bar-fill" style="--w: 24%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="callout" style="--accent: var(--orange); margin-top: 9px;">
+          <b>48 смоуков и регрессов прода</b> за год: Олег и Максим по <b>11</b>, Дима П. — <b>10</b>, Денис — <b>8</b>, Дима Б. — <b>5</b>, Роман — <b>3</b>.
+        </div>
+      </section>
+
+      <!-- 4. DUTY FRONTLINE (3 INTERACTIVE TABS!) -->
+      <section class="slide t-duty" data-ambient="rgba(255, 77, 90, 0.24)">
+        <div class="kicker" style="--accent: var(--coral)">● ДЕЖУРСТВА И БАГХАНТИНГ</div>
+        <h2 class="h-title">На передовой инцидентов</h2>
+        <p class="subtitle">Кто ловил больше всех багов, стоял на дежурствах и закрывал дьюты 👇</p>
+
+        <div class="tabs interactive" data-tab-group="duty">
+          <button class="tab-btn active" data-target="du-found">🐛 Поймано (243)</button>
+          <button class="tab-btn" data-target="du-weeks">🛡️ Недели (29)</button>
+          <button class="tab-btn" data-target="du-closed">✅ Закрыто (139)</button>
+        </div>
+
+        <div class="tab-panel active" id="du-found">
+          <div class="podium">
+            <div class="pod-col p2">
+              <span class="pod-rank">ТОП-2</span>
+              <div class="avatar" style="background:#fb923c">ДС</div>
+              <div class="pod-name">Денис<br>Соловьёв</div>
+              <div class="pod-score">56</div>
+              <div class="pod-sub">дьютов</div>
+            </div>
+            <div class="pod-col p1">
+              <span class="pod-rank">ТОП-1</span>
+              <div class="avatar" style="background:var(--yandex-gold)">ДП</div>
+              <div class="pod-name">Дмитрий<br>Прокудин</div>
+              <div class="pod-score">60</div>
+              <div class="pod-sub">багхантер №1</div>
+            </div>
+            <div class="pod-col p3">
+              <span class="pod-rank">ТОП-3</span>
+              <div class="avatar" style="background:var(--lavka-mint)">ДБ</div>
+              <div class="pod-name">Дмитрий<br>Борона</div>
+              <div class="pod-score">54</div>
+              <div class="pod-sub">дьюта</div>
+            </div>
+          </div>
+          <div class="rank-list" style="--accent: var(--coral)">
+            <div class="rank-row"><div class="rank-head"><span>4. Олег Бабич</span><span class="rank-val">27 дьютов</span></div><div class="bar-track"><div class="bar-fill" style="--w: 45%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>5. Максим Казанцев</span><span class="rank-val">25 дьютов</span></div><div class="bar-track"><div class="bar-fill" style="--w: 42%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>6. Роман Василык</span><span class="rank-val">21 дьют</span></div><div class="bar-track"><div class="bar-fill" style="--w: 35%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="du-weeks">
+          <div class="rank-list" style="--accent: var(--yandex-gold); margin-top: 2px;">
+            <div class="rank-row"><div class="rank-head"><span>🥇 Дмитрий Борона</span><span class="rank-val">7 недель</span></div><div class="bar-track"><div class="bar-fill" style="--w: 100%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>🥈 Олег Бабич</span><span class="rank-val">6 недель</span></div><div class="bar-track"><div class="bar-fill" style="--w: 86%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>🥈 Денис Соловьёв</span><span class="rank-val">6 недель</span></div><div class="bar-track"><div class="bar-fill" style="--w: 86%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>🥉 Максим Казанцев</span><span class="rank-val">5 недель</span></div><div class="bar-track"><div class="bar-fill" style="--w: 71%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>🥉 Дмитрий Прокудин</span><span class="rank-val">5 недель</span></div><div class="bar-track"><div class="bar-fill" style="--w: 71%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="du-closed">
+          <div class="rank-list" style="--accent: var(--lavka-mint); margin-top: 2px;">
+            <div class="rank-row"><div class="rank-head"><span>🥇 Максим Казанцев</span><span class="rank-val">71 финал. закрытие</span></div><div class="bar-track"><div class="bar-fill" style="--w: 100%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>🥈 Дмитрий Борона</span><span class="rank-val">40 финал. закрытий</span></div><div class="bar-track"><div class="bar-fill" style="--w: 58%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>🥉 Олег Бабич</span><span class="rank-val">10 финал. закрытий</span></div><div class="bar-track"><div class="bar-fill" style="--w: 22%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>🥉 Дмитрий Прокудин</span><span class="rank-val">10 финал. закрытий</span></div><div class="bar-track"><div class="bar-fill" style="--w: 22%"></div></div></div>
+            <div class="rank-row"><div class="rank-head"><span>5. Денис / 6. Роман</span><span class="rank-val">5 / 3 закрытия</span></div><div class="bar-track"><div class="bar-fill" style="--w: 14%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="callout" style="--accent: var(--coral); margin-top: 9px;">
+          <b>529 из 604 инцидентов стрима закрыто</b> — 87.6% чистоты бэклога за 2026 год.
+        </div>
+      </section>
+
+      <!-- 5. CRIT & BLOCKER SAVES + ESCALATIONS (NEW VIRAL SLIDE!) -->
+      <section class="slide t-crits" data-ambient="rgba(255, 77, 90, 0.26)">
+        <div class="kicker" style="--accent: #ff7b85">● СПАСЛИ ПРОД • КРОСС-ИМПАКТ</div>
+        <h2 class="h-title">Криты, блокеры и смежники</h2>
+        <p class="subtitle">Масштаб влияния команды далеко за пределами одного стрима.</p>
+
+        <div class="crit-hero">
+          <div class="crit-box">
+            <div class="crit-num" data-count="29">29</div>
+            <div class="crit-lbl">критических багов и блокеров поймано</div>
+          </div>
+          <div class="crit-box esc">
+            <div class="crit-num" data-count="76">76</div>
+            <div class="crit-lbl">эскалаций в Такси, Еду, Байки и саппорт</div>
+          </div>
+        </div>
+
+        <div class="save-list">
+          <div class="save-item">
+            <span class="save-badge">BLOCKER</span><b>Дима Борона:</b> выброс курьера из заказа на главный экран при построении маршрута — поймали и закрыли!
+          </div>
+          <div class="save-item">
+            <span class="save-badge">BLOCKER</span><b>Роман Василык:</b> мёртвое зависание Про при логине в рабочий парк — остановили вовремя!
+          </div>
+          <div class="save-item">
+            <span class="save-badge">CRITICAL</span><b>Олег Бабич:</b> курьеры не могли прикрепить фото в чат поддержки — довели до фикса у смежников!
+          </div>
+          <div class="save-item">
+            <span class="save-badge">CRITICAL</span><b>Денис Соловьёв:</b> приложение не разворачивалось при автопринятии заказа — поймали на тесте!
+          </div>
+          <div class="save-item">
+            <span class="save-badge esc">ДИПЛОМАТЫ</span><b>Эскалации смежникам:</b> Максим (<b>38</b>), Дима Б. (<b>17</b>), Дима П. (<b>9</b>), Олег (<b>6</b>), Денис (<b>6</b>).
+          </div>
+        </div>
+
+        <div class="callout" style="--accent: #38bdf8">
+          <b>Максим Казанцев — 21 критический/блокерный тикет</b> за год (#1 по защите релизов).
+        </div>
+      </section>
+
+      <!-- 6. TOP CHAT MOVERS -->
       <section class="slide t-chat" data-ambient="rgba(59, 130, 246, 0.22)">
         <div class="kicker" style="--accent: #60a5fa">● ТОП ЧАТА • АКТИВНОСТЬ</div>
         <h2 class="h-title">Главные движки чата</h2>
-        <p class="subtitle">Кто держал пульс обсуждений с марта по декабрь.</p>
+        <p class="subtitle">Кто держал пульс обсуждений с 26 марта по 4 декабря.</p>
 
         <div class="podium">
           <div class="pod-col p2">
             <span class="pod-rank">ТОП-2</span>
-            <div class="avatar" style="background:#93c5fd">ОБ</div>
+            <div class="avatar" style="background:#38bdf8">ОБ</div>
             <div class="pod-name">Олег<br>Бабич</div>
             <div class="pod-score">2 236</div>
             <div class="pod-sub">20.9% • отклик 18с</div>
@@ -1087,167 +1185,28 @@
         </div>
 
         <div class="rank-list" style="--accent: #60a5fa">
-          <div class="rank-row">
-            <div class="rank-head"><span>4. Дмитрий Прокудин</span><span class="rank-val">1 764 (16.5%)</span></div>
-            <div class="bar-track"><div class="bar-fill" style="--w: 70%"></div></div>
-          </div>
-          <div class="rank-row">
-            <div class="rank-head"><span>5. Денис Соловьёв</span><span class="rank-val">1 678 (15.7%)</span></div>
-            <div class="bar-track"><div class="bar-fill" style="--w: 66%"></div></div>
-          </div>
-          <div class="rank-row">
-            <div class="rank-head"><span>6. Роман Василык</span><span class="rank-val">582 (5.4%)</span></div>
-            <div class="bar-track"><div class="bar-fill" style="--w: 23%"></div></div>
-          </div>
+          <div class="rank-row"><div class="rank-head"><span>4. Дмитрий Прокудин</span><span class="rank-val">1 764 (16.5%)</span></div><div class="bar-track"><div class="bar-fill" style="--w: 70%"></div></div></div>
+          <div class="rank-row"><div class="rank-head"><span>5. Денис Соловьёв</span><span class="rank-val">1 678 (15.7%)</span></div><div class="bar-track"><div class="bar-fill" style="--w: 66%"></div></div></div>
+          <div class="rank-row"><div class="rank-head"><span>6. Роман Василык</span><span class="rank-val">582 (5.4%)</span></div><div class="bar-track"><div class="bar-fill" style="--w: 23%"></div></div></div>
         </div>
 
-        <div class="callout" style="--accent: #60a5fa; margin-top: 10px;">
-          <b>Стабильность года:</b> Дима Борона в строю <b>145 дней</b>, Максим и Денис — по <b>144 дня</b>.
+        <div class="callout" style="--accent: #60a5fa; margin-top: 9px;">
+          <b>Стабильность года:</b> Дима Борона писал в чат <b>145 дней</b>, Максим и Денис — по <b>144 дня</b>.
         </div>
       </section>
 
-      <!-- 4. TOP QA TASKS -->
-      <section class="slide t-tracker" data-ambient="rgba(255, 122, 26, 0.22)">
-        <div class="kicker" style="--accent: var(--orange)">● ТРЕКЕР 2026 • QA-ЗАДАЧИ</div>
-        <h2 class="h-title">Машины тестирования</h2>
-        <p class="subtitle">Количество проверенных QA-задач в 2026 году (всего 725).</p>
-
-        <div class="podium">
-          <div class="pod-col p2">
-            <span class="pod-rank">ТОП-2</span>
-            <div class="avatar" style="background:#93c5fd">ОБ</div>
-            <div class="pod-name">Олег<br>Бабич</div>
-            <div class="pod-score">138</div>
-            <div class="pod-sub">19.0% задач</div>
-          </div>
-          <div class="pod-col p1">
-            <span class="pod-rank">ТОП-1</span>
-            <div class="avatar" style="background:var(--yandex-gold)">МК</div>
-            <div class="pod-name">Максим<br>Казанцев</div>
-            <div class="pod-score">166</div>
-            <div class="pod-sub">22.9% задач</div>
-          </div>
-          <div class="pod-col p3">
-            <span class="pod-rank">ТОП-3</span>
-            <div class="avatar" style="background:#fda4af">ДС</div>
-            <div class="pod-name">Денис<br>Соловьёв</div>
-            <div class="pod-score">132</div>
-            <div class="pod-sub">18.2% задач</div>
-          </div>
-        </div>
-
-        <div class="rank-list" style="--accent: var(--orange)">
-          <div class="rank-row">
-            <div class="rank-head"><span>4. Роман Василык</span><span class="rank-val">105 задач</span></div>
-            <div class="bar-track"><div class="bar-fill" style="--w: 63%"></div></div>
-          </div>
-          <div class="rank-row">
-            <div class="rank-head"><span>5. Дмитрий Прокудин</span><span class="rank-val">102 задачи</span></div>
-            <div class="bar-track"><div class="bar-fill" style="--w: 61%"></div></div>
-          </div>
-          <div class="rank-row">
-            <div class="rank-head"><span>6. Дмитрий Борона</span><span class="rank-val">82 задачи</span></div>
-            <div class="bar-track"><div class="bar-fill" style="--w: 49%"></div></div>
-          </div>
-        </div>
-
-        <div class="callout" style="--accent: var(--orange); margin-top: 10px;">
-          <b>Почти по 2 задачи каждый календарный день</b> — регрессы, фичи, смоуки и проверки хотфиксов.
-        </div>
-      </section>
-
-      <!-- 5. BUG HUNTERS & DUTY WEEKS -->
-      <section class="slide t-duty" data-ambient="rgba(255, 77, 90, 0.22)">
-        <div class="kicker" style="--accent: var(--coral)">● ИНЦИДЕНТЫ И ДЕЖУРСТВА</div>
-        <h2 class="h-title">На передовой прода</h2>
-        <p class="subtitle">Переключи вкладку, чтобы посмотреть оба зачёта 👇</p>
-
-        <div class="tabs interactive" id="dutyTabs">
-          <button class="tab-btn active" data-tab="bughunt">🐛 Заведено дьютов</button>
-          <button class="tab-btn" data-tab="weeks">🛡️ Недели дежурств</button>
-        </div>
-
-        <div class="tab-panel active" id="panel-bughunt">
-          <div class="podium">
-            <div class="pod-col p2">
-              <span class="pod-rank">ТОП-2</span>
-              <div class="avatar" style="background:#fda4af">ДС</div>
-              <div class="pod-name">Денис<br>Соловьёв</div>
-              <div class="pod-score">56</div>
-              <div class="pod-sub">дьютов</div>
-            </div>
-            <div class="pod-col p1">
-              <span class="pod-rank">ТОП-1</span>
-              <div class="avatar" style="background:var(--yandex-gold)">ДП</div>
-              <div class="pod-name">Дмитрий<br>Прокудин</div>
-              <div class="pod-score">60</div>
-              <div class="pod-sub">багхантер №1</div>
-            </div>
-            <div class="pod-col p3">
-              <span class="pod-rank">ТОП-3</span>
-              <div class="avatar" style="background:var(--lavka-mint)">ДБ</div>
-              <div class="pod-name">Дмитрий<br>Борона</div>
-              <div class="pod-score">54</div>
-              <div class="pod-sub">дьюта</div>
-            </div>
-          </div>
-          <div class="rank-list" style="--accent: var(--coral)">
-            <div class="rank-row">
-              <div class="rank-head"><span>4. Олег Бабич</span><span class="rank-val">27 дьютов</span></div>
-              <div class="bar-track"><div class="bar-fill" style="--w: 45%"></div></div>
-            </div>
-            <div class="rank-row">
-              <div class="rank-head"><span>5. Максим Казанцев</span><span class="rank-val">25 дьютов</span></div>
-              <div class="bar-track"><div class="bar-fill" style="--w: 42%"></div></div>
-            </div>
-            <div class="rank-row">
-              <div class="rank-head"><span>6. Роман Василык</span><span class="rank-val">21 дьют</span></div>
-              <div class="bar-track"><div class="bar-fill" style="--w: 35%"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-panel" id="panel-weeks">
-          <div class="rank-list" style="--accent: var(--yandex-gold); margin-top: 4px;">
-            <div class="rank-row">
-              <div class="rank-head"><span>🥇 Дмитрий Борона</span><span class="rank-val">7 недель</span></div>
-              <div class="bar-track"><div class="bar-fill" style="--w: 100%"></div></div>
-            </div>
-            <div class="rank-row">
-              <div class="rank-head"><span>🥈 Олег Бабич</span><span class="rank-val">6 недель</span></div>
-              <div class="bar-track"><div class="bar-fill" style="--w: 86%"></div></div>
-            </div>
-            <div class="rank-row">
-              <div class="rank-head"><span>🥈 Денис Соловьёв</span><span class="rank-val">6 недель</span></div>
-              <div class="bar-track"><div class="bar-fill" style="--w: 86%"></div></div>
-            </div>
-            <div class="rank-row">
-              <div class="rank-head"><span>🥉 Максим Казанцев</span><span class="rank-val">5 недель</span></div>
-              <div class="bar-track"><div class="bar-fill" style="--w: 71%"></div></div>
-            </div>
-            <div class="rank-row">
-              <div class="rank-head"><span>🥉 Дмитрий Прокудин</span><span class="rank-val">5 недель</span></div>
-              <div class="bar-track"><div class="bar-fill" style="--w: 71%"></div></div>
-            </div>
-          </div>
-          <div class="callout" style="--accent: var(--yandex-gold); margin-top: 12px;">
-            С мая по декабрь отстояли <b>29 полных недель дежурств</b> и закрыли <b>529 из 604</b> тикетов стрима.
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. HIDDEN SUPER-RECORDS (NEW!) -->
+      <!-- 7. HIDDEN SUPER-RECORDS -->
       <section class="slide t-hidden" data-ambient="rgba(34, 211, 238, 0.2)">
         <div class="kicker" style="--accent: var(--cyan)">● СКРЫТЫЕ РЕКОРДЫ ЧАТА</div>
         <h2 class="h-title">То, что видно только в данных</h2>
-        <p class="subtitle">Неочевидные рекорды 2026, которые раскопали по таймстемпам и тредам.</p>
+        <p class="subtitle">Неочевидные суперсилы, которые раскопали по таймстемпам и тредам.</p>
 
         <div class="records-grid">
           <div class="rec-card">
             <div class="rec-tag">⚡ Скорость отклика</div>
             <div class="rec-val">18 сек</div>
             <div class="rec-who">Олег Бабич</div>
-            <div class="rec-desc">1 157 ответов быстрее минуты — быстрее всех!</div>
+            <div class="rec-desc">1 157 ответов быстрее минуты — абсолютный рекорд!</div>
           </div>
           <div class="rec-card">
             <div class="rec-tag">🚑 Скорая QA-помощь</div>
@@ -1265,7 +1224,7 @@
             <div class="rec-tag">🎯 Рекорд КПД</div>
             <div class="rec-val">18 / 100</div>
             <div class="rec-who">Роман Василык</div>
-            <div class="rec-desc">18 задач на 100 сообщений — в 3 раза выше среднего!</div>
+            <div class="rec-desc">18 задач на 100 сообщений — почти ×3 к среднему!</div>
           </div>
           <div class="rec-card">
             <div class="rec-tag">🔬 Мастер дебага</div>
@@ -1282,64 +1241,40 @@
         </div>
       </section>
 
-      <!-- 7. TEAM RHYTHM -->
+      <!-- 8. TEAM RHYTHM -->
       <section class="slide t-rhythm" data-ambient="rgba(0, 229, 153, 0.18)">
         <div class="kicker" style="--accent: var(--lavka-mint)">● БИОРИТМЫ КОМАНДЫ</div>
         <h2 class="h-title">Когда кипит работа</h2>
         <p class="subtitle">Распределение всех 10 711 сообщений по часам (МСК) и месяцам.</p>
 
         <div class="chart-box">
-          <div class="chart-title">
-            <span>По часам (МСК)</span>
-            <span style="color:var(--yandex-gold)">Пики: 11:00 и 15:00</span>
-          </div>
+          <div class="chart-title"><span>По часам (МСК)</span><span style="color:var(--yandex-gold)">Пики: 11:00 и 15:00</span></div>
           <div class="bars-chart" id="hourChart"></div>
         </div>
 
         <div class="chart-box">
-          <div class="chart-title">
-            <span>По месяцам (2026)</span>
-            <span style="color:var(--lavka-mint)">Осень ×2 к лету</span>
-          </div>
+          <div class="chart-title"><span>По месяцам (2026)</span><span style="color:var(--lavka-mint)">Осень ×2 к лету</span></div>
           <div class="bars-chart" id="monthChart"></div>
         </div>
 
         <div class="callout" style="--accent: var(--lavka-mint)">
-          <b>Классическая кривая обеда:</b> в 11:00 пик (1 511), в 13:00–14:00 пауза на обед, в 15:00 — вторая волна (1 488). Октябрь (2 208) и ноябрь (2 183) — абсолютный огонь!
+          <b>Классическая кривая обеда:</b> в 11:00 пик (1 511), в 13:00–14:00 обеденный спад, в 15:00 вторая волна (1 488). Октябрь (2 208) и ноябрь (2 183) — абсолютный огонь!
         </div>
       </section>
 
-      <!-- 8. HOTTEST DAY — NOV 12 -->
+      <!-- 9. HOTTEST DAY — NOV 12 -->
       <section class="slide t-nov12" data-ambient="rgba(255, 77, 90, 0.24)">
         <div class="kicker" style="--accent: var(--coral)">● РЕКОРДНЫЙ ДЕНЬ ГОДА</div>
         <h2 class="h-title">12 ноября — 329 сообщений</h2>
         <p class="subtitle">Самый жаркий четверг года: легли тестовые сборки, регресс на проде и охота на ANR в чате поддержки.</p>
 
         <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-time">09:18</div>
-            <div class="tl-body"><span class="tl-who">Олег:</span> «а кинь плиз апк тестинга беты... снова на проде сидеть получается?»</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-time">09:30</div>
-            <div class="tl-body"><span class="tl-who">Дима П.:</span> «а там тестовые сборки легли походу»</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-time">09:36</div>
-            <div class="tl-body"><span class="tl-who">Олег:</span> «ща докачается и гляну, а то скачка уже 26 минут идет»</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-time">09:42</div>
-            <div class="tl-body"><span class="tl-who">Дима Б.:</span> «повзаимодействуйте с чатом поддержки, у меня аппка зависает (ANR)»</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-time">10:01</div>
-            <div class="tl-body"><span class="tl-who">Максим:</span> «чарлик наготове держи чтоб записать. Кто поймает — обязательно говорим»</div>
-          </div>
-          <div class="tl-item" style="border-color: rgba(255,204,0,0.42); background: rgba(255,204,0,0.09);">
-            <div class="tl-time" style="color:var(--yandex-gold)">10:33</div>
-            <div class="tl-body"><span class="tl-who">Денис:</span> «попробовал, не крашнуло (но у меня и чат не загрузился)»</div>
-          </div>
+          <div class="tl-item"><div class="tl-time">09:18</div><div class="tl-body"><span class="tl-who">Олег:</span> «а кинь плиз апк тестинга беты... снова на проде сидеть получается?»</div></div>
+          <div class="tl-item"><div class="tl-time">09:30</div><div class="tl-body"><span class="tl-who">Дима П.:</span> «а там тестовые сборки легли походу»</div></div>
+          <div class="tl-item"><div class="tl-time">09:36</div><div class="tl-body"><span class="tl-who">Олег:</span> «ща докачается и гляну, а то скачка уже 26 минут идет»</div></div>
+          <div class="tl-item"><div class="tl-time">09:42</div><div class="tl-body"><span class="tl-who">Дима Б.:</span> «повзаимодействуйте с чатом поддержки, у меня аппка зависает (ANR)»</div></div>
+          <div class="tl-item"><div class="tl-time">10:01</div><div class="tl-body"><span class="tl-who">Максим:</span> «чарлик наготове держи чтоб записать. Кто поймает — обязательно говорим»</div></div>
+          <div class="tl-item" style="border-color: rgba(255,204,0,0.42); background: rgba(255,204,0,0.09);"><div class="tl-time" style="color:var(--yandex-gold)">10:33</div><div class="tl-body"><span class="tl-who">Денис:</span> «попробовал, не крашнуло (но у меня и чат не загрузился)»</div></div>
         </div>
 
         <div class="callout" style="--accent: var(--coral)">
@@ -1347,443 +1282,91 @@
         </div>
       </section>
 
-      <!-- 9. BUZZWORDS -->
+      <!-- 10. BUZZWORDS -->
       <section class="slide t-words" data-ambient="rgba(196, 248, 42, 0.16)">
         <div class="kicker" style="--accent: var(--lime)">● СЛОВАРЬ ГОДА 2026</div>
         <h2 class="h-title">О чём говорили чаще всего</h2>
         <p class="subtitle">Точные упоминания в чате и главный амбассадор каждого слова.</p>
 
         <div class="word-grid">
-          <div class="word-card">
-            <div class="word-top"><span class="word-name">📦 заказ</span><span class="word-cnt">419</span></div>
-            <div class="word-champ">Топ-1: Денис (104)</div>
-          </div>
-          <div class="word-card">
-            <div class="word-top"><span class="word-name">🚀 прод</span><span class="word-cnt">197</span></div>
-            <div class="word-champ">Топ-1: Максим (65)</div>
-          </div>
-          <div class="word-card">
-            <div class="word-top"><span class="word-name">🛵 курьер / кура</span><span class="word-cnt">180</span></div>
-            <div class="word-champ">Топ-1: Максим (44)</div>
-          </div>
-          <div class="word-card">
-            <div class="word-top"><span class="word-name">🏪 лавка / склад</span><span class="word-cnt">163</span></div>
-            <div class="word-champ">Топ-1: Дима Б. (46)</div>
-          </div>
-          <div class="word-card">
-            <div class="word-top"><span class="word-name">🛡️ дьют / дежурство</span><span class="word-cnt">139</span></div>
-            <div class="word-champ">Топ-1: Максим (38)</div>
-          </div>
-          <div class="word-card">
-            <div class="word-top"><span class="word-name">🗓️ слот / смена</span><span class="word-cnt">136</span></div>
-            <div class="word-champ">Топ-1: Денис (37)</div>
-          </div>
-          <div class="word-card">
-            <div class="word-top"><span class="word-name">💥 500 / упал</span><span class="word-cnt">126</span></div>
-            <div class="word-champ">Топ-1: Олег (31)</div>
-          </div>
-          <div class="word-card">
-            <div class="word-top"><span class="word-name">🧪 тестинг / тст</span><span class="word-cnt">106</span></div>
-            <div class="word-champ">Топ-1: Олег (26)</div>
-          </div>
-          <div class="word-card" style="border-color: rgba(0,229,153,0.38); background: rgba(0,229,153,0.09);">
-            <div class="word-top"><span class="word-name">🤖 ИИ / MCP / агент</span><span class="word-cnt" style="color:var(--lavka-mint)">96</span></div>
-            <div class="word-champ">Топ-1: Максим (29) • Тренд!</div>
-          </div>
-          <div class="word-card">
-            <div class="word-top"><span class="word-name">📊 аллюр / автотест</span><span class="word-cnt">70</span></div>
-            <div class="word-champ">Топ-1: Максим (21)</div>
-          </div>
+          <div class="word-card"><div class="word-top"><span class="word-name">📦 заказ</span><span class="word-cnt">419</span></div><div class="word-champ">Топ-1: Денис (104)</div></div>
+          <div class="word-card"><div class="word-top"><span class="word-name">🚀 прод</span><span class="word-cnt">197</span></div><div class="word-champ">Топ-1: Максим (65)</div></div>
+          <div class="word-card"><div class="word-top"><span class="word-name">🛵 курьер / кура</span><span class="word-cnt">180</span></div><div class="word-champ">Топ-1: Максим (44)</div></div>
+          <div class="word-card"><div class="word-top"><span class="word-name">🏪 лавка / склад</span><span class="word-cnt">163</span></div><div class="word-champ">Топ-1: Дима Б. (46)</div></div>
+          <div class="word-card"><div class="word-top"><span class="word-name">🛡️ дьют / дежурство</span><span class="word-cnt">139</span></div><div class="word-champ">Топ-1: Максим (38)</div></div>
+          <div class="word-card"><div class="word-top"><span class="word-name">🗓️ слот / смена</span><span class="word-cnt">136</span></div><div class="word-champ">Топ-1: Денис (37)</div></div>
+          <div class="word-card"><div class="word-top"><span class="word-name">💥 500 / упал</span><span class="word-cnt">126</span></div><div class="word-champ">Топ-1: Олег (31)</div></div>
+          <div class="word-card"><div class="word-top"><span class="word-name">🧪 тестинг / тст</span><span class="word-cnt">106</span></div><div class="word-champ">Топ-1: Олег (26)</div></div>
+          <div class="word-card" style="border-color: rgba(0,229,153,0.38); background: rgba(0,229,153,0.09);"><div class="word-top"><span class="word-name">🤖 ИИ / MCP / агент</span><span class="word-cnt" style="color:var(--lavka-mint)">96</span></div><div class="word-champ">Топ-1: Максим (29) • Тренд!</div></div>
+          <div class="word-card"><div class="word-top"><span class="word-name">📊 аллюр / автотест</span><span class="word-cnt">70</span></div><div class="word-champ">Топ-1: Максим (21)</div></div>
         </div>
       </section>
 
-      <!-- 10. DIPLOMAS HUB -->
+      <!-- 11. DIPLOMAS HUB -->
       <section class="slide t-hub" data-ambient="rgba(255, 204, 0, 0.2)">
-        <div class="kicker" style="--accent: var(--yandex-gold)">● ИМЕННЫЕ ГРАМОТЫ 2026</div>
+        <div class="kicker" style="--accent: var(--yandex-gold)">● ИМЕННЫЕ RPG-ГРАМОТЫ 2026</div>
         <h2 class="h-title">6 героев — 6 суперсил</h2>
-        <p class="subtitle">Листай дальше по очереди или тапни сразу на карточку, чтобы заскринить свою грамоту 📸</p>
+        <p class="subtitle">Выбирай карточку или листай по очереди — любую грамоту можно скачать в PNG 9:16 для сторис! 📸</p>
 
         <div class="hero-grid interactive">
-          <button class="hero-tile" data-jump="10">
+          <button class="hero-tile" data-me-jump="maks">
             <div class="hero-top"><div class="avatar" style="background:#ffcc00">МК</div><span style="font-size:16px">🧭</span></div>
             <div><div class="hero-name">Максим Казанцев</div><div class="hero-title">Штурман релизов</div></div>
           </button>
-          <button class="hero-tile" data-jump="11">
+          <button class="hero-tile" data-me-jump="oleg">
             <div class="hero-top"><div class="avatar" style="background:#38bdf8">ОБ</div><span style="font-size:16px">⚡</span></div>
-            <div><div class="hero-name">Олег Бабич</div><div class="hero-title">Реактивный снайпер QA</div></div>
+            <div><div class="hero-name">Олег Бабич</div><div class="hero-title">Реактивный снайпер</div></div>
           </button>
-          <button class="hero-tile" data-jump="12">
+          <button class="hero-tile" data-me-jump="dimab">
             <div class="hero-top"><div class="avatar" style="background:#00e599">ДБ</div><span style="font-size:16px">🛡️</span></div>
             <div><div class="hero-name">Дмитрий Борона</div><div class="hero-title">Страж прода и дебага</div></div>
           </button>
-          <button class="hero-tile" data-jump="13">
+          <button class="hero-tile" data-me-jump="dimap">
             <div class="hero-top"><div class="avatar" style="background:#ff6b4a">ДП</div><span style="font-size:16px">🎯</span></div>
             <div><div class="hero-name">Дмитрий Прокудин</div><div class="hero-title">Щит прода и чата</div></div>
           </button>
-          <button class="hero-tile" data-jump="14">
+          <button class="hero-tile" data-me-jump="denis">
             <div class="hero-top"><div class="avatar" style="background:#fb923c">ДС</div><span style="font-size:16px">📦</span></div>
             <div><div class="hero-name">Денис Соловьёв</div><div class="hero-title">Титан заказов и WMS</div></div>
           </button>
-          <button class="hero-tile" data-jump="15">
+          <button class="hero-tile" data-me-jump="roma">
             <div class="hero-top"><div class="avatar" style="background:#c4f82a">РВ</div><span style="font-size:16px">🧠</span></div>
             <div><div class="hero-name">Роман Василык</div><div class="hero-title">Тихий снайпер QA</div></div>
           </button>
         </div>
 
-        <div class="callout" style="--accent: var(--yandex-gold); margin-top: 12px;">
-          На любой грамоте нажми <b>📷</b> вверху справа — меню спрячется, чтобы получился идеальный чистый скрин для сторис.
+        <div class="callout" style="--accent: var(--yandex-gold); margin-top: 10px;">
+          На каждой грамоте есть кнопки <b>⬇️ PNG 9:16</b> (готовая картинка для соцсетей) и <b>🔗 Ссылка</b> (прямая ссылка именно на твою карточку).
         </div>
       </section>
 
-      <!-- 11. DIPLOMA 1: MAXIM -->
-      <section class="slide d-max" data-ambient="rgba(255, 204, 0, 0.24)">
-        <div class="diploma-frame">
-          <div>
-            <div class="dip-header">
-              <span class="dip-seal">★ ГРАМОТА ГОДА • 2026</span>
-              <span class="dip-num">01 / 06</span>
-            </div>
-            <div class="dip-person">
-              <div class="dip-avatar">МК</div>
-              <div>
-                <div class="dip-fullname">Максим Казанцев</div>
-                <div class="dip-spec">Лидер QA-потока, стратег регрессов и первопроходец AI-агентов</div>
-              </div>
-            </div>
-            <div class="dip-award-title">Штурман релизов</div>
+      <!-- 12–17: 6 COLLECTIBLE RPG DIPLOMA SLIDES (hydrated with exact data + PNG export!) -->
+      <section class="slide d-max" data-ambient="rgba(255, 204, 0, 0.25)" data-hero="maks"></section>
+      <section class="slide d-oleg" data-ambient="rgba(56, 189, 248, 0.25)" data-hero="oleg"></section>
+      <section class="slide d-dimab" data-ambient="rgba(0, 229, 153, 0.25)" data-hero="dimab"></section>
+      <section class="slide d-dimap" data-ambient="rgba(255, 107, 74, 0.25)" data-hero="dimap"></section>
+      <section class="slide d-denis" data-ambient="rgba(251, 146, 60, 0.25)" data-hero="denis"></section>
+      <section class="slide d-roma" data-ambient="rgba(196, 248, 42, 0.22)" data-hero="roma"></section>
 
-            <div class="dip-stats">
-              <div class="dip-stat">
-                <div class="dip-stat-v">166</div>
-                <div class="dip-stat-l">QA-задач<br>(#1 в команде)</div>
-              </div>
-              <div class="dip-stat">
-                <div class="dip-stat-v">74</div>
-                <div class="dip-stat-l">утренних старта<br>(#1 в чате)</div>
-              </div>
-              <div class="dip-stat">
-                <div class="dip-stat-v">1 024</div>
-                <div class="dip-stat-l">реплая и 140<br>релиз-тредов</div>
-              </div>
-            </div>
-
-            <p class="dip-praise">
-              Человек, с которого начинается рабочий день команды и на котором держится ритм каждого регресса. При 166 закрытых QA-задачах и главном объёме контекста в чате ты успеваешь не только рулить релизами и автотестами, но и первым обкатывать AI-агентов в бою.
-            </p>
-            <div class="dip-tags">
-              <span class="dip-tag">#Релизы ×140</span>
-              <span class="dip-tag">#Автотесты ×57</span>
-              <span class="dip-tag">#AI-агенты ×29</span>
-            </div>
-          </div>
-
-          <div>
-            <div class="dip-quote">
-              <div class="dip-q-lbl">Цитата года • 02.12</div>
-              <div class="dip-q-txt">«Я буквально не могу курсором двигать)) мешаю агенту»</div>
-            </div>
-            <div class="dip-footer">
-              <span>QA WRAPPED 2026 • ЛАВКА × ЯНДЕКС.ПРО</span>
-              <span class="dip-badge-mark">#1 ПО ЗАДАЧАМ</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 12. DIPLOMA 2: OLEG -->
-      <section class="slide d-oleg" data-ambient="rgba(56, 189, 248, 0.24)">
-        <div class="diploma-frame">
-          <div>
-            <div class="dip-header">
-              <span class="dip-seal">★ ГРАМОТА ГОДА • 2026</span>
-              <span class="dip-num">02 / 06</span>
-            </div>
-            <div class="dip-person">
-              <div class="dip-avatar">ОБ</div>
-              <div>
-                <div class="dip-fullname">Олег Бабич</div>
-                <div class="dip-spec">Сверхбыстрый отклик, проверка на опережение и главный мотор вайба</div>
-              </div>
-            </div>
-            <div class="dip-award-title">Реактивный снайпер QA</div>
-
-            <div class="dip-stats">
-              <div class="dip-stat">
-                <div class="dip-stat-v">18 сек</div>
-                <div class="dip-stat-l">медиана ответа<br>(#1 скорость!)</div>
-              </div>
-              <div class="dip-stat">
-                <div class="dip-stat-v">138</div>
-                <div class="dip-stat-l">QA-задач (#2)<br>+ 6 нед. дьютов</div>
-              </div>
-              <div class="dip-stat">
-                <div class="dip-stat-v">36 / 114</div>
-                <div class="dip-stat-l">вечеров (#1)<br>и «хаха» (#1)</div>
-              </div>
-            </div>
-
-            <p class="dip-praise">
-              Ты из тех инженеров, кто успевает проверить конфиги на тесте и проде ещё до того, как прилетит багрепорт, а потом спокойно держит дозор до последнего сообщения дня. 138 задач, 6 дежурных недель, отклик за 18 секунд и море иронии — без твоего темпа регрессы были бы вдвое тяжелее.
-            </p>
-            <div class="dip-tags">
-              <span class="dip-tag">#Реакция 18с</span>
-              <span class="dip-tag">#Вечерний страж ×36</span>
-              <span class="dip-tag">#Байки & рефералка</span>
-            </div>
-          </div>
-
-          <div>
-            <div class="dip-quote">
-              <div class="dip-q-lbl">Цитата года • 05.06</div>
-              <div class="dip-q-txt">«Конфиги я еще до багрепорта нашел все и проверил (тестинг/прод)»</div>
-            </div>
-            <div class="dip-footer">
-              <span>QA WRAPPED 2026 • ЛАВКА × ЯНДЕКС.ПРО</span>
-              <span class="dip-badge-mark">#1 СКОРОСТЬ</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 13. DIPLOMA 3: DMITRY BORONA -->
-      <section class="slide d-dimab" data-ambient="rgba(0, 229, 153, 0.24)">
-        <div class="diploma-frame">
-          <div>
-            <div class="dip-header">
-              <span class="dip-seal">★ ГРАМОТА ГОДА • 2026</span>
-              <span class="dip-num">03 / 06</span>
-            </div>
-            <div class="dip-person">
-              <div class="dip-avatar">ДБ</div>
-              <div>
-                <div class="dip-fullname">Дмитрий Борона</div>
-                <div class="dip-spec">Главный дежурный года, мастер логов / Charles / ADB и автор гайдов</div>
-              </div>
-            </div>
-            <div class="dip-award-title">Страж прода и дебага</div>
-
-            <div class="dip-stats">
-              <div class="dip-stat">
-                <div class="dip-stat-v">7 нед.</div>
-                <div class="dip-stat-l">дежурств (#1)<br>+ 54 дьюта</div>
-              </div>
-              <div class="dip-stat">
-                <div class="dip-stat-v">77</div>
-                <div class="dip-stat-l">дебаг-разборов<br>(#1 Charles/ADB)</div>
-              </div>
-              <div class="dip-stat">
-                <div class="dip-stat-v">145 дн.</div>
-                <div class="dip-stat-l">в строю (#1)<br>+ 54 «спасибо»</div>
-              </div>
-            </div>
-
-            <p class="dip-praise">
-              Когда прод штормит, а баг прячется где-то между прокси, логами и ADB — именно ты раскапываешь корень проблемы и приносишь железобетонные пруфы. Семь недель на передовой дежурства, 145 дней в строю и инструкции настолько годные, что сам по ним работаешь.
-            </p>
-            <div class="dip-tags">
-              <span class="dip-tag">#Charles & ADB ×77</span>
-              <span class="dip-tag">#Карты & саппорт ×53</span>
-              <span class="dip-tag">#49 видео-пруфов</span>
-            </div>
-          </div>
-
-          <div>
-            <div class="dip-quote">
-              <div class="dip-q-lbl">Самая залайканная фраза года • 14.10</div>
-              <div class="dip-q-txt">«Смотрю, круто инструкция есть. А это оказывается моя»</div>
-            </div>
-            <div class="dip-footer">
-              <span>QA WRAPPED 2026 • ЛАВКА × ЯНДЕКС.ПРО</span>
-              <span class="dip-badge-mark">#1 ДЕЖУРСТВА</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 14. DIPLOMA 4: DMITRY PROKUDIN -->
-      <section class="slide d-dimap" data-ambient="rgba(255, 107, 74, 0.24)">
-        <div class="diploma-frame">
-          <div>
-            <div class="dip-header">
-              <span class="dip-seal">★ ГРАМОТА ГОДА • 2026</span>
-              <span class="dip-num">04 / 06</span>
-            </div>
-            <div class="dip-person">
-              <div class="dip-avatar">ДП</div>
-              <div>
-                <div class="dip-fullname">Дмитрий Прокудин</div>
-                <div class="dip-spec">Главный ловец прод-инцидентов и скорая QA-помощь всей команды</div>
-              </div>
-            </div>
-            <div class="dip-award-title">Щит прода и чата</div>
-
-            <div class="dip-stats">
-              <div class="dip-stat">
-                <div class="dip-stat-v">60</div>
-                <div class="dip-stat-l">дьютов поймано<br>(#1 багхантер)</div>
-              </div>
-              <div class="dip-stat">
-                <div class="dip-stat-v">266</div>
-                <div class="dip-stat-l">быстрых ответов<br>(#1 помощь)</div>
-              </div>
-              <div class="dip-stat">
-                <div class="dip-stat-v">37</div>
-                <div class="dip-stat-l">«спасибо» (#1)<br>+ 102 задачи</div>
-              </div>
-            </div>
-
-            <p class="dip-praise">
-              Дима не пишет длинных трактатов — он молча заводит 60 дьютов, закрывает 102 QA-задачи и тянет 5 недель дежурств, пока тестинг пытается прийти в себя. А если у кого-то отвалился Чарлик, застрял заказ или нужен живой курьер — Дима отвечает первым и выручает быстрее любой доки.
-            </p>
-            <div class="dip-tags">
-              <span class="dip-tag">#Багхантинг ×60</span>
-              <span class="dip-tag">#Скорая помощь ×266</span>
-              <span class="dip-tag">#Без воды 26 симв.</span>
-            </div>
-          </div>
-
-          <div>
-            <div class="dip-quote">
-              <div class="dip-q-lbl">Цитата года • классика QA</div>
-              <div class="dip-q-txt">«я отменил заказ и он собрался 👍»</div>
-            </div>
-            <div class="dip-footer">
-              <span>QA WRAPPED 2026 • ЛАВКА × ЯНДЕКС.ПРО</span>
-              <span class="dip-badge-mark">#1 БАГХАНТЕР</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 15. DIPLOMA 5: DENIS -->
-      <section class="slide d-denis" data-ambient="rgba(251, 146, 60, 0.24)">
-        <div class="diploma-frame">
-          <div>
-            <div class="dip-header">
-              <span class="dip-seal">★ ГРАМОТА ГОДА • 2026</span>
-              <span class="dip-num">05 / 06</span>
-            </div>
-            <div class="dip-person">
-              <div class="dip-avatar">ДС</div>
-              <div>
-                <div class="dip-fullname">Денис Соловьёв</div>
-                <div class="dip-spec">№1 по полному циклу заказа — от полки даркстора до рук курьера</div>
-              </div>
-            </div>
-            <div class="dip-award-title">Титан заказов и WMS</div>
-
-            <div class="dip-stats">
-              <div class="dip-stat">
-                <div class="dip-stat-v">132</div>
-                <div class="dip-stat-l">QA-задачи<br>(#3 в команде)</div>
-              </div>
-              <div class="dip-stat">
-                <div class="dip-stat-v">56</div>
-                <div class="dip-stat-l">дьютов (#2)<br>+ 6 нед. дьютов</div>
-              </div>
-              <div class="dip-stat">
-                <div class="dip-stat-v">316</div>
-                <div class="dip-stat-l">WMS & заказы<br>(#1 домен)</div>
-              </div>
-            </div>
-
-            <p class="dip-praise">
-              Денис держит в голове весь путь заказа — от даркстора и WMS до слота курьера (№1 сразу по двум главным доменам: 159 и 157 тредов) — и стабильно вывозит самые тяжёлые дежурства. 144 активных дня и железобетонное спокойствие: даже когда прод штормит, Денис просто находит баг, заводит тикет и идёт дальше.
-            </p>
-            <div class="dip-tags">
-              <span class="dip-tag">#WMS & склады ×159</span>
-              <span class="dip-tag">#Заказы & слоты ×157</span>
-              <span class="dip-tag">#144 дня в строю</span>
-            </div>
-          </div>
-
-          <div>
-            <div class="dip-quote">
-              <div class="dip-q-lbl">Цитата года • 24.04</div>
-              <div class="dip-q-txt">«я себе всех курьеров заказами заблочил)»</div>
-            </div>
-            <div class="dip-footer">
-              <span>QA WRAPPED 2026 • ЛАВКА × ЯНДЕКС.ПРО</span>
-              <span class="dip-badge-mark">#1 ORDER-FLOW</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 16. DIPLOMA 6: ROMAN -->
-      <section class="slide d-roma" data-ambient="rgba(196, 248, 42, 0.2)">
-        <div class="diploma-frame">
-          <div>
-            <div class="dip-header">
-              <span class="dip-seal">★ ГРАМОТА ГОДА • 2026</span>
-              <span class="dip-num">06 / 06</span>
-            </div>
-            <div class="dip-person">
-              <div class="dip-avatar">РВ</div>
-              <div>
-                <div class="dip-fullname">Роман Василык</div>
-                <div class="dip-spec">Рекордсмен по КПД: минимум шума, максимум закрытых задач и точный юмор</div>
-              </div>
-            </div>
-            <div class="dip-award-title">Тихий снайпер QA</div>
-
-            <div class="dip-stats">
-              <div class="dip-stat">
-                <div class="dip-stat-v">105</div>
-                <div class="dip-stat-l">QA-задач<br>(#4 в команде)</div>
-              </div>
-              <div class="dip-stat">
-                <div class="dip-stat-v">18 / 100</div>
-                <div class="dip-stat-l">задач на 100 смс<br>(#1 КПД!)</div>
-              </div>
-              <div class="dip-stat">
-                <div class="dip-stat-v">21</div>
-                <div class="dip-stat-l">дьют за год<br>+ 8.9 сл/смс</div>
-              </div>
-            </div>
-
-            <p class="dip-praise">
-              Пока чат шумит, Рома спокойно перемалывает сборки, регрессы и курьерский флоу с абсолютным рекордом команды — 18 закрытых задач на каждую сотню сообщений (почти втрое выше среднего). Пишет реже всех, но всегда в точку и с такой самоиронией, что его реплики хочется перечитывать.
-            </p>
-            <div class="dip-tags">
-              <span class="dip-tag">#КПД ×3 к среднему</span>
-              <span class="dip-tag">#Сигнал / шум #1</span>
-              <span class="dip-tag">#Курьерский флоу</span>
-            </div>
-          </div>
-
-          <div>
-            <div class="dip-quote">
-              <div class="dip-q-lbl">Цитата года • 20.07</div>
-              <div class="dip-q-txt">«Симулятор скачивания сборок (в моем случае еще и прода)»</div>
-            </div>
-            <div class="dip-footer">
-              <span>QA WRAPPED 2026 • ЛАВКА × ЯНДЕКС.ПРО</span>
-              <span class="dip-badge-mark">#1 КПД ГОДА</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 17. OUTRO -->
+      <!-- 18. OUTRO -->
       <section class="slide t-outro" data-ambient="rgba(0, 229, 153, 0.24)">
         <div class="cover-wrap" style="text-align:center; align-items:center;">
           <div class="kicker">● ФИНАЛ • 2026 → 2027</div>
-          <h2 class="h-hero" style="font-size:29px;">Легендарный год,<br>команда!</h2>
+          <h2 class="h-hero" style="font-size:28px;">Легендарный год,<br>команда!</h2>
           <p class="subtitle" style="max-width:340px;">
             Пусть в 2027-м тестинг не лежит, 500-ки обходят стороной, сборки качаются за 3 секунды, а агенты забирают всю рутину на себя.
           </p>
 
           <div class="pill-row" style="justify-content:center;">
-            <span class="pill accent">10 711 сообщ.</span>
-            <span class="pill">725 QA-задач</span>
-            <span class="pill">529 закрытых дьютов</span>
-            <span class="pill">0 выгорания в выхи</span>
+            <span class="pill accent">989 закрытых задач</span>
+            <span class="pill">10 711 сообщений</span>
+            <span class="pill">29 критов поймано</span>
+            <span class="pill">76 эскалаций</span>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:9px; width:100%; margin-top:6px;">
-            <button class="cta-btn interactive" id="btnCopySummary">📋 Скопировать сводку для чата</button>
-            <button class="cta-btn secondary interactive" id="btnToDiplomas">🏆 Вернуться к именным грамотам</button>
+          <div style="display:flex; flex-direction:column; gap:8px; width:100%; margin-top:6px;">
+            <button class="cta-btn interactive" id="btnCopySummary">📋 Скопировать тизер со ссылкой для чата</button>
+            <button class="cta-btn secondary interactive" id="btnToDiplomas">🏆 К именным грамотам и PNG</button>
             <button class="cta-btn secondary interactive" id="btnRestart">↺ Смотреть сторис сначала</button>
           </div>
         </div>
@@ -1792,39 +1375,422 @@
     </div>
   </div>
 
-  <!-- Desktop bottom jump dots -->
   <div class="slide-pills" id="jumpPills"></div>
-  <div class="toast" id="toast">Скопировано в буфер!</div>
+  <div class="toast" id="toast">Готово!</div>
 </div>
 
 <script>
 /* ==========================================================================
-   TRENDY PROCEDURAL WEB AUDIO ENGINE (118 BPM Deep-Chill Synth-House Groove)
-   Zero external URLs, instant start on tap, works offline & on iOS/Android
+   6 PERSONAL RPG DIPLOMA PROFILES (100% VERIFIED 2026 TRACKER + CHAT DATA)
+   ========================================================================== */
+const HEROES = {
+  maks: {
+    id: 'maks', num: '01 / 06', initials: 'МК', name: 'Максим Казанцев',
+    role: 'Штурман релизов', color: '#ffcc00', bg1: '#261c06', bg2: '#0b1218',
+    spec: 'Лидер QA-потока, архитектор регрессов, автохилла и AI-агентов',
+    badgeMark: '#1 ПО ЗАДАЧАМ',
+    stats: [
+      { v: '476', l: 'задач закрыто\n(#1 в команде)' },
+      { v: '615', l: 'тикетов создано\n+ 21 крит (#1)' },
+      { v: '74 / 71', l: 'утренних стартов\nи закрытых дьютов' }
+    ],
+    praise: 'Человек, с которого реально начинается рабочий день команды и на котором держится ритм релизов. 476 закрытых задач, 38 эскалаций смежникам, 1 612 тикетов на радаре и первенство в обкатке AI-агентов в бою — абсолютный двигатель команды.',
+    rpg: [
+      ['Релизы & QA', 99],
+      ['Эскалации', 98],
+      ['AI & Автотесты', 97]
+    ],
+    qLabel: 'Цитата года • 02.12',
+    quote: '«Я буквально не могу курсором двигать)) мешаю агенту»'
+  },
+  oleg: {
+    id: 'oleg', num: '02 / 06', initials: 'ОБ', name: 'Олег Бабич',
+    role: 'Реактивный снайпер QA', color: '#38bdf8', bg1: '#082038', bg2: '#0b1219',
+    spec: 'Сверхбыстрый отклик, проверка на опережение и мотор командного вайба',
+    badgeMark: '#1 СКОРОСТЬ',
+    stats: [
+      { v: '18 сек', l: 'медиана ответа\n(#1 скорость!)' },
+      { v: '146', l: 'задач закрыто\n(#2) + 11 смоуков' },
+      { v: '6 / 36', l: 'нед. дежурств\nи вечеров (#1)' }
+    ],
+    praise: 'Ты из тех инженеров, кто успевает проверить конфиги на тесте и проде ещё до того, как прилетит багрепорт, а потом спокойно держит дозор до последнего сообщения дня. 146 закрытых задач, 451 тикет на радаре, отклик за 18 секунд и море иронии.',
+    rpg: [
+      ['Скорость', 99],
+      ['Регресс & Смоук', 96],
+      ['Вайб & Юмор', 99]
+    ],
+    qLabel: 'Цитата года • 05.06',
+    quote: '«Конфиги я еще до багрепорта нашел все и проверил (тестинг/прод)»'
+  },
+  dimab: {
+    id: 'dimab', num: '03 / 06', initials: 'ДБ', name: 'Дмитрий Борона',
+    role: 'Страж прода и дебага', color: '#00e599', bg1: '#052b1f', bg2: '#0b1218',
+    spec: 'Главный дежурный года, мастер Charles / ADB / логов и автор гайдов',
+    badgeMark: '#1 ДЕЖУРСТВА',
+    stats: [
+      { v: '7 нед.', l: 'дежурств (#1)\n+ 40 закрыто (#2)' },
+      { v: '110', l: 'тикетов создано\n(#2) + 17 эскал.' },
+      { v: '77 / 145', l: 'дебаг-разборов\nи дней в строю' }
+    ],
+    praise: 'Когда прод штормит, а баг прячется между прокси, логами и ADB — именно ты раскапываешь корень проблемы и приносишь железобетонные пруфы. Семь недель на передовой, 17 эскалаций смежникам, пойманный блокер маршрутов и гайды, по которым работаешь сам.',
+    rpg: [
+      ['Дебаг & Логи', 99],
+      ['Дежурства', 99],
+      ['Дипломатия', 94]
+    ],
+    qLabel: 'Самая залайканная фраза года • 14.10',
+    quote: '«Смотрю, круто инструкция есть. А это оказывается моя»'
+  },
+  dimap: {
+    id: 'dimap', num: '04 / 06', initials: 'ДП', name: 'Дмитрий Прокудин',
+    role: 'Щит прода и чата', color: '#ff6b4a', bg1: '#2a1014', bg2: '#100e14',
+    spec: 'Главный багхантер по дьютам и скорая QA-помощь всей команды',
+    badgeMark: '#1 БАГХАНТЕР',
+    stats: [
+      { v: '60', l: 'дьютов поймано\n(#1 багхантер!)' },
+      { v: '266', l: 'быстрых ответов\n+ 37 «спасибо»' },
+      { v: '109', l: 'задач закрыто\n+ 10 смоуков' }
+    ],
+    praise: 'Дима не пишет длинных трактатов — он молча заводит 60 дьютов, закрывает 109 задач, тянет 10 смоуков и 5 недель дежурств. А если у кого-то отвалился Чарлик, застрял заказ или нужен живой курьер — Дима отвечает первым и выручает быстрее любой доки.',
+    rpg: [
+      ['Багхантинг', 99],
+      ['Скорая помощь', 99],
+      ['Лаконичность', 98]
+    ],
+    qLabel: 'Цитата года • классика QA',
+    quote: '«я отменил заказ и он собрался 👍»'
+  },
+  denis: {
+    id: 'denis', num: '05 / 06', initials: 'ДС', name: 'Денис Соловьёв',
+    role: 'Титан заказов и WMS', color: '#fb923c', bg1: '#261308', bg2: '#0f1016',
+    spec: '№1 по полному циклу заказа — от полки даркстора до рук курьера',
+    badgeMark: '#1 ORDER-FLOW',
+    stats: [
+      { v: '116', l: 'задач закрыто\n(#3) + 461 радар' },
+      { v: '56 / 6', l: 'дьютов (#2)\nи нед. дежурств' },
+      { v: '316', l: 'WMS & заказы\n(#1 домен!)' }
+    ],
+    praise: 'Денис держит в голове весь путь заказа — от даркстора и WMS до слота курьера (№1 сразу по двум главным доменам: 159 и 157 тредов) и держит 461 тикет на радаре (#2 в команде). 144 дня в строю и железобетонное спокойствие даже в шторм.',
+    rpg: [
+      ['Order-Flow', 99],
+      ['WMS & Склады', 99],
+      ['Спокойствие', 97]
+    ],
+    qLabel: 'Цитата года • 24.04',
+    quote: '«я себе всех курьеров заказами заблочил)»'
+  },
+  roma: {
+    id: 'roma', num: '06 / 06', initials: 'РВ', name: 'Роман Василык',
+    role: 'Тихий снайпер QA', color: '#c4f82a', bg1: '#121f09', bg2: '#0c1317',
+    spec: 'Абсолютный рекордсмен по КПД: минимум шума, максимум результата',
+    badgeMark: '#1 КПД ГОДА',
+    stats: [
+      { v: '105', l: 'QA-задач\n+ 2 крита/блокера' },
+      { v: '18 / 100', l: 'задач на 100 смс\n(#1 КПД ×3!)' },
+      { v: '21', l: 'дьют поймано\n+ 173 на радаре' }
+    ],
+    praise: 'Пока чат шумит, Рома спокойно перемалывает сборки, регрессы и курьерский флоу с абсолютным рекордом команды — 18 задач на каждую сотню сообщений (почти втрое выше среднего) и пойманным блокером логина. Редкие реплики — зато всегда в самую точку.',
+    rpg: [
+      ['КПД / Фокус', 99],
+      ['Сигнал / Шум', 99],
+      ['Самоирония', 96]
+    ],
+    qLabel: 'Цитата года • 20.07',
+    quote: '«Симулятор скачивания сборок (в моем случае еще и прода)»'
+  }
+};
+
+/* Render all 6 diploma slides from HEROES data */
+document.querySelectorAll('section[data-hero]').forEach(sec => {
+  const h = HEROES[sec.getAttribute('data-hero')];
+  sec.innerHTML = `
+    <div class="diploma-frame">
+      <div>
+        <div class="dip-header">
+          <span class="dip-seal">★ ГРАМОТА ГОДА • 2026</span>
+          <span class="dip-num">${h.num}</span>
+        </div>
+        <div class="dip-person">
+          <div class="dip-avatar">${h.initials}</div>
+          <div>
+            <div class="dip-fullname">${h.name}</div>
+            <div class="dip-spec">${h.spec}</div>
+          </div>
+        </div>
+        <div class="dip-award-title">${h.role}</div>
+
+        <div class="dip-stats">
+          ${h.stats.map(s => `<div class="dip-stat"><div class="dip-stat-v">${s.v}</div><div class="dip-stat-l">${s.l.replace('\n','<br>')}</div></div>`).join('')}
+        </div>
+
+        <p class="dip-praise">${h.praise}</p>
+
+        <div class="rpg-bars">
+          ${h.rpg.map(([lbl, val]) => `
+            <div class="rpg-row">
+              <span class="rpg-lbl">${lbl}</span>
+              <div class="rpg-track"><div class="rpg-fill" style="width:${val}%"></div></div>
+              <span class="rpg-num">${val}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <div>
+        <div class="dip-quote">
+          <div class="dip-q-lbl">${h.qLabel}</div>
+          <div class="dip-q-txt">${h.quote}</div>
+        </div>
+        <div class="dip-actions interactive">
+          <button class="dip-act-btn" data-export-png="${h.id}">⬇️ Скачать PNG 9:16</button>
+          <button class="dip-act-btn ghost" data-copy-link="${h.id}">🔗 Ссылка на мою</button>
+        </div>
+        <div class="dip-footer">
+          <span>QA WRAPPED 2026 • ЛАВКА × ЯНДЕКС.ПРО</span>
+          <span class="dip-badge-mark">${h.badgeMark}</span>
+        </div>
+      </div>
+    </div>
+  `;
+});
+
+/* ==========================================================================
+   1080x1920 INSTAGRAM STORY PNG POSTER GENERATOR (Pure Canvas, Zero Deps!)
+   ========================================================================== */
+function exportDiplomaPNG(heroId) {
+  const h = HEROES[heroId];
+  if (!h) return;
+  const W = 1080, H = 1920;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+
+  // Rich gradient backdrop
+  const bg = g.createLinearGradient(0, 0, W * 0.4, H);
+  bg.addColorStop(0, h.bg1);
+  bg.addColorStop(0.55, '#0c1017');
+  bg.addColorStop(1, h.bg2);
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+
+  // Subtle ambient glow top-right
+  const glow = g.createRadialGradient(W * 0.85, H * 0.16, 40, W * 0.85, H * 0.16, 520);
+  glow.addColorStop(0, h.color + '44');
+  glow.addColorStop(1, 'transparent');
+  g.fillStyle = glow;
+  g.fillRect(0, 0, W, H);
+
+  // Dot grid
+  g.fillStyle = 'rgba(255,255,255,0.045)';
+  for (let x = 28; x < W; x += 42) {
+    for (let y = 28; y < H; y += 42) {
+      g.beginPath(); g.arc(x, y, 2, 0, Math.PI * 2); g.fill();
+    }
+  }
+
+  function roundRect(x, y, w, hgt, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + hgt, r);
+    g.arcTo(x + w, y + hgt, x, y + hgt, r);
+    g.arcTo(x, y + hgt, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  // Outer collector frame
+  roundRect(56, 84, W - 112, H - 168, 52);
+  g.fillStyle = 'rgba(255,255,255,0.045)';
+  g.fill();
+  g.lineWidth = 4;
+  g.strokeStyle = h.color + '88';
+  g.stroke();
+
+  // Top seal pill
+  roundRect(108, 148, 430, 56, 28);
+  g.fillStyle = h.color + '28';
+  g.fill();
+  g.lineWidth = 2;
+  g.strokeStyle = h.color + '99';
+  g.stroke();
+  g.fillStyle = h.color;
+  g.font = '700 24px "JetBrains Mono", monospace';
+  g.fillText('★ ГРАМОТА ГОДА • 2026', 138, 184);
+
+  g.fillStyle = 'rgba(255,255,255,0.5)';
+  g.textAlign = 'right';
+  g.fillText(h.num, W - 108, 184);
+  g.textAlign = 'left';
+
+  // Avatar badge + Name
+  roundRect(108, 250, 128, 128, 36);
+  g.fillStyle = h.color;
+  g.fill();
+  g.fillStyle = '#06090d';
+  g.font = '900 44px "Unbounded", sans-serif';
+  g.textAlign = 'center';
+  g.fillText(h.initials, 172, 330);
+  g.textAlign = 'left';
+
+  g.fillStyle = '#ffffff';
+  g.font = '800 44px "Unbounded", sans-serif';
+  g.fillText(h.name, 266, 306);
+
+  // Spec wrapped
+  g.fillStyle = 'rgba(255,255,255,0.72)';
+  g.font = '500 28px "Golos Text", sans-serif';
+  wrapText(g, h.spec, 266, 352, W - 380, 36);
+
+  // Award big title
+  g.fillStyle = h.color;
+  g.font = '900 58px "Unbounded", sans-serif';
+  wrapText(g, h.role, 108, 488, W - 216, 68);
+
+  // 3 Stat Tiles
+  const tileW = (W - 216 - 36) / 3;
+  h.stats.forEach((s, i) => {
+    const tx = 108 + i * (tileW + 18);
+    const ty = 588;
+    roundRect(tx, ty, tileW, 186, 30);
+    g.fillStyle = 'rgba(0,0,0,0.38)';
+    g.fill();
+    g.lineWidth = 2;
+    g.strokeStyle = 'rgba(255,255,255,0.12)';
+    g.stroke();
+
+    g.fillStyle = '#ffffff';
+    g.textAlign = 'center';
+    g.font = '900 42px "Unbounded", sans-serif';
+    g.fillText(s.v, tx + tileW / 2, ty + 78);
+
+    g.fillStyle = 'rgba(255,255,255,0.7)';
+    g.font = '500 23px "Golos Text", sans-serif';
+    const lines = s.l.split('\n');
+    lines.forEach((ln, li) => g.fillText(ln, tx + tileW / 2, ty + 124 + li * 30));
+    g.textAlign = 'left';
+  });
+
+  // Praise paragraph
+  g.fillStyle = 'rgba(245,247,250,0.92)';
+  g.font = '500 32px "Golos Text", sans-serif';
+  const nextY = wrapText(g, h.praise, 108, 855, W - 216, 48);
+
+  // RPG Bars Card
+  const rpgY = Math.max(1150, nextY + 34);
+  roundRect(108, rpgY, W - 216, 224, 30);
+  g.fillStyle = 'rgba(0,0,0,0.32)';
+  g.fill();
+  g.lineWidth = 2;
+  g.strokeStyle = 'rgba(255,255,255,0.1)';
+  g.stroke();
+
+  h.rpg.forEach(([lbl, val], i) => {
+    const ry = rpgY + 60 + i * 62;
+    g.fillStyle = 'rgba(255,255,255,0.8)';
+    g.font = '600 24px "JetBrains Mono", monospace';
+    g.fillText(lbl, 144, ry);
+
+    const bx = 395, bw = 445;
+    roundRect(bx, ry - 16, bw, 16, 8);
+    g.fillStyle = 'rgba(255,255,255,0.12)';
+    g.fill();
+    roundRect(bx, ry - 16, bw * (val / 100), 16, 8);
+    g.fillStyle = h.color;
+    g.fill();
+
+    g.fillStyle = h.color;
+    g.textAlign = 'right';
+    g.font = '700 26px "JetBrains Mono", monospace';
+    g.fillText(String(val), W - 144, ry);
+    g.textAlign = 'left';
+  });
+
+  // Quote box
+  const qY = 1435;
+  roundRect(108, qY, W - 216, 210, 28);
+  g.fillStyle = 'rgba(0,0,0,0.44)';
+  g.fill();
+  g.fillStyle = h.color;
+  g.fillRect(108, qY + 14, 10, 182);
+
+  g.fillStyle = 'rgba(255,255,255,0.52)';
+  g.font = '700 22px "JetBrains Mono", monospace';
+  g.fillText(h.qLabel.toUpperCase(), 148, qY + 56);
+
+  g.fillStyle = '#ffffff';
+  g.font = '700 32px "Golos Text", sans-serif';
+  wrapText(g, h.quote, 148, qY + 110, W - 290, 44);
+
+  // Footer
+  g.strokeStyle = 'rgba(255,255,255,0.14)';
+  g.lineWidth = 2;
+  g.beginPath(); g.moveTo(108, 1715); g.lineTo(W - 108, 1715); g.stroke();
+
+  g.fillStyle = 'rgba(255,255,255,0.58)';
+  g.font = '600 23px "JetBrains Mono", monospace';
+  g.fillText('QA WRAPPED 2026 • ЛАВКА × ЯНДЕКС.ПРО', 108, 1770);
+
+  g.fillStyle = h.color;
+  g.textAlign = 'right';
+  g.font = '700 24px "JetBrains Mono", monospace';
+  g.fillText(h.badgeMark, W - 108, 1770);
+
+  // Trigger download
+  const a = document.createElement('a');
+  a.download = `qa_wrapped_2026_${h.id}.png`;
+  a.href = c.toDataURL('image/png');
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function wrapText(ctx, text, x, y, maxW, lineH) {
+  const words = text.split(' ');
+  let line = '';
+  let cy = y;
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? line + ' ' + words[i] : words[i];
+    if (ctx.measureText(test).width > maxW && line) {
+      ctx.fillText(line, x, cy);
+      line = words[i];
+      cy += lineH;
+    } else {
+      line = test;
+    }
+  }
+  if (line) { ctx.fillText(line, x, cy); cy += lineH; }
+  return cy;
+}
+
+/* ==========================================================================
+   3-TRACK PROCEDURAL AUDIO ENGINE (Wrapped House / Neon Phonk / Lo-Fi Night)
    ========================================================================== */
 const SoundEngine = (() => {
-  let ctx = null;
-  let master = null;
-  let sidechain = null;
-  let playing = false;
-  let step = 0;
-  let timer = null;
-  let noiseBuf = null;
+  const TRACKS = [
+    {
+      name: 'House', bpm: 120,
+      chords: [[174.61,220,261.63,329.63],[164.81,196,246.94,293.66],[146.83,220,261.63,329.63],[130.81,196,246.94,293.66]],
+      bass: [87.31, 82.41, 73.42, 65.41],
+      arp: [[523.25,659.25,587.33,440],[493.88,587.33,523.25,392],[523.25,659.25,587.33,440],[493.88,587.33,659.25,783.99]],
+      mode: 'house'
+    },
+    {
+      name: 'Phonk', bpm: 128,
+      chords: [[146.83,174.61,220],[146.83,174.61,220],[130.81,164.81,196],[116.54,146.83,174.61]],
+      bass: [73.42, 73.42, 65.41, 58.27],
+      arp: [[587.33,698.46,880,698.46],[587.33,698.46,659.25,523.25],[523.25,659.25,783.99,659.25],[466.16,587.33,698.46,587.33]],
+      mode: 'phonk'
+    },
+    {
+      name: 'Lo-Fi', bpm: 88,
+      chords: [[196,246.94,293.66,369.99],[164.81,196,246.94,293.66],[130.81,164.81,196,246.94],[146.83,185,220,261.63]],
+      bass: [98, 82.41, 65.41, 73.42],
+      arp: [[392,493.88,587.33,493.88],[329.63,392,493.88,392],[329.63,392,493.88,523.25],[369.99,440,523.25,440]],
+      mode: 'lofi'
+    }
+  ];
 
-  // Uplifting nostalgic Wrapped progression: Fmaj7 -> Em7 -> Dm9 -> Cmaj9
-  const CHORDS = [
-    [174.61, 220.00, 261.63, 329.63], // Fmaj7
-    [164.81, 196.00, 246.94, 293.66], // Em7
-    [146.83, 220.00, 261.63, 329.63], // Dm9
-    [130.81, 196.00, 246.94, 293.66]  // Cmaj9
-  ];
-  const BASS = [87.31, 82.41, 73.42, 65.41]; // F2, E2, D2, C2
-  const ARP = [
-    [523.25, 659.25, 587.33, 440.00],
-    [493.88, 587.33, 523.25, 392.00],
-    [523.25, 659.25, 587.33, 440.00],
-    [493.88, 587.33, 659.25, 783.99]
-  ];
+  let ctx = null, master = null, sidechain = null, noiseBuf = null;
+  let playing = false, step = 0, timer = null, trackIdx = 0;
 
   function init() {
     if (ctx) return;
@@ -1833,157 +1799,129 @@ const SoundEngine = (() => {
     master = ctx.createGain();
     master.gain.value = 0.0001;
     master.connect(ctx.destination);
-
     sidechain = ctx.createGain();
     sidechain.gain.value = 1.0;
     sidechain.connect(master);
 
-    // Pre-generate crisp noise buffer for hats/clap
     const sr = ctx.sampleRate;
     noiseBuf = ctx.createBuffer(1, sr * 0.25, sr);
     const data = noiseBuf.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
   }
 
-  function playKick(t) {
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(132, t);
-    osc.frequency.exponentialRampToValueAtTime(42, t + 0.11);
-    g.gain.setValueAtTime(0.55, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
-    osc.connect(g);
-    g.connect(master);
-    osc.start(t);
-    osc.stop(t + 0.26);
-
-    // Gentle house sidechain pump on pads/bass
+  function kick(t, punch) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(punch ? 155 : 126, t);
+    o.frequency.exponentialRampToValueAtTime(40, t + 0.12);
+    g.gain.setValueAtTime(punch ? 0.68 : 0.52, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.27);
     sidechain.gain.cancelScheduledValues(t);
-    sidechain.gain.setValueAtTime(0.32, t);
+    sidechain.gain.setValueAtTime(0.3, t);
     sidechain.gain.exponentialRampToValueAtTime(1.0, t + 0.22);
   }
 
-  function playHat(t, open) {
-    const src = ctx.createBufferSource();
-    src.buffer = noiseBuf;
-    const hp = ctx.createBiquadFilter();
-    hp.type = 'highpass';
-    hp.frequency.value = open ? 6500 : 8800;
+  function hat(t, open, vol) {
+    const s = ctx.createBufferSource(); s.buffer = noiseBuf;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = open ? 6400 : 9000;
     const g = ctx.createGain();
-    g.gain.setValueAtTime(open ? 0.09 : 0.055, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + (open ? 0.12 : 0.038));
-    src.connect(hp);
-    hp.connect(g);
-    g.connect(master);
-    src.start(t);
-    src.stop(t + (open ? 0.14 : 0.05));
+    g.gain.setValueAtTime(vol || (open ? 0.085 : 0.05), t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + (open ? 0.12 : 0.036));
+    s.connect(hp); hp.connect(g); g.connect(master); s.start(t); s.stop(t + 0.14);
   }
 
-  function playClap(t) {
-    const src = ctx.createBufferSource();
-    src.buffer = noiseBuf;
-    const bp = ctx.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.value = 1450;
-    bp.Q.value = 1.1;
+  function clap(t) {
+    const s = ctx.createBufferSource(); s.buffer = noiseBuf;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1500; bp.Q.value = 1.1;
     const g = ctx.createGain();
-    g.gain.setValueAtTime(0.11, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
-    src.connect(bp);
-    bp.connect(g);
-    g.connect(master);
-    src.start(t);
-    src.stop(t + 0.13);
+    g.gain.setValueAtTime(0.13, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    s.connect(bp); bp.connect(g); g.connect(master); s.start(t); s.stop(t + 0.14);
   }
 
-  function playPad(freqs, t, dur) {
-    const lp = ctx.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(920, t);
-    lp.frequency.linearRampToValueAtTime(1450, t + dur * 0.5);
-    lp.frequency.linearRampToValueAtTime(820, t + dur);
-
+  function pad(freqs, t, dur, warm) {
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(warm ? 760 : 960, t);
+    lp.frequency.linearRampToValueAtTime(warm ? 1120 : 1520, t + dur * 0.5);
+    lp.frequency.linearRampToValueAtTime(warm ? 700 : 850, t + dur);
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.001, t);
-    g.gain.linearRampToValueAtTime(0.11, t + 0.12);
-    g.gain.setValueAtTime(0.10, t + dur - 0.18);
+    g.gain.linearRampToValueAtTime(0.105, t + 0.12);
+    g.gain.setValueAtTime(0.095, t + dur - 0.16);
     g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-
-    lp.connect(g);
-    g.connect(sidechain);
-
+    lp.connect(g); g.connect(sidechain);
     freqs.forEach((f, idx) => {
-      const osc = ctx.createOscillator();
-      osc.type = idx % 2 === 0 ? 'triangle' : 'sawtooth';
-      osc.frequency.value = f;
-      osc.detune.value = (idx - 1.5) * 4.5;
-      osc.connect(lp);
-      osc.start(t);
-      osc.stop(t + dur + 0.04);
+      const o = ctx.createOscillator();
+      o.type = warm ? 'triangle' : (idx % 2 === 0 ? 'triangle' : 'sawtooth');
+      o.frequency.value = f;
+      o.detune.value = (idx - 1.5) * 4.5;
+      o.connect(lp); o.start(t); o.stop(t + dur + 0.04);
     });
   }
 
-  function playBass(freq, t, dur) {
-    const osc = ctx.createOscillator();
-    osc.type = 'triangle';
-    osc.frequency.value = freq;
-    const lp = ctx.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.value = 340;
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.28, t);
+  function bass(freq, t, dur, sub808) {
+    const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = sub808 ? 'sawtooth' : 'triangle';
+    o.frequency.value = freq;
+    lp.type = 'lowpass'; lp.frequency.value = sub808 ? 260 : 350;
+    g.gain.setValueAtTime(sub808 ? 0.34 : 0.28, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    osc.connect(lp);
-    lp.connect(g);
-    g.connect(sidechain);
-    osc.start(t);
-    osc.stop(t + dur + 0.02);
+    o.connect(lp); lp.connect(g); g.connect(sidechain); o.start(t); o.stop(t + dur + 0.02);
   }
 
-  function playPluck(freq, t) {
-    const osc = ctx.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.value = freq;
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.075, t);
-    g.gain.exponentialRampToValueAtTime(0.0008, t + 0.24);
-    osc.connect(g);
-    g.connect(sidechain);
-    osc.start(t);
-    osc.stop(t + 0.26);
+  function cowbellOrPluck(freq, t, isCowbell) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = isCowbell ? 'square' : 'sine';
+    o.frequency.value = freq;
+    if (isCowbell) {
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq * 1.4; bp.Q.value = 3;
+      g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.15);
+      o.connect(bp); bp.connect(g); g.connect(sidechain);
+    } else {
+      g.gain.setValueAtTime(0.075, t); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.24);
+      o.connect(g); g.connect(sidechain);
+    }
+    o.start(t); o.stop(t + 0.26);
   }
 
   function tickStep() {
     if (!playing || !ctx) return;
+    const tr = TRACKS[trackIdx];
     const t = ctx.currentTime + 0.03;
     const bar = Math.floor(step / 16) % 4;
     const s = step % 16;
-    const stepDur = 60 / 118 / 4; // 118 BPM 16th note (~0.127s)
+    const stepDur = 60 / tr.bpm / 4;
 
-    // 4-on-the-floor warm deep house kick
-    if (s % 4 === 0) playKick(t);
-    // Soft clap on beats 2 & 4
-    if (s === 4 || s === 12) playClap(t);
-    // Crisp offbeat open hats + subtle 16th groove
-    if (s % 4 === 2) playHat(t, true);
-    else if (s % 2 === 1) playHat(t, false);
-
-    // Warm Rhodes/Synth chord at start of every bar
-    if (s === 0) playPad(CHORDS[bar], t, stepDur * 16);
-
-    // Bouncy syncopated sub-bass
-    if (s === 0 || s === 6 || s === 10 || s === 14) {
-      playBass(BASS[bar], t, stepDur * 3.2);
+    if (tr.mode === 'house') {
+      if (s % 4 === 0) kick(t, false);
+      if (s === 4 || s === 12) clap(t);
+      if (s % 4 === 2) hat(t, true); else if (s % 2 === 1) hat(t, false);
+      if (s === 0) pad(tr.chords[bar], t, stepDur * 16, false);
+      if (s === 0 || s === 6 || s === 10 || s === 14) bass(tr.bass[bar], t, stepDur * 3.2, false);
+      if (s === 2 || s === 5 || s === 8 || s === 11 || s === 14) cowbellOrPluck(tr.arp[bar][Math.floor(s/4)%4], t, false);
+    } else if (tr.mode === 'phonk') {
+      if (s === 0 || s === 3 || s === 8 || s === 10) kick(t, true);
+      if (s === 4 || s === 12) clap(t);
+      if (s % 2 === 0 || s === 15) hat(t, s === 14, 0.06);
+      if (s === 0) pad(tr.chords[bar], t, stepDur * 16, true);
+      if (s === 0 || s === 8 || s === 10) bass(tr.bass[bar], t, stepDur * 4.5, true);
+      if (s === 0 || s === 2 || s === 6 || s === 8 || s === 11 || s === 14) cowbellOrPluck(tr.arp[bar][Math.floor(s/4)%4], t, true);
+    } else {
+      if (s === 0 || s === 10) kick(t, false);
+      if (s === 4 || s === 12) clap(t);
+      if (s % 2 === 0) hat(t, false, 0.035);
+      if (s === 0) pad(tr.chords[bar], t, stepDur * 16, true);
+      if (s === 0 || s === 10) bass(tr.bass[bar], t, stepDur * 5, false);
+      if (s === 3 || s === 7 || s === 11 || s === 15) cowbellOrPluck(tr.arp[bar][Math.floor(s/4)%4], t, false);
     }
-
-    // Sparkling melodic synth pluck
-    if (s === 2 || s === 5 || s === 8 || s === 11 || s === 14) {
-      const note = ARP[bar][Math.floor(s / 4) % 4];
-      playPluck(note, t);
-    }
-
     step = (step + 1) % 64;
+  }
+
+  function startTimer() {
+    if (timer) clearInterval(timer);
+    const tr = TRACKS[trackIdx];
+    timer = setInterval(tickStep, (60 / tr.bpm / 4) * 1000);
   }
 
   function start() {
@@ -1992,9 +1930,9 @@ const SoundEngine = (() => {
     if (playing) return;
     playing = true;
     master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setTargetAtTime(0.62, ctx.currentTime, 0.18);
+    master.gain.setTargetAtTime(0.65, ctx.currentTime, 0.16);
     tickStep();
-    timer = setInterval(tickStep, (60 / 118 / 4) * 1000);
+    startTimer();
   }
 
   function stop() {
@@ -2006,33 +1944,38 @@ const SoundEngine = (() => {
     }
   }
 
+  function nextTrack() {
+    trackIdx = (trackIdx + 1) % TRACKS.length;
+    step = 0;
+    if (!playing) start();
+    else startTimer();
+    return TRACKS[trackIdx].name;
+  }
+
   function tapFx(isNext) {
     if (!playing || !ctx) return;
     const t = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(isNext ? 540 : 420, t);
-    osc.frequency.exponentialRampToValueAtTime(isNext ? 760 : 320, t + 0.045);
-    g.gain.setValueAtTime(0.045, t);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(isNext ? 540 : 420, t);
+    o.frequency.exponentialRampToValueAtTime(isNext ? 760 : 320, t + 0.045);
+    g.gain.setValueAtTime(0.042, t);
     g.gain.exponentialRampToValueAtTime(0.0005, t + 0.055);
-    osc.connect(g);
-    g.connect(ctx.destination);
-    osc.start(t);
-    osc.stop(t + 0.06);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.06);
   }
 
   return {
-    start,
-    stop,
+    start, stop,
     toggle() { playing ? stop() : start(); return playing; },
     isPlaying() { return playing; },
+    nextTrack,
+    trackName() { return TRACKS[trackIdx].name; },
     tapFx
   };
 })();
 
 /* ==========================================================================
-   INSTAGRAM-STYLE STORIES CONTROLLER (Manual Tap + Visual Feedback + Clean Mode)
+   STORIES CONTROLLER (Manual Instagram Tap + Personal ?me= + PNG Export)
    ========================================================================== */
 (function() {
   const slides = Array.from(document.querySelectorAll('.slide'));
@@ -2043,6 +1986,7 @@ const SoundEngine = (() => {
   const btnPrev = document.getElementById('btnPrev');
   const btnNext = document.getElementById('btnNext');
   const btnMusic = document.getElementById('btnMusic');
+  const btnTrack = document.getElementById('btnTrack');
   const musicLabel = document.getElementById('musicLabel');
   const btnClean = document.getElementById('btnClean');
   const cleanBanner = document.getElementById('cleanBanner');
@@ -2053,13 +1997,21 @@ const SoundEngine = (() => {
   const toast = document.getElementById('toast');
 
   const TOTAL = slides.length;
+  const HERO_INDEX = { maks: 11, oleg: 12, dimab: 13, dimap: 14, denis: 15, roma: 16 };
   let current = 0;
   let hasInteracted = false;
   let cleanMode = false;
   let fbTimer = null;
+  let toastTimer = null;
 
-  const segs = [];
-  const dots = [];
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  const segs = [], dots = [];
   slides.forEach((_, idx) => {
     const seg = document.createElement('div');
     seg.className = 'p-seg';
@@ -2075,49 +2027,37 @@ const SoundEngine = (() => {
     dots.push(dot);
   });
 
-  // Render charts on Slide 7
-  const hourData = [
-    [8, 60], [9, 386], [10, 1426], [11, 1511], [12, 1464],
-    [13, 1081], [14, 1095], [15, 1488], [16, 867], [17, 729], [18, 353], [19, 124]
-  ];
+  // Render charts on Slide 8
+  const hourData = [[8,60],[9,386],[10,1426],[11,1511],[12,1464],[13,1081],[14,1095],[15,1488],[16,867],[17,729],[18,353],[19,124]];
   const hourChart = document.getElementById('hourChart');
   const maxH = Math.max(...hourData.map(x => x[1]));
   hourData.forEach(([h, v]) => {
-    const col = document.createElement('div');
-    col.className = 'bc-col';
-    const pct = Math.max(6, Math.round((v / maxH) * 100));
-    col.innerHTML = `<div class="bc-bar ${v >= 1480 ? 'peak' : ''}" style="height:${pct}%"></div><div class="bc-lbl">${h}</div>`;
+    const col = document.createElement('div'); col.className = 'bc-col';
+    col.innerHTML = `<div class="bc-bar ${v >= 1480 ? 'peak' : ''}" style="height:${Math.max(6, Math.round(v/maxH*100))}%"></div><div class="bc-lbl">${h}</div>`;
     hourChart.appendChild(col);
   });
 
-  const monthData = [
-    ['Апр', 546], ['Май', 1373], ['Июн', 1059], ['Июл', 1082],
-    ['Авг', 764], ['Сен', 975], ['Окт', 2208], ['Ноя', 2183], ['Дек*', 520]
-  ];
+  const monthData = [['Апр',546],['Май',1373],['Июн',1059],['Июл',1082],['Авг',764],['Сен',975],['Окт',2208],['Ноя',2183],['Дек*',520]];
   const monthChart = document.getElementById('monthChart');
   const maxM = Math.max(...monthData.map(x => x[1]));
   monthData.forEach(([m, v]) => {
-    const col = document.createElement('div');
-    col.className = 'bc-col';
-    const pct = Math.max(8, Math.round((v / maxM) * 100));
-    col.innerHTML = `<div class="bc-bar ${v >= 2100 ? 'peak' : ''}" style="height:${pct}%"></div><div class="bc-lbl">${m}</div>`;
+    const col = document.createElement('div'); col.className = 'bc-col';
+    col.innerHTML = `<div class="bc-bar ${v >= 2100 ? 'peak' : ''}" style="height:${Math.max(8, Math.round(v/maxM*100))}%"></div><div class="bc-lbl">${m}</div>`;
     monthChart.appendChild(col);
   });
 
   function updateMusicBtn() {
     const on = SoundEngine.isPlaying();
     btnMusic.classList.toggle('music-on', on);
-    musicLabel.textContent = on ? 'Вкл' : 'Звук';
+    musicLabel.textContent = on ? SoundEngine.trackName() : 'Звук';
   }
 
   function showTapFeedback(dir, clientX, clientY) {
     const el = dir === 'right' ? fbRight : fbLeft;
-    fbLeft.classList.remove('pop');
-    fbRight.classList.remove('pop');
+    fbLeft.classList.remove('pop'); fbRight.classList.remove('pop');
     el.classList.add('pop');
     clearTimeout(fbTimer);
-    fbTimer = setTimeout(() => el.classList.remove('pop'), 250);
-
+    fbTimer = setTimeout(() => el.classList.remove('pop'), 240);
     if (typeof clientX === 'number' && typeof clientY === 'number') {
       const rect = shell.getBoundingClientRect();
       const rip = document.createElement('div');
@@ -2125,7 +2065,7 @@ const SoundEngine = (() => {
       rip.style.left = (clientX - rect.left) + 'px';
       rip.style.top = (clientY - rect.top) + 'px';
       shell.appendChild(rip);
-      setTimeout(() => rip.remove(), 360);
+      setTimeout(() => rip.remove(), 340);
     }
   }
 
@@ -2135,8 +2075,7 @@ const SoundEngine = (() => {
       const start = performance.now();
       function step(now) {
         const p = Math.min(1, (now - start) / 600);
-        const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        el.textContent = val.toLocaleString('ru-RU');
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('ru-RU');
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
@@ -2156,10 +2095,7 @@ const SoundEngine = (() => {
     if (idx < 0) idx = 0;
     if (idx >= TOTAL) idx = TOTAL - 1;
     current = idx;
-    if (current > 0 && !hasInteracted) {
-      hasInteracted = true;
-      tapHint.style.opacity = '0';
-    }
+    if (current > 0 && !hasInteracted) { hasInteracted = true; tapHint.style.opacity = '0'; }
 
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     segs.forEach((seg, i) => {
@@ -2168,45 +2104,35 @@ const SoundEngine = (() => {
     });
     dots.forEach((d, i) => d.classList.toggle('active', i === current));
 
-    const amb = slides[current].getAttribute('data-ambient') || 'rgba(0, 229, 153, 0.2)';
-    stage.style.setProperty('--ambient', amb);
+    stage.style.setProperty('--ambient', slides[current].getAttribute('data-ambient') || 'rgba(0, 229, 153, 0.2)');
     slideCounter.textContent = `${current + 1}/${TOTAL}`;
     btnPrev.disabled = current === 0;
     btnNext.disabled = current === TOTAL - 1;
-
     animateCounters(slides[current]);
   }
 
   function next(e) {
     if (cleanMode) { setCleanMode(false); return; }
     if (current < TOTAL - 1) {
-      if (e && e.clientX) showTapFeedback('right', e.clientX, e.clientY);
-      else showTapFeedback('right');
+      showTapFeedback('right', e?.clientX, e?.clientY);
       SoundEngine.tapFx(true);
       goTo(current + 1);
     }
   }
-
   function prev(e) {
     if (cleanMode) { setCleanMode(false); return; }
     if (current > 0) {
-      if (e && e.clientX) showTapFeedback('left', e.clientX, e.clientY);
-      else showTapFeedback('left');
+      showTapFeedback('left', e?.clientX, e?.clientY);
       SoundEngine.tapFx(false);
       goTo(current - 1);
     }
   }
 
-  // Controls
   btnPrev.addEventListener('click', () => prev());
   btnNext.addEventListener('click', () => next());
-
   document.getElementById('tapLeft').addEventListener('click', (e) => prev(e));
   document.getElementById('tapRight').addEventListener('click', (e) => {
-    if (!hasInteracted && !SoundEngine.isPlaying()) {
-      SoundEngine.start();
-      updateMusicBtn();
-    }
+    if (!hasInteracted && !SoundEngine.isPlaying()) { SoundEngine.start(); updateMusicBtn(); }
     next(e);
   });
 
@@ -2217,48 +2143,63 @@ const SoundEngine = (() => {
     next();
   });
 
-  btnMusic.addEventListener('click', (e) => {
+  btnMusic.addEventListener('click', (e) => { e.stopPropagation(); SoundEngine.toggle(); updateMusicBtn(); });
+  btnTrack.addEventListener('click', (e) => {
     e.stopPropagation();
-    SoundEngine.toggle();
+    const name = SoundEngine.nextTrack();
     updateMusicBtn();
+    showToast(`♫ Трек: ${name}`);
   });
+  btnClean.addEventListener('click', (e) => { e.stopPropagation(); setCleanMode(!cleanMode); });
 
-  btnClean.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setCleanMode(!cleanMode);
-  });
+  document.getElementById('btnRestart').addEventListener('click', (e) => { e.stopPropagation(); goTo(0); });
+  document.getElementById('btnToDiplomas').addEventListener('click', (e) => { e.stopPropagation(); goTo(10); });
 
-  document.getElementById('btnRestart').addEventListener('click', (e) => {
-    e.stopPropagation();
-    goTo(0);
-  });
-  document.getElementById('btnToDiplomas').addEventListener('click', (e) => {
-    e.stopPropagation();
-    goTo(9);
-  });
-
-  // Hero jump cards on Slide 10
-  document.querySelectorAll('.hero-tile[data-jump]').forEach(btn => {
+  // Quick personal jump buttons (Cover + Hub)
+  document.querySelectorAll('[data-me-jump]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const idx = parseInt(btn.getAttribute('data-jump'), 10);
+      if (!SoundEngine.isPlaying()) { SoundEngine.start(); updateMusicBtn(); }
+      const id = btn.getAttribute('data-me-jump');
       SoundEngine.tapFx(true);
-      goTo(idx);
+      goTo(HERO_INDEX[id] ?? 10);
     });
   });
 
-  // Duty tabs on Slide 5
-  document.querySelectorAll('#dutyTabs .tab-btn').forEach(btn => {
+  // Tab groups (Slide 3 & Slide 4)
+  document.querySelectorAll('.tabs[data-tab-group]').forEach(group => {
+    const slideEl = group.closest('.slide');
+    group.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const target = btn.getAttribute('data-target');
+        group.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        slideEl.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === target));
+      });
+    });
+  });
+
+  // PNG Export & Direct Share Link on Diplomas
+  document.querySelectorAll('[data-export-png]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const t = btn.getAttribute('data-tab');
-      document.querySelectorAll('#dutyTabs .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-      document.getElementById('panel-bughunt').classList.toggle('active', t === 'bughunt');
-      document.getElementById('panel-weeks').classList.toggle('active', t === 'weeks');
+      exportDiplomaPNG(btn.getAttribute('data-export-png'));
+      showToast('📸 PNG 1080×1920 сохранён!');
     });
   });
 
-  // Keyboard navigation
+  document.querySelectorAll('[data-copy-link]').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const id = btn.getAttribute('data-copy-link');
+      const base = window.location.href.split('?')[0];
+      const link = `${base}?me=${id}`;
+      try { await navigator.clipboard.writeText(link); showToast('🔗 Ссылка на грамоту скопирована!'); }
+      catch { alert(link); }
+    });
+  });
+
+  // Keyboard & Swipe
   window.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
@@ -2266,41 +2207,37 @@ const SoundEngine = (() => {
     if (e.key === 'Escape' && cleanMode) setCleanMode(false);
   });
 
-  // Swipe support
-  let touchX = 0;
-  let touchY = 0;
-  shell.addEventListener('touchstart', (e) => {
-    touchX = e.touches[0].clientX;
-    touchY = e.touches[0].clientY;
-  }, { passive: true });
+  let touchX = 0, touchY = 0;
+  shell.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
   shell.addEventListener('touchend', (e) => {
     const dx = e.changedTouches[0].clientX - touchX;
     const dy = e.changedTouches[0].clientY - touchY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-      dx < 0 ? next() : prev();
-    }
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev();
   }, { passive: true });
 
-  // Copy summary with current URL
+  // Copy chat teaser
   document.getElementById('btnCopySummary').addEventListener('click', async (e) => {
     e.stopPropagation();
-    const url = window.location.href.startsWith('http') ? `\n\nОткрыть сторис (лучше со звуком ♫): ${window.location.href}` : '';
-    const summaryText = `🎉 QA Wrapped 2026 — Лавка × Яндекс.Про!
+    const base = window.location.href.split('?')[0];
+    const urlLine = base.startsWith('http') ? `\n\nОткрыть сторис (лучше со звуком ♫): ${base}` : '';
+    const txt = `🎉 QA Wrapped 2026 — Лавка × Яндекс.Про!
 
-Собрал наши итоги года по чату (26 марта — 4 декабря) и задачам + сделал именную грамоту для каждого:
-• 10 711 сообщений (64 439 слов!) и всего 1 сообщение в выходные за 8 месяцев 🏆
-• 725 QA-задач | 529 из 604 закрытых инцидентов | 29 недель дежурств
-• Скрытые рекорды: 18 сек отклик Олега, 266 ответов Димы Прокудина, 74 утренних старта Макса, 18 задач/100 смс КПД Ромы, 316 тредов WMS/заказов Дениса и 7 недель дежурств Димы Бороны!${url}`;
-    try {
-      await navigator.clipboard.writeText(summaryText);
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2300);
-    } catch {
-      alert(summaryText);
-    }
+Собрал наши реальные итоги года по Трекеру + всему чату и сделал каждому именную RPG-грамоту (можно скачать в PNG для сторис):
+• 989 закрытых задач | 993 созданных тикета | 3 466 тикетов на радаре
+• 29 критов и блокеров поймано | 76 эскалаций смежникам | 48 смоуков/регрессов
+• 10 711 сообщений в чате и всего 1 сообщение в выходные за 8 месяцев 🏆
+• Скрытые рекорды: отклик Олега 18 сек, 266 ответов Димы П., 74 утренних старта Макса, КПД 18/100 Ромы, 316 тредов WMS Дениса и 7 нед. дежурств Димы Б.!${urlLine}`;
+    try { await navigator.clipboard.writeText(txt); showToast('📋 Тизер со ссылкой скопирован!'); }
+    catch { alert(txt); }
   });
 
-  goTo(0);
+  // Support direct ?me=<id> deep-link
+  const meParam = new URLSearchParams(window.location.search).get('me');
+  if (meParam && HERO_INDEX[meParam] !== undefined) {
+    goTo(HERO_INDEX[meParam]);
+  } else {
+    goTo(0);
+  }
 })();
 </script>
 </body>
